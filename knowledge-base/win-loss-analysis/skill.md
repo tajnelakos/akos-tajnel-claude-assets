@@ -34,7 +34,7 @@ Turn a pile of closed-deal notes into one page an exec will read: what we actual
 The infographic above is built for a quarterly, exec-facing cadence. This mode is for a deeper, less frequent pass against an actual CRM export (deal size, sales cycle, lead source, assigned rep, and outcome per opportunity) — a richer input deserves a richer output, not the same one-page infographic with more rows squeezed in.
 
 1. **Compute every statistic from the export, never estimate it.** If a number appears in the output (a win rate, an average deal size, a percentage), it must trace to a real aggregation over real rows — this mode's entire value is that its numbers are computed, not asserted.
-2. **Structure the analysis around five core components**, each a real section, not a paragraph: **Buyer Demographics** (company size, industry/segment, current tech stack), **Decision Drivers** (why the buyer chose us or a competitor), **Competitor Data** (who we faced, their quoted price if known, their perceived strength), **Product Feedback** (missing features or bugs behind losses, standout features behind wins), and **Sales Process Insights** (rep performance, response time, demo quality).
+2. **Cover five CRM components**, each a real section in the appendix, not a paragraph: **Buyer Demographics** (company size, industry/segment, current tech stack), **Decision Drivers** (why the buyer chose us or a competitor), **Competitor Data** (who we faced, their quoted price if known, their perceived strength), **Product Feedback** (missing features or bugs behind losses, standout features behind wins), and **Sales Process Insights** (rep performance, response time, demo quality).
 3. **Pull in [`sales-call-analysis`](../sales-call-analysis) as a second data source where it exists.** A CRM export tells you *that* a deal was lost to price; a call transcript tells you *how* that conversation actually went. Cite the transcript directly rather than re-deriving what it already shows.
 4. **Add buyer interviews as the third data source.** CRM fields capture what reps think happened; interviews tell you what buyers actually experienced. Build the interview pipeline below and run each interview with the [interview guide](./interview-guide.md). Join each summary to the export by Opportunity ID.
 5. **Compare the rep's reason with the buyer's reason, deal by deal.** Mark each one Agrees, Partly or Differs, and count them. Where they differ, the buyer's reason wins in the analysis, and the gap itself is a finding (for example, losses logged as price that buyers put down to a missing reference). Below 15 interviews, say the sample size plainly and treat the pattern as a hint, not a rate.
@@ -46,7 +46,7 @@ The infographic above is built for a quarterly, exec-facing cadence. This mode i
    - **Product roadmap** (product): feature gaps from lost deals, with the ACV lost against each gap.
    - **Sales training** (sales enablement): the objections that tripped reps up, as coaching scenarios.
    - **Positioning** (product marketing): how buyers compare us with competitors, in their words, so messaging rests on evidence.
-10. **Render as a full analysis page**, not a single infographic — this mode has too much real structure (five components, cross-cutting findings, source citations) to compress into one exec-glance visual. See [`win-loss-detailed-analysis.html`](./win-loss-detailed-analysis.html).
+10. **Render as a full analysis page, summary first.** Open with a one-page executive summary: one headline sentence that leads with money, a win-rate trend line, and three recommendations with owners and dates. Then the quadrant, the interview findings, the patterns, a brief for each audience and the close-the-loop table. The five CRM components go in an appendix. Executives read the summary; operators read the appendix. See [`win-loss-detailed-analysis.html`](./win-loss-detailed-analysis.html).
 
 ## Build the interview pipeline
 
@@ -59,6 +59,61 @@ Win/loss is an interview program, not a report on CRM fields. The most common mi
 3. **Time it.** Interview within 2–4 weeks of the close, while it's fresh. After about 30 days buyers start rationalising the decision; after 60 they struggle to remember who else they looked at.
 4. **Talk to the decision-maker**, not the champion or an end user. For a loss, the person who chose the competitor. For a win, the person who signed off the purchase.
 5. **Ask in the right way.** Frame the request as "help us improve", never "tell us what went wrong". Offer something back: anonymised industry benchmarks, a short summary of market trends, or a gift card where the buyer's policy allows it.
-6. **Fill the top of the pipeline.** Expect 10–30% of buyers to say yes, so invite 50–60 closed deals a quarter to complete 15–20 interviews. Track invited, agreed and completed each quarter so the response rate is visible.
+6. **Fill the top of the pipeline.** Expect 10–30% of buyers to say yes, so invite 50–60 closed deals a quarter to complete 15–20 interviews. Track handed over, invited, agreed and completed each quarter so the response rate is visible. If the company closes too few deals for that, invite every closed deal and pool interviews across two to four quarters; say so in the report.
 7. **Ask open questions, never leading ones.** "Walk me through how you evaluated the options", not "why didn't you choose us?". Use the twelve questions in the [interview guide](./interview-guide.md#the-questions), grouped as how the search started, what mattered, how we compared, what decided it, and how we came across. Ask the same set for wins and losses so the answers can be compared.
 8. **Keep the interviewer neutral.** Product marketing runs the interview, not the rep who worked the deal, and the rep gets the summary afterwards.
+
+## Collect supplemental data
+
+Interviews tell you why. The numbers tell you what, and check the interviews. Supplemental data supports the interviews; it never replaces them.
+
+- **From the CRM:** where the deal stalled and for how long, number of stakeholders, ACV, lead source, who led the evaluation, and the rep's loss reason (a starting point, not the answer).
+- **From marketing:** what the buyer used before deciding: case study, comparison guide, webinar, backtest, review pack. Join it to the CRM by deal, so content can be tied to outcomes.
+
+## Analyse patterns, not deals
+
+Win/loss is not forensics on one lost deal. Look across 20 or more deals for what repeats.
+
+1. **Win rate by competitor.** Losing far more to one rival is a battlecard problem.
+2. **Win rate by deal size (ACV band).** Many teams win small and lose big, or the reverse.
+3. **Win rate by lead source.** Shows where the brand carries weight.
+4. **Win rate by who led the evaluation.** E.g. winning when the business owner leads but losing when procurement does.
+5. **Top decision factors, wins against losses,** in the buyer's words. The most telling cut of all.
+6. **Root cause weighted by ACV.** Tag each loss with one root cause (pricing, product, people, process, positioning) and add up the ACV. Count shows frequency; ACV shows exposure. Five small pricing losses and one large proof loss are different problems.
+
+## Prioritise with the win/loss quadrant
+
+Plot every coded criterion on two axes: how often buyers mention it (up) and our win rate when they do (across). Draw the lines at a set share of interviews (30% works) and at the overall interview win rate.
+
+| | We usually win | We usually lose |
+|---|---|---|
+| **Mentioned often** | **Leverage zone.** Proven strengths. Lead positioning with them. | **Vulnerability zone.** Top priority for product, sales training or messaging. |
+| **Mentioned rarely** | **Hidden strengths.** We win when they come up but few buyers raise them. Bring them up early in sales conversations. | **Watch list.** Monitor; don't over-invest. They may grow as the market shifts. |
+
+Show the counts next to each dot. A criterion with four mentions is a hint, not a finding.
+
+## Report by audience
+
+Most programs die here: a solid report nobody opens. Write a short brief for each audience, under the executive summary.
+
+- **Sales leadership:** win-rate trend, top three loss reasons with real examples, gaps in the current battlecards, training topics.
+- **Product:** feature gaps from lost deals ranked by lost ACV, must-haves we don't meet, and a parity table of what competitors offer that we don't.
+- **Marketing:** messaging gaps (how buyers describe us against how we describe ourselves), content that helped or was missing, and whether comparison pages are accurate.
+- **Executive team:** one page with position, competitive shifts and revenue impact; three recommendations with owners and deadlines; trend lines, not snapshots.
+
+Lead with money. "We lost €760k to NexaScore, and all five of those buyers we interviewed asked for a bank their size already live" gets attention faster than "buyers perceive us as less proven". Cadence: a quarterly report and a monthly metrics view.
+
+## Run it from the template
+
+Use [`win-loss-template.xlsx`](./win-loss-template.xlsx): one row per closed deal in the deal list, one row per interview in the notes, coded within 24 hours. The summary, root-cause and quadrant tabs fill themselves. For each deal, record where the real reason came from (buyer interview, call recording or rep only); a reason from the rep alone is a starting point, not a finding.
+
+## Close the loop
+
+Win/loss is a program, not a project. Each cycle should improve the next.
+
+1. **Update the battlecards** with fresh buyer language every quarter.
+2. **Check whether changes worked.** For every change made after the last report, compare the next quarter's numbers. If a fix shipped and the win rate against that competitor didn't move, there's a deeper issue: say so.
+3. **Widen the scope over time.** Start with the top two competitors, then add more, then cut by deal size, region or who led the evaluation.
+4. **Revisit the questions** each quarter and swap out ones that keep producing thin answers.
+5. **Keep a running log** of insights, decisions and results ([`win-loss-insight-log.md`](./win-loss-insight-log.md)), so new people have the context and leadership can point back to it.
+6. **Feed competitive intelligence.** Win/loss findings sharpen the battlecards, the positioning and the market assumptions behind the plan.

@@ -1,10 +1,15 @@
-# Buyer interviews — trailing 12 months (sample)
+# Buyer interviews — eight in full
 
-Eight interview summaries, run by product marketing two to four weeks after each decision, using the [interview guide](./interview-guide.md). Each one joins to its row in the [CRM export](./win-loss-crm-export.csv) by Opportunity ID. Names and quotes are fictional; Seekridge is a fictional company.
+Thirty buyer interviews were run over the trailing twelve months, using the [interview guide](./interview-guide.md). All thirty are coded in [`win-loss-interviews.csv`](./win-loss-interviews.csv) and analysed in [the deep-dive page](./win-loss-detailed-analysis.html). These eight are written up in full as examples of what a good summary looks like. Each joins to its row in the [CRM export](./win-loss-crm-export.csv) by Opportunity ID. Names and quotes are fictional; Seekridge is a fictional company.
 
-Eight interviews is below the 15–20 a quarter the [pipeline](./interview-guide.md#the-pipeline) aims for, so read the pattern as a strong hint, not a measured rate.
+## Across all thirty
 
-## Summary
+- Rep and buyer gave the same reason in 14 of 30 interviews, partly the same in 3, and a different one in 13.
+- Of eight losses reps logged as price, buyers named price in four. The rest were a missing reference at their size (three) and the member app (one).
+- No bank of their size already live came up in 9 of 16 lost or no-decision interviews, worth €1.35M in ACV.
+- Winning buyers most often named the evidence a banker can explain (5) or the backtest on their own data (4) as the biggest factor.
+
+## The eight
 
 | Deal | Outcome | Rep logged | Buyer said | Match |
 |---|---|---|---|---|
@@ -16,8 +21,6 @@ Eight interviews is below the 15–20 a quarter the [pipeline](./interview-guide
 | OPP-1007 Delta Direct Bank | No decision | Internal bandwidth | Core banking migration took every team | Agrees |
 | OPP-1001 Nordkredit | Won vs Conturo | Explainability | The backtest on their own customers | Differs |
 | OPP-1002 Meridian Savings | Won vs Ledgerline | Explainability | Evidence their model risk team could sign off | Partly |
-
-Rep and buyer fully agreed in 2 of 8 interviews, partly in 2, and differed in 4. Three of the four lost deals where they differed were logged as price or data coverage; the buyer named something else.
 
 ## Lost deals
 
@@ -87,9 +90,9 @@ Rep and buyer fully agreed in 2 of 8 interviews, partly in 2, and differed in 4.
 - **Quote:** "Model risk said yes in one meeting. That never happens."
 - **Goes to:** Positioning ("approved once" message), Sales training (bring the review pack early).
 
-## What the interviews changed
+## What the thirty changed
 
-1. **Battlecards.** NexaScore leads with its references and its certification, not only its price. Conturo wins on renewal timing. Both go on the cards.
-2. **Roadmap.** Two gaps came with real lost ACV: the regulatory certification (€126k) and on-prem (€193k). Product gets both with the deal IDs.
+1. **Battlecards.** NexaScore leads with its references and its certification, not only its price. Conturo wins on on-prem and on renewal timing. Both go on the cards.
+2. **Roadmap.** The regulatory certification and on-prem are must-haves we don't meet, with €1.14M of lost ACV between them. Product gets both, with the deal IDs.
 3. **Sales training.** Two scenarios to coach: answering "who else our size uses this?", and getting a blocking question answered within a week.
 4. **Positioning.** Buyers who chose us talk about a backtest on their own data and a quick model-risk sign-off, not "explainability". The messaging should say what they say.

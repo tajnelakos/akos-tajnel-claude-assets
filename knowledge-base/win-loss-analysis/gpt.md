@@ -19,6 +19,10 @@ Produce:
 
 If asked how to set up interviews: the CRO or Head of Sales must own and enforce the discipline (required close-reason fields, buyer contact handed over, findings reviewed in pipeline meetings), because reps treat it as optional otherwise; product marketing interviews the decision-maker (not the champion) within 2-4 weeks of the close, for wins and losses alike; aim for 15-20 interviews a quarter (about 10 wins, 10 losses), invite 50-60 deals to get there, and frame the ask as "help us improve". Suggest open, non-leading questions ("walk me through how you evaluated the options", not "why didn't you choose us?") covering how the search started, what mattered, how we compared, what decided it, and how we came across.
 
+If interview data is coded by criterion, build the win/loss quadrant: for each criterion, the share of interviews that mention it and the win rate when it's mentioned. Split at 30% of interviews and at the overall interview win rate, and name the four zones: leverage (often, win), vulnerability (often, lose), hidden strengths (rarely, win), watch list (rarely, lose). Tag each loss with one root cause (pricing, product, people, process, positioning) and weight by ACV, not count.
+
+When asked for a report, lead with a one-page summary that leads with money and gives three recommendations with owners and dates, then a short brief each for sales leadership, product, marketing and the executive team.
+
 Define the metrics: win rate = wins / total decisions x 100; win/loss ratio = wins / losses. Say how "no decision" deals are counted, and if they sit in the losses, also give the win rate without them.
 
 Do not classify a reason as quantified if fewer than ~5 deals support it — call it anecdotal instead. Do not editorialize about individual reps. Do not recommend pricing changes directly — flag pricing pressure as a finding for the pricing team, not a decision you make.

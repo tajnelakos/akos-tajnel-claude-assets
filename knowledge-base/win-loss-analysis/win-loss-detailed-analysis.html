@@ -101,19 +101,52 @@
   .kf-item b{ font:700 15px/1.3 'Archivo', system-ui, sans-serif; color:var(--ink); }
   .kf-item p{ margin:0; font-size:13.5px; line-height:1.45; color:var(--ink-soft); }
   @media (max-width:760px){ .kf{ grid-template-columns:1fr; } }
-  .metric-note{ margin:-8px 0 0; font-size:13px; line-height:1.5; color:var(--ink-soft); }
+  .trend svg text, .quad svg text{ font-family:var(--font-body); }
+  .trend svg text.d, .quad svg text.d{ font-family:var(--font-display); }
+  .bars{ display:flex; flex-direction:column; gap:9px; }
+  .bars .bar-row{ grid-template-columns:minmax(150px,44%) 1fr 46px; }
+  .exec-lead{ font-size:clamp(18px,2.1vw,21px) !important; }
+  .metric-note{ margin:-20px 0 0; font-size:13px; line-height:1.5; color:var(--ink-soft); }
+  .page.sr-lift .kpis{ grid-template-columns:repeat(auto-fit, minmax(148px,1fr)); }
   .match{ display:inline-block; padding:2px 9px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
   .match--agree{ background:var(--win-bg); color:var(--win); }
   .match--partly{ background:var(--accent-bg); color:var(--accent-deep); }
   .match--differs{ background:var(--lose-bg); color:var(--lose); }
-  .routes{ list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-  .routes li{ background:#fff; border:1px solid var(--line); border-top:3px solid #1A3A5C; border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:6px; }
-  .routes b{ font:700 15px/1.3 'Archivo', system-ui, sans-serif; color:var(--ink); }
-  .routes .owner{ font-size:11.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; }
-  .routes p{ margin:0; font-size:13px; line-height:1.45; color:var(--ink-soft); }
-  .page.sr-lift .kpis{ grid-template-columns:repeat(auto-fit, minmax(148px,1fr)); }
-  @media (max-width:900px){ .routes{ grid-template-columns:1fr 1fr; } }
-  @media (max-width:560px){ .routes{ grid-template-columns:1fr; } }
+  .exec-lead{ font:700 clamp(19px,2.4vw,24px)/1.3 var(--font-display); color:var(--ink); margin:4px 0 0; text-wrap:pretty; }
+  .exec-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:22px; align-items:start; }
+  .recs{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; counter-reset:r; }
+  .recs li{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px 12px 46px; position:relative; font-size:13.5px; line-height:1.45; color:var(--ink-soft); }
+  .recs li::before{ counter-increment:r; content:counter(r); position:absolute; left:14px; top:12px; width:22px; height:22px; border-radius:50%; background:#1A3A5C; color:#fff; font:700 12px/22px var(--font-display); text-align:center; }
+  .recs b{ color:var(--ink); display:block; font-size:14.5px; margin-bottom:2px; }
+  .recs .who{ display:block; margin-top:6px; font-family:var(--font-mono); font-size:11.5px; color:var(--ink-faint); }
+  .trend{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .trend h3{ font-size:14px; margin-bottom:6px; }
+  .trend svg{ width:100%; height:auto; display:block; }
+  .src3{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .src3 > div{ background:var(--surface-2); border-radius:10px; padding:14px 16px; display:flex; flex-direction:column; gap:4px; }
+  .src3 b{ font:800 22px/1.1 var(--font-display); }
+  .src3 span{ font-size:13px; color:var(--ink-soft); line-height:1.45; }
+  .quad svg{ width:100%; height:auto; display:block; }
+  .quad-key{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .qk{ border:1px solid var(--line); border-left:4px solid; border-radius:8px; padding:12px 14px; font-size:13px; line-height:1.45; color:var(--ink-soft); background:#fff; }
+  .qk b{ display:block; font:700 14.5px/1.3 var(--font-display); color:var(--ink); margin-bottom:2px; }
+  .qk em{ font-style:normal; color:var(--ink); font-weight:600; }
+  .qk--lev{ border-left-color:var(--win); } .qk--vul{ border-left-color:var(--lose); } .qk--hid{ border-left-color:#2F5D8C; } .qk--wat{ border-left-color:#9AA5A3; }
+  .briefs{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; }
+  .brief{ background:#fff; border:1px solid var(--line); border-top:3px solid #1A3A5C; border-radius:10px; padding:16px 18px; display:flex; flex-direction:column; gap:8px; }
+  .brief h3{ font-size:16px; }
+  .brief .for{ font-size:11.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; }
+  .brief ul{ margin:0; padding-left:18px; font-size:13.5px; line-height:1.5; color:var(--ink-soft); display:flex; flex-direction:column; gap:5px; }
+  .brief li b{ color:var(--ink); }
+  .parity td, .parity th{ text-align:center; padding:6px 6px; font-size:12.5px; }
+  .parity td:first-child, .parity th:first-child{ text-align:left; }
+  .yes{ color:var(--win); font-weight:700; } .no{ color:var(--lose); font-weight:700; } .part{ color:var(--ink-faint); }
+  .loop td:nth-child(3){ white-space:nowrap; }
+  .appendix-head{ border-top:2px solid var(--ink); padding-top:18px; display:flex; flex-direction:column; gap:6px; }
+  .appendix-head h2{ font-size:22px; }
+  .appendix-head p{ margin:0; font-size:13.5px; color:var(--ink-soft); }
+  @media (max-width:600px){ .panel table{ display:block; overflow-x:auto; } .stat-compare{ flex-wrap:wrap; } .stat-box{ min-width:140px; } .bars .bar-row{ grid-template-columns:120px 1fr 44px; } }
+  @media (max-width:860px){ .exec-grid, .briefs, .quad-key{ grid-template-columns:minmax(0,1fr); } .src3{ grid-template-columns:1fr; } }
 </style>
 <link rel="stylesheet" href="../../knowledge-base/design-system/report-theme.css">
 
@@ -127,8 +160,8 @@
       <div class="sr-mast__hero">
         <p class="sr-mast__eyebrow">Win/Loss Analysis</p>
         <h1 class="sr-mast__title sr-mast__title--long">Win/Loss Deep Dive — Trailing 12 Months</h1>
-        <p class="sr-mast__lede">One hundred closed deals over twelve months: where we win, where we lose, against whom, and why buyers say they decided.</p>
-        <div class="sr-facts"><span class="sr-fact">Period <b>Oct 2025 – Sep 2026</b></span><span class="sr-fact">Deals analyzed <b>100</b></span><span class="sr-fact">Prepared <b>September 2026</b></span><span class="sr-fact">Sources <b><a href="./win-loss-crm-export.csv">CRM export</a> + <a href="../sales-call-analysis">call analysis</a> + <a href="./buyer-interviews.md">buyer interviews</a></b></span></div>
+        <p class="sr-mast__lede">One hundred closed deals and thirty buyer interviews over twelve months: where we win, where we lose, against whom, and why buyers say they decided.</p>
+        <div class="sr-facts"><span class="sr-fact">Period <b>Oct 2025 – Sep 2026</b></span><span class="sr-fact">Deals <b>100</b></span><span class="sr-fact">Interviews <b>30</b></span><span class="sr-fact">Prepared <b>October 2026</b></span></div>
       </div>
       <figure class="sr-mast__art"><img src="../../knowledge-base/design-system/dotmaps/dotmap-win-loss.svg" alt=""></figure>
     </div>
@@ -136,30 +169,258 @@
 </header>
 <div class="page sr-report sr-lift">
 
+  <div class="panel panel-highlight">
+    <div class="eyebrow">Executive summary</div>
+    <p class="exec-lead">In the losses we interviewed, buyers named “no bank our size already live” in 9 of 16, worth €1.35M in ACV. It came up in all five NexaScore losses we interviewed, out of €764k lost to NexaScore this year.</p>
+    <div class="exec-grid">
+      <div class="trend">
+        <h3>Win rate is rising, quarter by quarter</h3>
+        <svg viewBox="0 0 420 170" role="img" aria-label="Win rate by quarter rising from 34% to 58%"><line x1="44" x2="384" y1="116" y2="116" stroke="var(--line)"/><text x="38" y="120" text-anchor="end" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">30%</text><line x1="44" x2="384" y1="68" y2="68" stroke="var(--line)"/><text x="38" y="72" text-anchor="end" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">50%</text><line x1="44" x2="384" y1="20" y2="20" stroke="var(--line)"/><text x="38" y="24" text-anchor="end" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">70%</text><polyline points="44,106 157,98 271,79 384,49" fill="none" stroke="#1A3A5C" stroke-width="2.5"/><circle cx="44" cy="106" r="4.5" fill="#1A3A5C"/><text x="44" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" class="d">34%</text><text x="44" y="158" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)" font-family="IBM Plex Sans">Q4 2025</text><circle cx="157" cy="98" r="4.5" fill="#1A3A5C"/><text x="157" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" class="d">38%</text><text x="157" y="158" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)" font-family="IBM Plex Sans">Q1 2026</text><circle cx="271" cy="79" r="4.5" fill="#1A3A5C"/><text x="271" y="69" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" class="d">46%</text><text x="271" y="158" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)" font-family="IBM Plex Sans">Q2 2026</text><circle cx="384" cy="49" r="4.5" fill="#1A3A5C"/><text x="384" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" class="d">58%</text><text x="384" y="158" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)" font-family="IBM Plex Sans">Q3 2026</text></svg>
+        <div class="sub" style="margin-top:6px;">The rise follows two changes made in April: the backtest on the bank’s own data, and the model-risk review pack. Deals that got either won 81% and 85% of the time.</div>
+      </div>
+      <div>
+        <h3 style="font-size:15px;margin-bottom:10px;">Three recommendations</h3>
+        <ol class="recs">
+          <li><b>Build a Tier 1 reference programme</b>Two banks above 2 million customers willing to take reference calls, so procurement-led evaluations stop ending on “who else your size?”<span class="who">Owner: Head of Customer Marketing · by 31 Mar 2027</span></li>
+          <li><b>Offer the backtest in every Tier 1 and Tier 2 evaluation</b>It decided 4 of our 14 interviewed wins, and only 17 of 41 deals since April got one.<span class="who">Owner: Head of Sales · from 1 Jan 2027</span></li>
+          <li><b>Decide on the regulatory certification</b>Certification and on-prem are must-haves we don’t meet; together €1.14M of lost ACV. Product to say yes, no or when.<span class="who">Owner: VP Product · decision by 31 Jan 2027</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="sub" style="margin-top:2px;">This page is the summary. The appendix below it holds the CRM detail for sales ops, product and marketing.</div>
+  </div>
 
   <div class="kpis">
     <div class="kpi"><div class="kpi-value">42%</div><div class="kpi-label">Overall win rate</div></div>
     <div class="kpi"><div class="kpi-value">0.72</div><div class="kpi-label">Win/loss ratio (42 ÷ 58)</div></div>
     <div class="kpi"><div class="kpi-value">€3.04M</div><div class="kpi-label">Total won ACV</div></div>
-    <div class="kpi"><div class="kpi-value">95d</div><div class="kpi-label">Avg. sales cycle, won deals</div></div>
+    <div class="kpi"><div class="kpi-value">30</div><div class="kpi-label">Buyer interviews (14 won, 16 lost)</div></div>
     <div class="kpi"><div class="kpi-value">13%</div><div class="kpi-label">Win rate vs. NexaScore (1 of 8)</div></div>
-    <div class="kpi"><div class="kpi-value">31%</div><div class="kpi-label">Losses citing price</div></div>
+    <div class="kpi"><div class="kpi-value">14/30</div><div class="kpi-label">Interviews where buyer and rep gave the same reason</div></div>
   </div>
   <p class="metric-note"><b>How these are counted.</b> Win rate = wins ÷ total decisions × 100 (42 ÷ 100 = 42%). Win/loss ratio = wins ÷ losses (42 ÷ 58 = 0.72). The 58 losses include 6 “no decision” deals that stalled rather than went to a competitor; without them the win rate is 44.7% (42 of 94) and the ratio 0.81 (42 ÷ 52).</p>
 
-  <div class="panel panel-highlight">
+  <div class="panel">
     <div class="eyebrow">Read this first</div>
     <h2>Key findings</h2>
     <ul class="kf">
-      <li class="kf-item"><span class="kf-stat">1 of 8</span><b>NexaScore is beating us head to head</b><p>Seven of eight deals against NexaScore were lost, and their quotes ran about 8% below ours.</p></li>
-      <li class="kf-item"><span class="kf-stat">€88k vs €72k</span><b>We lose the bigger deals</b><p>Average lost deal against average won deal. Tier 2 wins only 33%, against 53% in Tier 3.</p></li>
-      <li class="kf-item"><span class="kf-stat">30h vs 37h</span><b>Faster first replies win</b><p>First response time, won against lost. Demo scores were the same either way (3.8).</p></li>
-      <li class="kf-item"><span class="kf-stat">28%</span><b>Many losses aren’t about product</b><p>The largest share of losses came down to process, relationship or timing.</p></li>
+      <li class="kf-item"><span class="kf-stat">9 of 16</span><b>No reference at their size</b><p>Losses where the buyer said no bank of their size was live with us. Reps logged most of them as price.</p></li>
+      <li class="kf-item"><span class="kf-stat">4 of 8</span><b>Half the “price” losses weren’t price</b><p>Of eight interviewed losses logged as price, buyers named price in four. The rest were references or the member app.</p></li>
+      <li class="kf-item"><span class="kf-stat">1 of 18</span><b>We almost never win when procurement leads</b><p>Win rate is 6% when procurement runs the evaluation, against 78% when the Head of Deposits &amp; Savings does.</p></li>
+      <li class="kf-item"><span class="kf-stat">17 of 21</span><b>The backtest wins deals</b><p>Deals that ran a backtest on the bank’s own data. Winning buyers call it the moment they decided.</p></li>
     </ul>
   </div>
 
   <section class="panel">
-    <div class="eyebrow">Core Component</div>
+    <div class="eyebrow">Method</div>
+    <h2>Three sources: what happened, and why</h2>
+    <div class="sub">CRM and marketing data show what happened. Only the buyer can say why. Interviews lead; the numbers check them.</div>
+    <div class="src3">
+      <div><b>100 deals</b><span><a href="./win-loss-crm-export.csv">CRM export</a>: deal size, lead source, competitor, stakeholders, where the deal stalled, rep-logged reason.</span></div>
+      <div><b>30 interviews</b><span><a href="./win-loss-interviews.csv">Buyer interviews</a> with the decision-maker, 2–4 weeks after the close, coded against twelve criteria.</span></div>
+      <div><b>6 content types</b><span>Marketing touches per deal: case study, comparison guide, webinar, backtest, review pack.</span></div>
+    </div>
+    <table>
+      <tr><th>Quarter</th><th>Closed</th><th>Handed over</th><th>Agreed</th><th>Interviewed</th></tr>
+      <tr><td>Q4 2025</td><td class="num">35</td><td class="num">21</td><td class="num">5</td><td class="num">4</td></tr>
+      <tr><td>Q1 2026</td><td class="num">24</td><td class="num">16</td><td class="num">5</td><td class="num">4</td></tr>
+      <tr><td>Q2 2026</td><td class="num">22</td><td class="num win-txt">22</td><td class="num">12</td><td class="num">11</td></tr>
+      <tr><td>Q3 2026</td><td class="num">19</td><td class="num win-txt">19</td><td class="num">12</td><td class="num">11</td></tr>
+      <tr><td><b>Total</b></td><td class="num"><b>100</b></td><td class="num"><b>78</b></td><td class="num"><b>34</b></td><td class="num"><b>30</b></td></tr>
+    </table>
+    <div class="sub" style="margin-top:6px;">Hand-offs went from 61% to 100% once the Head of Sales made them part of closing a deal in April. With about 25 closed deals a quarter, Seekridge can’t reach 15–20 interviews a quarter, so every closed deal is invited and the year is pooled. 44% agreed, higher than the usual 10–30%, because each invite came with the rep’s intro and an anonymised benchmark report in return.</div>
+  </section>
+
+  <section class="panel quad">
+    <div class="eyebrow">Prioritise</div>
+    <h2>The win/loss quadrant</h2>
+    <div class="sub">Each dot is a decision criterion buyers raised in interviews. Across: how often we win when it comes up. Up: how often it comes up. Dot size follows the number of mentions.</div>
+    <svg viewBox="0 0 760 480" role="img" aria-label="Win/loss quadrant of decision criteria"><rect x="70" y="40" width="308" height="238" fill="var(--lose)" fill-opacity=".07"/><text x="82" y="62" text-anchor="start" class="d" font-weight="700" font-size="15" fill="var(--lose)">Vulnerability zone</text><text x="82" y="79" text-anchor="start" font-size="12" fill="var(--ink-soft)" font-family="IBM Plex Sans">Top priority for change</text><rect x="378" y="40" width="352" height="238" fill="var(--win)" fill-opacity=".07"/><text x="390" y="62" text-anchor="start" class="d" font-weight="700" font-size="15" fill="var(--win)">Leverage zone</text><text x="390" y="79" text-anchor="start" font-size="12" fill="var(--ink-soft)" font-family="IBM Plex Sans">Proven strengths: double down</text><rect x="70" y="278" width="308" height="142" fill="#8E9997" fill-opacity=".07"/><text x="82" y="300" text-anchor="start" class="d" font-weight="700" font-size="15" fill="#8E9997">Watch list</text><text x="82" y="316" text-anchor="start" font-size="12" fill="var(--ink-soft)" font-family="IBM Plex Sans">Monitor, don’t over-invest</text><rect x="378" y="278" width="352" height="142" fill="#2F5D8C" fill-opacity=".07"/><text x="718" y="390" text-anchor="end" class="d" font-weight="700" font-size="15" fill="#2F5D8C">Hidden strengths</text><text x="718" y="407" text-anchor="end" font-size="12" fill="var(--ink-soft)" font-family="IBM Plex Sans">Bring them up early</text><line x1="378" x2="378" y1="40" y2="420" stroke="#1A3A5C" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="70" x2="730" y1="278" y2="278" stroke="#1A3A5C" stroke-width="1.5" stroke-dasharray="5 4"/><line x1="70" x2="730" y1="420" y2="420" stroke="var(--ink)" stroke-width="1.5"/><line x1="70" x2="70" y1="40" y2="420" stroke="var(--ink)" stroke-width="1.5"/><text x="70" y="438" text-anchor="middle" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">0%</text><text x="235" y="438" text-anchor="middle" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">25%</text><text x="400" y="438" text-anchor="middle" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">50%</text><text x="565" y="438" text-anchor="middle" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">75%</text><text x="730" y="438" text-anchor="middle" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">100%</text><text x="62" y="424" text-anchor="end" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">0%</text><text x="62" y="329" text-anchor="end" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">20%</text><text x="62" y="234" text-anchor="end" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">40%</text><text x="62" y="139" text-anchor="end" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">60%</text><text x="62" y="44" text-anchor="end" font-size="11" fill="var(--ink-faint)" font-family="IBM Plex Mono">80%</text><text x="400" y="466" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Win rate when buyers mention it →</text><text transform="translate(18,230) rotate(-90)" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Share of interviews that mention it →</text><text x="378" y="32" text-anchor="middle" font-size="10.5" fill="#1A3A5C" font-family="IBM Plex Mono">47% = interview win rate</text><text x="372" y="272" text-anchor="end" font-size="10.5" fill="#1A3A5C" font-family="IBM Plex Mono">30% of interviews</text><circle cx="521" cy="119" r="13.6" fill="var(--win)" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="533" y="123" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Evidence a banker can explain</text><circle cx="290" cy="182" r="11.8" fill="var(--lose)" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="302" y="186" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Price</text><circle cx="190" cy="246" r="9.9" fill="var(--lose)" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="202" y="250" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Reference at our size</text><circle cx="598" cy="262" r="9.5" fill="var(--win)" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="610" y="266" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Backtest on own data</text><circle cx="482" cy="293" r="8.6" fill="#2F5D8C" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="494" y="307" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Implementation speed</text><circle cx="636" cy="309" r="8.2" fill="#2F5D8C" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="648" y="313" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Fast answers</text><circle cx="598" cy="341" r="7.2" fill="#2F5D8C" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="608" y="335" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Model-risk sign-off</text><circle cx="202" cy="341" r="7.2" fill="#8E9997" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="212" y="335" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Fits the member app</text><circle cx="565" cy="357" r="6.8" fill="#2F5D8C" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="575" y="371" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">CRM integration</text><circle cx="235" cy="357" r="6.8" fill="#8E9997" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="239" y="381" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Data coverage · On-prem</text><circle cx="235" cy="357" r="6.8" fill="#8E9997" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><circle cx="70" cy="372" r="6.3" fill="#8E9997" fill-opacity=".85" stroke="#fff" stroke-width="1.5"/><text x="80" y="376" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans">Certification</text></svg>
+    <div class="quad-key">
+      <div class="qk qk--lev"><b>Leverage zone — double down</b><em>Evidence a banker can explain</em> 19 of 30, won 68%; <em>Backtest on own data</em> 10 of 30, won 80%. Lead positioning with these.</div>
+      <div class="qk qk--vul"><b>Vulnerability zone — fix first</b><em>Price</em> 15 of 30, won 33%; <em>Reference at our size</em> 11 of 30, won 18%. References go to marketing and sales training; price is a finding for the pricing team, not a decision made here.</div>
+      <div class="qk qk--hid"><b>Hidden strengths — bring them up</b><em>Implementation speed</em> 8 of 30, won 62%; <em>Fast answers</em> 7 of 30, won 86%; <em>Model-risk sign-off</em> 5 of 30, won 80%; <em>CRM integration</em> 4 of 30, won 75%. Buyers who see these choose us, but few hear about them. Put them in the first call.</div>
+      <div class="qk qk--wat"><b>Watch list — monitor</b><em>Fits the member app</em> 5 of 30, won 20%; <em>Data coverage</em> 4 of 30, won 25%; <em>On-prem</em> 4 of 30, won 25%; <em>Certification</em> 3 of 30, won 0%. Small today, but certification and on-prem are must-haves when they do come up.</div>
+    </div>
+    <div class="sub">Lines: 30% of interviews, and the interview win rate of 47% (14 of 30). Thirty interviews is enough to see a pattern; a criterion with four mentions is a hint.</div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>What decided it — wins</h2>
+      <div class="sub">Biggest single factor, in the buyer’s words · n = 14 interviews</div>
+      <div class="bars"><div class="bar-row"><div class="bar-label">Evidence a banker can explain</div><div class="bar-track"><div class="bar-fill" style="width:89%; background:var(--win)"></div></div><div class="bar-count">5</div></div>
+        <div class="bar-row"><div class="bar-label">Backtest on own data</div><div class="bar-track"><div class="bar-fill" style="width:71%; background:var(--win)"></div></div><div class="bar-count">4</div></div>
+        <div class="bar-row"><div class="bar-label">Implementation speed</div><div class="bar-track"><div class="bar-fill" style="width:54%; background:var(--win)"></div></div><div class="bar-count">3</div></div>
+        <div class="bar-row"><div class="bar-label">Model-risk sign-off</div><div class="bar-track"><div class="bar-fill" style="width:18%; background:var(--win)"></div></div><div class="bar-count">1</div></div>
+        <div class="bar-row"><div class="bar-label">Fast answers</div><div class="bar-track"><div class="bar-fill" style="width:18%; background:var(--win)"></div></div><div class="bar-count">1</div></div></div>
+    </section>
+    <section class="panel">
+      <h2>What decided it — losses</h2>
+      <div class="sub">Biggest single factor, in the buyer’s words · n = 16 interviews</div>
+      <div class="bars"><div class="bar-row"><div class="bar-label">Price</div><div class="bar-track"><div class="bar-fill" style="width:62%; background:var(--lose)"></div></div><div class="bar-count">4</div></div>
+        <div class="bar-row"><div class="bar-label">Reference at our size</div><div class="bar-track"><div class="bar-fill" style="width:47%; background:var(--lose)"></div></div><div class="bar-count">3</div></div>
+        <div class="bar-row"><div class="bar-label">Implementation speed</div><div class="bar-track"><div class="bar-fill" style="width:31%; background:var(--lose)"></div></div><div class="bar-count">2</div></div>
+        <div class="bar-row"><div class="bar-label">Certification</div><div class="bar-track"><div class="bar-fill" style="width:31%; background:var(--lose)"></div></div><div class="bar-count">2</div></div>
+        <div class="bar-row"><div class="bar-label">Fits the member app</div><div class="bar-track"><div class="bar-fill" style="width:31%; background:var(--lose)"></div></div><div class="bar-count">2</div></div>
+        <div class="bar-row"><div class="bar-label">On-prem</div><div class="bar-track"><div class="bar-fill" style="width:31%; background:var(--lose)"></div></div><div class="bar-count">2</div></div>
+        <div class="bar-row"><div class="bar-label">Fast answers</div><div class="bar-track"><div class="bar-fill" style="width:16%; background:var(--lose)"></div></div><div class="bar-count">1</div></div></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="eyebrow">Root cause</div>
+    <h2>Why we lost, weighted by money</h2>
+    <div class="sub">Each lost or no-decision interview tagged with one root cause (not the symptom): pricing, product, people, process or positioning. Count shows how often; ACV shows how much.</div>
+    <table>
+      <tr><th>Root cause</th><th>Interviews</th><th>Lost ACV</th><th>Share of lost ACV</th><th>Example, in the buyer’s words</th></tr>
+      <tr><td>Positioning</td><td class="num">4</td><td class="num">€589k</td><td class="num">32%</td><td>“The price gap was small. The reference gap wasn’t.” — Court Street</td></tr><tr><td>Pricing</td><td class="num">5</td><td class="num">€533k</td><td class="num">29%</td><td>“Ledgerline came in lower and named three banks like us.” — Northgate</td></tr><tr><td>Product</td><td class="num">4</td><td class="num">€529k</td><td class="num">28%</td><td>“We liked the product. We couldn’t host it.” — Solvane</td></tr><tr><td>Process</td><td class="num">2</td><td class="num">€140k</td><td class="num">8%</td><td>“If we’d had the answer in a week, we’d have run a pilot.” — Baltic</td></tr><tr><td>People</td><td class="num">1</td><td class="num">€69k</td><td class="num">4%</td><td>“Nobody had the time to run it properly.” — Ironbridge</td></tr>
+    </table>
+    <div class="sub">By count, pricing leads. By money, positioning does: the large Tier 1 and Tier 2 deals were lost on proof (no reference at their size), not on the price list. Weight by ACV, not by count.</div>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow">Rep vs buyer</div>
+    <h2>What buyers said vs what reps logged</h2>
+    <div class="sub">CRM fields capture what reps think happened. Interviews show what buyers experienced.</div>
+    <div class="stat-compare">
+      <div class="stat-box won"><div class="stat-box-label">Same reason</div><div class="stat-box-value">14 of 30</div></div>
+      <div class="stat-box"><div class="stat-box-label">Partly the same</div><div class="stat-box-value">3 of 30</div></div>
+      <div class="stat-box lost"><div class="stat-box-label">Different reason</div><div class="stat-box-value">13 of 30</div></div>
+      <div class="stat-box lost"><div class="stat-box-label">Lost ACV, reasons differed</div><div class="stat-box-value">€878k</div></div>
+    </div>
+    <h3 style="font-size:14px;margin-top:6px;">Losses the rep logged as price</h3>
+    <table>
+      <tr><th>Deal</th><th>Competitor</th><th>Buyer’s biggest factor</th><th>Match</th></tr>
+      <tr><td>Court Street Bank</td><td>NexaScore</td><td>Reference at our size</td><td><span class='match match--differs'>Differs</span></td></tr><tr><td>Marchbanks Mortgage Partners</td><td>NexaScore</td><td>Reference at our size</td><td><span class='match match--differs'>Differs</span></td></tr><tr><td>Tarnholm Mortgage Partners</td><td>Ledgerline</td><td>Price</td><td><span class='match match--agree'>Agrees</span></td></tr><tr><td>Moorfield Bank</td><td>—</td><td>Price</td><td><span class='match match--agree'>Agrees</span></td></tr><tr><td>Northgate Financial</td><td>Ledgerline</td><td>Price</td><td><span class='match match--agree'>Agrees</span></td></tr><tr><td>Brookstone Credit Union</td><td>Pocketlens</td><td>Fits the member app</td><td><span class='match match--differs'>Differs</span></td></tr><tr><td>Hazelbrook Cooperative Bank</td><td>Pocketlens</td><td>Price</td><td><span class='match match--agree'>Agrees</span></td></tr><tr><td>Aldergate Bank</td><td>—</td><td>Reference at our size</td><td><span class='match match--differs'>Differs</span></td></tr>
+    </table>
+    <div class="sub">Wins drift too: reps log “explainability”, buyers say the backtest or a one-meeting model-risk sign-off. Impressions changed in step: 10 of 14 winners said their view of us improved during the evaluation; 6 of 16 lost buyers said it got worse, nearly all at the reference or procurement step. Every summary: <a href="./win-loss-interviews.csv">win-loss-interviews.csv</a> · eight written up in full: <a href="./buyer-interviews.md">buyer-interviews.md</a>.</div>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow">Patterns</div>
+    <h2>Where we win and lose, across 100 deals</h2>
+    <div class="sub">Win rate per group, with deal count. Green is at or above the 42% average; red is below.</div>
+    <div class="grid2">
+      <div>
+        <h3 style="font-size:14px;margin-bottom:10px;">By competitor</h3>
+        <div class="bars"><div class="bar-row"><div class="bar-label">No competitor named (47)</div><div class="bar-track"><div class="bar-fill" style="width:51%; background:var(--win)"></div></div><div class="bar-count">51.1%</div></div>
+        <div class="bar-row"><div class="bar-label">Pocketlens (15)</div><div class="bar-track"><div class="bar-fill" style="width:47%; background:var(--win)"></div></div><div class="bar-count">46.7%</div></div>
+        <div class="bar-row"><div class="bar-label">Ledgerline (14)</div><div class="bar-track"><div class="bar-fill" style="width:43%; background:var(--win)"></div></div><div class="bar-count">42.9%</div></div>
+        <div class="bar-row"><div class="bar-label">Conturo (11)</div><div class="bar-track"><div class="bar-fill" style="width:27%; background:var(--lose)"></div></div><div class="bar-count">27.3%</div></div>
+        <div class="bar-row"><div class="bar-label">In-house build (5)</div><div class="bar-track"><div class="bar-fill" style="width:20%; background:var(--lose)"></div></div><div class="bar-count">20.0%</div></div>
+        <div class="bar-row"><div class="bar-label">NexaScore (8)</div><div class="bar-track"><div class="bar-fill" style="width:12%; background:var(--lose)"></div></div><div class="bar-count">12.5%</div></div></div>
+      </div>
+      <div>
+        <h3 style="font-size:14px;margin-bottom:10px;">By who led the evaluation</h3>
+        <div class="bars"><div class="bar-row"><div class="bar-label">Head of Deposits & Savings (9)</div><div class="bar-track"><div class="bar-fill" style="width:78%; background:var(--win)"></div></div><div class="bar-count">77.8%</div></div>
+        <div class="bar-row"><div class="bar-label">Head of Member Services (6)</div><div class="bar-track"><div class="bar-fill" style="width:67%; background:var(--win)"></div></div><div class="bar-count">66.7%</div></div>
+        <div class="bar-row"><div class="bar-label">Chief Operating Officer (9)</div><div class="bar-track"><div class="bar-fill" style="width:67%; background:var(--win)"></div></div><div class="bar-count">66.7%</div></div>
+        <div class="bar-row"><div class="bar-label">CEO (21)</div><div class="bar-track"><div class="bar-fill" style="width:48%; background:var(--win)"></div></div><div class="bar-count">47.6%</div></div>
+        <div class="bar-row"><div class="bar-label">Head of Retail Banking (22)</div><div class="bar-track"><div class="bar-fill" style="width:41%; background:var(--lose)"></div></div><div class="bar-count">40.9%</div></div>
+        <div class="bar-row"><div class="bar-label">Chief Risk Officer (11)</div><div class="bar-track"><div class="bar-fill" style="width:36%; background:var(--lose)"></div></div><div class="bar-count">36.4%</div></div>
+        <div class="bar-row"><div class="bar-label">Head of Digital (4)</div><div class="bar-track"><div class="bar-fill" style="width:25%; background:var(--lose)"></div></div><div class="bar-count">25.0%</div></div>
+        <div class="bar-row"><div class="bar-label">Head of Procurement (18)</div><div class="bar-track"><div class="bar-fill" style="width:6%; background:var(--lose)"></div></div><div class="bar-count">5.6%</div></div></div>
+      </div>
+      <div>
+        <h3 style="font-size:14px;margin-bottom:10px;">By deal size (ACV)</h3>
+        <div class="bars"><div class="bar-row"><div class="bar-label">< €30k (35)</div><div class="bar-track"><div class="bar-fill" style="width:54%; background:var(--win)"></div></div><div class="bar-count">54.3%</div></div>
+        <div class="bar-row"><div class="bar-label">€30–100k (31)</div><div class="bar-track"><div class="bar-fill" style="width:39%; background:var(--lose)"></div></div><div class="bar-count">38.7%</div></div>
+        <div class="bar-row"><div class="bar-label">€100k+ (34)</div><div class="bar-track"><div class="bar-fill" style="width:32%; background:var(--lose)"></div></div><div class="bar-count">32.4%</div></div></div>
+        <h3 style="font-size:14px;margin:16px 0 10px;">By lead source</h3>
+        <div class="bars"><div class="bar-row"><div class="bar-label">Event (15)</div><div class="bar-track"><div class="bar-fill" style="width:67%; background:var(--win)"></div></div><div class="bar-count">66.7%</div></div>
+        <div class="bar-row"><div class="bar-label">Outbound (25)</div><div class="bar-track"><div class="bar-fill" style="width:44%; background:var(--win)"></div></div><div class="bar-count">44.0%</div></div>
+        <div class="bar-row"><div class="bar-label">Referral (25)</div><div class="bar-track"><div class="bar-fill" style="width:36%; background:var(--lose)"></div></div><div class="bar-count">36.0%</div></div>
+        <div class="bar-row"><div class="bar-label">Inbound (20)</div><div class="bar-track"><div class="bar-fill" style="width:35%; background:var(--lose)"></div></div><div class="bar-count">35.0%</div></div>
+        <div class="bar-row"><div class="bar-label">Partner (15)</div><div class="bar-track"><div class="bar-fill" style="width:33%; background:var(--lose)"></div></div><div class="bar-count">33.3%</div></div></div>
+      </div>
+      <div>
+        <h3 style="font-size:14px;margin-bottom:10px;">By number of stakeholders</h3>
+        <div class="bars"><div class="bar-row"><div class="bar-label">2–3 (21)</div><div class="bar-track"><div class="bar-fill" style="width:76%; background:var(--win)"></div></div><div class="bar-count">76.2%</div></div>
+        <div class="bar-row"><div class="bar-label">4–5 (40)</div><div class="bar-track"><div class="bar-fill" style="width:42%; background:var(--win)"></div></div><div class="bar-count">42.5%</div></div>
+        <div class="bar-row"><div class="bar-label">6+ (39)</div><div class="bar-track"><div class="bar-fill" style="width:23%; background:var(--lose)"></div></div><div class="bar-count">23.1%</div></div></div>
+        <h3 style="font-size:14px;margin:16px 0 10px;">By where the deal stalled</h3>
+        <div class="bars"><div class="bar-row"><div class="bar-label">Didn’t stall (35)</div><div class="bar-track"><div class="bar-fill" style="width:80%; background:var(--win)"></div></div><div class="bar-count">80.0%</div></div>
+        <div class="bar-row"><div class="bar-label">Legal (4)</div><div class="bar-track"><div class="bar-fill" style="width:50%; background:var(--win)"></div></div><div class="bar-count">50.0%</div></div>
+        <div class="bar-row"><div class="bar-label">Procurement (21)</div><div class="bar-track"><div class="bar-fill" style="width:24%; background:var(--lose)"></div></div><div class="bar-count">23.8%</div></div>
+        <div class="bar-row"><div class="bar-label">Business case (17)</div><div class="bar-track"><div class="bar-fill" style="width:18%; background:var(--lose)"></div></div><div class="bar-count">17.6%</div></div>
+        <div class="bar-row"><div class="bar-label">Model-risk & DPO review (23)</div><div class="bar-track"><div class="bar-fill" style="width:17%; background:var(--lose)"></div></div><div class="bar-count">17.4%</div></div></div>
+      </div>
+    </div>
+    <div class="sub">Losing to NexaScore is a battlecard problem: 7 of 8 lost, €764k ACV, and 4 of those 7 were procurement-led. We win small deals and lose large ones, and deals with six or more stakeholders win 23% of the time. Won deals had 4.2 stakeholders on average, lost deals 5.6.</div>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow">Marketing data</div>
+    <h2>Content the buyer used before deciding</h2>
+    <div class="sub">Win rate when the buyer touched each piece, from marketing automation joined to the CRM. Every deal had a live demo, so it isn’t shown.</div>
+    <div class="bars"><div class="bar-row"><div class="bar-label">Review pack (20)</div><div class="bar-track"><div class="bar-fill" style="width:85%; background:var(--win)"></div></div><div class="bar-count">85.0%</div></div>
+        <div class="bar-row"><div class="bar-label">Backtest on own data (21)</div><div class="bar-track"><div class="bar-fill" style="width:81%; background:var(--win)"></div></div><div class="bar-count">81.0%</div></div>
+        <div class="bar-row"><div class="bar-label">Case study (51)</div><div class="bar-track"><div class="bar-fill" style="width:49%; background:var(--win)"></div></div><div class="bar-count">49.0%</div></div>
+        <div class="bar-row"><div class="bar-label">Webinar (33)</div><div class="bar-track"><div class="bar-fill" style="width:48%; background:var(--win)"></div></div><div class="bar-count">48.5%</div></div>
+        <div class="bar-row"><div class="bar-label">Comparison guide (43)</div><div class="bar-track"><div class="bar-fill" style="width:37%; background:var(--lose)"></div></div><div class="bar-count">37.2%</div></div>
+        <div class="bar-row"><div class="bar-label">None recorded (9)</div><div class="bar-track"><div class="bar-fill" style="width:22%; background:var(--lose)"></div></div><div class="bar-count">22.2%</div></div></div>
+    <div class="sub">The review pack and the backtest go with wins; the comparison guide is the only piece below average. Check it against what buyers said about Ledgerline and NexaScore before it goes out again.</div>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow">Report by audience</div>
+    <h2>Who needs what</h2>
+    <div class="briefs">
+      <div class="brief"><span class="for">Sales leadership</span><h3>Win rate up, three loss reasons to fix</h3><ul>
+        <li><b>Trend:</b> 34% → 38% → 45% → 58% over four quarters.</li>
+        <li><b>Top loss reasons (buyer’s words):</b> price (4 interviews, e.g. Northgate vs Ledgerline), no reference at their size (3, e.g. Court Street), then certification, on-prem and member-app fit (2 each).</li>
+        <li><b>Battlecard gaps:</b> NexaScore leads with references and its certification; Conturo wins on on-prem and renewal timing; Ledgerline on price; Pocketlens on already being in the member app.</li>
+        <li><b>Training:</b> answering “who else our size?”; finding the procurement checklist in the first call; answering blocker questions within a week (Baltic waited three).</li>
+      </ul></div>
+      <div class="brief"><span class="for">Product</span><h3>Gaps ranked by lost ACV</h3><ul>
+        <li>No reference at our scale: €766k (9 deals).</li>
+        <li>Data coverage in smaller markets: €726k (7). In the Baltic interview, the real problem was a three-week wait for the answer.</li>
+        <li>Regulatory certification: €610k (8). A must-have we don’t meet.</li>
+        <li>On-premises deployment: €531k (7). A must-have we don’t meet.</li>
+      </ul>
+      <table class="parity"><tr><th>Per buyers</th><th>Us</th><th>NexaScore</th><th>Conturo</th><th>Ledgerline</th></tr>
+        <tr><td>Tier 1 references</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Certification</td><td class="no">✗</td><td class="yes">✓</td><td class="part">?</td><td class="no">✗</td></tr>
+        <tr><td>On-prem</td><td class="no">✗</td><td class="part">part</td><td class="yes">✓</td><td class="no">✗</td></tr>
+        <tr><td>Backtest on own data</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+        <tr><td>Model-risk review pack</td><td class="yes">✓</td><td class="part">part</td><td class="no">✗</td><td class="no">✗</td></tr>
+      </table></div>
+      <div class="brief"><span class="for">Marketing</span><h3>Say what buyers say</h3><ul>
+        <li><b>Messaging gap:</b> we lead with “explainability”; winners talk about a backtest on their own customers and model risk signing off in one meeting.</li>
+        <li><b>Content that worked:</b> review pack (85% win rate) and backtest (81%). Missing: a Tier 1 case study.</li>
+        <li><b>Positioning accuracy:</b> the comparison guide wins 37%, below average. Review its Ledgerline and NexaScore claims.</li>
+        <li><b>Hidden strengths</b> (fast answers, model-risk sign-off, CRM fit) belong in the first-call deck.</li>
+      </ul></div>
+      <div class="brief"><span class="for">Executive team</span><h3>One page</h3><ul>
+        <li><b>Position:</b> we win mid-size banks and credit unions on evidence and speed; we lose Tier 1 when procurement leads.</li>
+        <li><b>Competitive shift:</b> NexaScore now wins on references and certification, not just price.</li>
+        <li><b>Revenue impact:</b> €1.35M of interviewed losses cited no reference at their size.</li>
+        <li><b>Recommendations:</b> the three above, each with an owner and a date.</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="eyebrow">Close the loop</div>
+    <h2>What we changed, and whether it worked</h2>
+    <table class="loop">
+      <tr><th>Change</th><th>Result</th><th>Status</th></tr>
+      <tr><td>Head of Sales made buyer hand-offs part of closing a deal (Apr 2026)</td><td>Hand-offs 61% → 100%; interviews 4 → 11 a quarter</td><td class="win-txt">Working</td></tr>
+      <tr><td>Backtest offered to Tier 1 and Tier 2 buyers (Apr 2026)</td><td>Backtests run: 4 before April, 17 since; 81% win rate when run</td><td class="win-txt">Working</td></tr>
+      <tr><td>Model-risk review pack introduced (Apr 2026)</td><td>85% win rate when sent, but stalls at model-risk review barely moved (24% → 22%). 7 of the 9 stalls since April never got the pack.</td><td class="lose-txt">Deeper issue</td></tr>
+    </table>
+    <div class="sub">Next: send the review pack before the model-risk meeting is booked, in every deal. Next quarter, track the win rate against NexaScore and in procurement-led deals once references exist. Running log: <a href="./win-loss-insight-log.md">win-loss-insight-log.md</a>.</div>
+  </section>
+
+  <div class="appendix-head">
+    <div class="eyebrow">Appendix</div>
+    <h2>CRM detail, for operators</h2>
+    <p>The five CRM components behind the summary: buyer demographics, decision drivers as reps logged them, competitor data, product feedback and sales process.</p>
+  </div>
+
+  <section class="panel">
+    <div class="eyebrow">Appendix · CRM</div>
     <h2>Buyer Demographics</h2>
     <div class="sub">Company size, industry, and current tech stack — win rate by segment, tier, and region</div>
     <div class="grid3">
@@ -186,7 +447,7 @@
 
   <div class="grid2">
     <section class="panel">
-      <h2>Decision Drivers — why we win</h2>
+      <h2>Decision drivers as logged — wins</h2>
       <div class="sub">n = 42 won deals</div>
       <div class="bar-row"><div class="bar-label">Explainability / evidence trail</div><div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--win)"></div></div><div class="bar-count">40.5%</div></div>
       <div class="bar-row"><div class="bar-label">Faster implementation</div><div class="bar-track"><div class="bar-fill" style="width:53%; background:var(--win)"></div></div><div class="bar-count">21.4%</div></div>
@@ -195,7 +456,7 @@
       <div class="bar-row"><div class="bar-label">Vendor stability</div><div class="bar-track"><div class="bar-fill" style="width:6%; background:var(--win)"></div></div><div class="bar-count">2.4%</div></div>
     </section>
     <section class="panel">
-      <h2>Decision Drivers — why we lose</h2>
+      <h2>Decision drivers as logged — losses</h2>
       <div class="sub">n = 58 lost deals</div>
       <div class="bar-row"><div class="bar-label">Price</div><div class="bar-track"><div class="bar-fill" style="width:100%; background:var(--lose)"></div></div><div class="bar-count">31.0%</div></div>
       <div class="bar-row"><div class="bar-label">No on-prem option</div><div class="bar-track"><div class="bar-fill" style="width:72%; background:var(--lose)"></div></div><div class="bar-count">22.4%</div></div>
@@ -208,7 +469,7 @@
   </div>
 
   <section class="panel">
-    <div class="eyebrow">Core Component</div>
+    <div class="eyebrow">Appendix · CRM</div>
     <h2>Competitor Data</h2>
     <div class="sub">Which competitor we faced, their quoted price, and our win rate against them</div>
     <table>
@@ -217,14 +478,14 @@
       <tr><td>Conturo</td><td class="num">11</td><td class="num lose-txt">27.3%</td><td class="num">€126,750</td><td class="num">€121,832</td><td>Incumbency, relationship tenure, on-prem capability</td></tr>
       <tr><td>Ledgerline</td><td class="num">14</td><td class="num">42.9%</td><td class="num">€95,992</td><td class="num">€101,803</td><td>Price and implementation speed</td></tr>
       <tr><td>Pocketlens</td><td class="num">15</td><td class="num win-txt">46.7%</td><td class="num">€20,420</td><td class="num">€19,998</td><td>Already embedded in the member app; a different job, so often a complement rather than a rival</td></tr>
-      <tr><td>In-house build</td><td class="num">5</td><td class="num lose-txt">0.0%</td><td class="num">—</td><td class="num">—</td><td>Internal sunk-cost defense, not a product comparison</td></tr>
+      <tr><td>In-house build</td><td class="num">5</td><td class="num lose-txt">20.0%</td><td class="num">—</td><td class="num">—</td><td>Internal sunk-cost defense, not a product comparison</td></tr>
       <tr><td>No competitor named</td><td class="num">47</td><td class="num win-txt">51.1%</td><td class="num">—</td><td class="num">—</td><td>—</td></tr>
     </table>
     <div class="sub" style="margin-top:6px;">Full tactical detail on each named competitor: <a href="../competitive-landscape.md">competitive-landscape.md</a> and <a href="../../sales-tools/battlecard">battlecard/</a>.</div>
   </section>
 
   <section class="panel">
-    <div class="eyebrow">Core Component</div>
+    <div class="eyebrow">Appendix · CRM</div>
     <h2>Product Feedback</h2>
     <div class="grid2">
       <div>
@@ -248,7 +509,7 @@
   </section>
 
   <section class="panel">
-    <div class="eyebrow">Core Component</div>
+    <div class="eyebrow">Appendix · CRM</div>
     <h2>Sales Process Insights</h2>
     <div class="sub">Rep performance, response time, and demo quality</div>
     <table>
@@ -258,7 +519,7 @@
       <tr><td>Marcus Webb</td><td class="num">33</td><td class="num">42.4%</td><td class="num">3.79</td><td class="num">30.1h</td></tr>
       <tr><td>Anna Kowalski</td><td class="num">34</td><td class="num lose-txt">38.2%</td><td class="num">3.76</td><td class="num">39.2h</td></tr>
     </table>
-    <div class="sub" style="margin:6px 0 14px;">Demo quality is roughly flat across reps — response time is the wider spread, and tracks win rate more closely (see Key Findings above). Not a comment on any individual rep's skill: Anna Kowalski's own documented calls (<a href="../sales-call-analysis/call-01-nordkredit.md">Nordkredit</a>, <a href="../sales-call-analysis/call-13-meadowbrook-financial.md">Meadowbrook Financial</a>) are among the strongest examples in this repo — the aggregate pattern is about response-time process, not individual capability.</div>
+    <div class="sub" style="margin:6px 0 14px;">Demo quality is roughly flat across reps — response time is the wider spread, and tracks win rate more closely (30.4h in won deals against 37.1h in lost ones, below). Not a comment on any individual rep's skill: Anna Kowalski's own documented calls (<a href="../sales-call-analysis/call-01-nordkredit.md">Nordkredit</a>, <a href="../sales-call-analysis/call-13-meadowbrook-financial.md">Meadowbrook Financial</a>) are among the strongest examples in this repo — the aggregate pattern is about response-time process, not individual capability.</div>
 
     <div class="stat-compare">
       <div class="stat-box won"><div class="stat-box-label">Won — avg. sales cycle</div><div class="stat-box-value">95.1 days</div></div>
@@ -270,44 +531,10 @@
     <div class="sub" style="margin-top:14px;">Lead source performance (win rate): Event 66.7% (n=15) · Outbound 44.0% (n=25) · Referral 36.0% (n=25) · Inbound 35.0% (n=20) · Partner 33.3% (n=15). Event-sourced leads convert notably better than any other channel; partner-sourced leads underperform expectations and are worth investigating rather than assumed healthy by default.</div>
   </section>
 
-  <section class="panel">
-    <div class="eyebrow">Third Data Source</div>
-    <h2>What buyers said vs what reps logged</h2>
-    <div class="sub">Eight buyer interviews, run by product marketing two to four weeks after the decision. CRM fields capture what reps think happened; interviews show what buyers actually experienced.</div>
-    <table>
-      <tr><th>Deal</th><th>Outcome</th><th>Rep logged</th><th>Buyer said</th><th>Match</th></tr>
-      <tr><td>OPP-1003 Court Street Bank</td><td>Lost · NexaScore</td><td>Price</td><td>No reference customer at our size</td><td><span class="match match--differs">Differs</span></td></tr>
-      <tr><td>OPP-1020 Ravensworth Bank Group</td><td>Lost · NexaScore</td><td>Data coverage gap</td><td>A regulatory certification we don’t hold</td><td><span class="match match--differs">Differs</span></td></tr>
-      <tr><td>OPP-1005 Baltic Savings Bank</td><td>Lost · Conturo</td><td>Data coverage gap</td><td>Our answer took three weeks; they renewed Conturo</td><td><span class="match match--differs">Differs</span></td></tr>
-      <tr><td>OPP-1012 Harborlight Credit Union</td><td>Lost · Pocketlens</td><td>Incumbent inertia</td><td>Not a top-three problem, and per-seat cost for 60 bankers</td><td><span class="match match--partly">Partly</span></td></tr>
-      <tr><td>OPP-1010 Solvane Bank Group</td><td>Lost · Conturo</td><td>No on-prem option</td><td>No on-prem option</td><td><span class="match match--agree">Agrees</span></td></tr>
-      <tr><td>OPP-1007 Delta Direct Bank</td><td>No decision</td><td>Internal bandwidth</td><td>Core banking migration took every team</td><td><span class="match match--agree">Agrees</span></td></tr>
-      <tr><td>OPP-1001 Nordkredit</td><td>Won · Conturo</td><td>Explainability</td><td>The backtest on their own customers</td><td><span class="match match--differs">Differs</span></td></tr>
-      <tr><td>OPP-1002 Meridian Savings</td><td>Won · Ledgerline</td><td>Explainability</td><td>Evidence model risk could sign off in one meeting</td><td><span class="match match--partly">Partly</span></td></tr>
-    </table>
-    <div class="stat-compare">
-      <div class="stat-box won"><div class="stat-box-label">Rep and buyer agree</div><div class="stat-box-value">2 of 8</div></div>
-      <div class="stat-box"><div class="stat-box-label">Partly agree</div><div class="stat-box-value">2 of 8</div></div>
-      <div class="stat-box lost"><div class="stat-box-label">Different reason</div><div class="stat-box-value">4 of 8</div></div>
-      <div class="stat-box lost"><div class="stat-box-label">Lost ACV where reasons differed</div><div class="stat-box-value">€330k</div></div>
-    </div>
-    <div class="sub" style="margin-top:6px;">Three losses logged as price or data coverage came down to something else in the buyer’s words: a missing reference, a missing certification, and a slow answer before a renewal date. Eight interviews is below the 15–20 a quarter the program aims for, so treat this as a strong hint, not a rate. Reaching that target needs the Head of Sales to make buyer hand-offs part of closing a deal. Full summaries: <a href="./buyer-interviews.md">buyer-interviews.md</a> · method: <a href="./interview-guide.md">interview-guide.md</a>.</div>
-  </section>
-
-  <section class="panel">
-    <div class="eyebrow">So What</div>
-    <h2>Where the findings go</h2>
-    <ul class="routes">
-      <li><span class="owner">Sales enablement</span><b>Battlecards</b><p>NexaScore leads with references and its certification, not only price. Against Conturo, find the renewal date in the first call.</p></li>
-      <li><span class="owner">Product</span><b>Roadmap</b><p>Two gaps with real lost ACV behind them: the regulatory certification (€126k, OPP-1020) and on-prem (€193k, OPP-1010).</p></li>
-      <li><span class="owner">Sales enablement</span><b>Sales training</b><p>Coach two scenarios: answering “who else our size uses this?”, and getting a blocking question answered within a week.</p></li>
-      <li><span class="owner">Product marketing</span><b>Positioning</b><p>Winning buyers talk about a backtest on their own data and a one-meeting model-risk sign-off. Say that, not “explainability”.</p></li>
-    </ul>
-  </section>
 
   <footer>
-    <div><b>Data sources:</b> <a href="./win-loss-crm-export.csv">win-loss-crm-export.csv</a> (100-record CRM export, internal deal data — deal size, sales cycle, lead source, assigned rep) <a href="../sales-call-analysis">sales-call-analysis</a> (qualitative detail on 15 of these deals) and <a href="./buyer-interviews.md">buyer-interviews.md</a> (eight buyer interviews, joined by Opportunity ID).</div>
-    <div style="margin-top:4px;">See also: <a href="./win-loss-infographic.svg">win-loss-infographic.svg</a> — the quarterly exec-readable snapshot; this is the deeper, full-period analysis behind it.</div>
+    <div><b>Data sources:</b> <a href="./win-loss-crm-export.csv">win-loss-crm-export.csv</a> (100 closed deals, with stakeholders, stalled stage and content touched), <a href="./win-loss-interviews.csv">win-loss-interviews.csv</a> (30 coded buyer interviews), <a href="./buyer-interviews.md">buyer-interviews.md</a> (eight in full), and <a href="../sales-call-analysis">sales-call-analysis</a> (call detail on 15 of these deals).</div>
+    <div style="margin-top:4px;">See also: <a href="./win-loss-infographic.svg">win-loss-infographic.svg</a> (quarterly snapshot) <a href="./interview-guide.md">interview-guide.md</a> (how the interviews are run) and <a href="./win-loss-template.xlsx">win-loss-template.xlsx</a> (a blank workbook to run the program).</div>
   </footer>
 
 </div>
