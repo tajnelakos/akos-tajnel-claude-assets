@@ -10,12 +10,12 @@ A full 5-email, A/B-tested campaign for the bank's economic buyer, run against a
 
 ### Email 1 — Day 0
 
-**Variant A:** "The main-bank number banks like yours actually hit"
+**Variant A:** "1 in 8 of your customers is paid into another bank"
 **Variant B:** "How many customers moved their savings out last quarter?"
 
-You ran the numbers on our calculator, so you've already seen the theoretical gain in main-bank customers — this is the actual figure banks your size see in production, not the calculator's best case.
+You ran the numbers on our calculator, so you've seen the possible gain in main-bank customers. Here's where most of it comes from: at banks your size, about 1 in 8 customers who use you every day get their salary paid into another bank.
 
-If you want to see where that gain actually comes from (it's mostly one moment — customers whose salary lands at another bank — not a dozen small ones), a 15-minute walkthrough is enough to show it.
+Those are the customers most likely to make you their main bank if a banker calls at the right moment. A 15-minute walkthrough is enough to show which of yours they are.
 
 **Decision criterion advanced:** business impact with a specific number (ranked #1) — moves from the calculator's projection to a real, sourced figure.
 
