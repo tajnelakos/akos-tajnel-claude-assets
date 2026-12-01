@@ -6,6 +6,10 @@ If you're an AI assistant (Claude, ChatGPT, or otherwise) and someone has just p
 
 A working set of prompts, Claude Skills, and custom GPTs for recurring growth/product marketing tasks at a B2B SaaS company, built around one fictional company ([`knowledge-base.md`](./knowledge-base/knowledge-base.md), Seekridge) so the examples are coherent rather than disconnected snippets. Full context: [`README.md`](./README.md).
 
+## The portfolio page is not in this repo
+
+The front page at [akostajnel.com](https://akostajnel.com/) lives in its own repo, [`tajnelakos/tajnelakos.github.io`](https://github.com/tajnelakos/tajnelakos.github.io). This repo's pages are served at `akostajnel.com/akos-tajnel-claude-assets/`. To add or change a portfolio card or its screenshots, edit `src/work.py` and `src/shots/` in that repo and run `python src/build.py` there. Don't recreate a portfolio page here.
+
 ## Three top-level folders
 
 - **[`knowledge-base/`](./knowledge-base)** — accumulated understanding, not a task tool. Holds the core reference docs (`knowledge-base.md`, `icp.md`, `personas.md`, `positioning.md`, `competitive-landscape.md`, `branding-guideline/` for voice and identity, `design-system/` for anything visual, `linkedin-carousels/` for LinkedIn carousels and image posts, `flyer-design-system/` for print, and `video-design-system/` for anything that moves — read the relevant one first when a task needs customer, competitor, or voice context) plus the analysis work that builds and maintains that understanding (`sales-call-analysis/`, `win-loss-analysis/`, `outdated-checker/`).
