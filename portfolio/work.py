@@ -65,6 +65,11 @@ GROUPS = [
          note="One buyer, one story, one ask. Every block goes value, then benefit, then feature.",
          shots=[("onepager-1", "One-pager: front"), ("onepager-2", "One-pager: back")],
          links=[("Open the full one-pager ↗", P + "marketing-assets/one-pager-builder/one-pager-retail-banking.html"), ("Read the skill ↗", G + "/blob/main/marketing-assets/one-pager-builder/skill.md")]),
+    dict(title="ROI calculator", line="What it costs a bank to win a loan from its own customers, today and with Seekridge. Interactive, with every formula shown.",
+         stat="3 scenarios", stat_note="payback and year-one return",
+         note="Rebuilt from a cost-savings business case I made for banks in my current role. Inputs kept apart from outputs, savings only counted after go-live, and the upside left out unless you switch it on.",
+         shots=[("roi-1", "ROI calculator: inputs and results"), ("roi-2", "How the number is built, line by line"), ("roi-3", "What the business case doesn't count")],
+         links=[("Try the calculator ↗", P + "sales-tools/roi-calculator/cost-savings-calculator.html"), ("Read the skill ↗", G + "/blob/main/sales-tools/roi-calculator/skill.md")]),
   ]),
   ("05", "Content and brand consistency", "Social, print and design systems", [
     dict(title="LinkedIn carousels", line="A carousel system with a slide kit and caption rules, based on the one I built for my current team.",
