@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROI calculator: the cost to win a loan · Seekridge</title>
+<meta name="description" content="Seekridge business case for retail banks: what it costs today to win a loan from your own customers, and what changes when you only contact customers with a live moment. Illustrative figures.">
+<style>
+@font-face { font-family: "Archivo"; font-weight: 600; src: url("../../knowledge-base/flyer-design-system/fonts/Archivo-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 700; src: url("../../knowledge-base/flyer-design-system/fonts/Archivo-Bold.woff2") format("woff2"); }
+@font-face { font-family: "Archivo"; font-weight: 800; src: url("../../knowledge-base/flyer-design-system/fonts/Archivo-ExtraBold.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; src: url("../../knowledge-base/flyer-design-system/fonts/IBMPlexSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 500; src: url("../../knowledge-base/flyer-design-system/fonts/IBMPlexSans-Medium.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; src: url("../../knowledge-base/flyer-design-system/fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; src: url("../../knowledge-base/flyer-design-system/fonts/IBMPlexMono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; src: url("../../knowledge-base/flyer-design-system/fonts/IBMPlexMono-Medium.woff2") format("woff2"); }
+</style>
+<link rel="stylesheet" href="../../knowledge-base/design-system/report-theme.css">
+<style>
+.roi { max-width: 1040px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; }
+.roi-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px 28px; }
+.roi-h { margin: 0 0 6px; font: 800 20px/1.2 var(--font-display); letter-spacing: -.01em; color: var(--ink); display: flex; align-items: center; gap: 10px; }
+.roi-h::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--navy); flex: none; }
+.roi-h--gold::before { background: var(--gold); }
+.roi-sub { margin: 0 0 18px; font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+
+/* Scenario pills */
+.presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.presets span { font: 500 14px/20px var(--font-body); color: var(--ink-soft); margin-right: 4px; }
+.preset { height: 34px; padding: 0 14px; border-radius: var(--r-full); border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 500 14px/1 var(--font-body); cursor: pointer; }
+.preset:hover { border-color: var(--line-strong); }
+.preset.is-on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.presets .print { margin-left: auto; background: transparent; }
+
+/* Layout */
+.roi-grid { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 16px; align-items: start; }
+.inputs { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; }
+fieldset { margin: 0; border: 0; padding: 0; }
+legend { float: left; width: 100%; padding: 0; margin: 0 0 14px; font: 700 16px/1.3 var(--font-display); color: var(--ink); }
+legend + .field { clear: both; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.field:first-of-type { border-top: 0; padding-top: 0; }
+.field label { font: 500 14px/1.35 var(--font-body); color: var(--ink); }
+.field small { grid-column: 1 / -1; font: 400 12.5px/1.45 var(--font-body); color: var(--ink-faint); }
+.box { display: flex; align-items: center; height: 38px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface-2); overflow: hidden; }
+.box:focus-within { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(26,58,92,.14); }
+.box em { font: 500 12px/1 var(--font-mono); font-style: normal; color: var(--ink-faint); padding: 0 0 0 10px; }
+.box em.after { padding: 0 10px 0 0; }
+.box input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; padding: 0 10px; text-align: right; font: 500 14.5px/1 var(--font-mono); color: var(--ink); font-variant-numeric: tabular-nums; -moz-appearance: textfield; }
+.box input::-webkit-outer-spin-button, .box input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.box input:focus { outline: none; }
+.toggle { display: flex; gap: 10px; align-items: flex-start; padding-top: 12px; border-top: 1px solid var(--line); font: 500 14px/1.4 var(--font-body); color: var(--ink); cursor: pointer; }
+.toggle input { margin: 2px 0 0; accent-color: var(--navy); width: 16px; height: 16px; }
+
+/* Results */
+.results { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 18px 22px 20px; }
+.tile.is-key { background: var(--navy); border-color: var(--navy); color: var(--paper); }
+.tile p { margin: 0; font: 500 14px/20px var(--font-body); color: var(--ink-soft); }
+.tile.is-key p { color: rgba(244,243,239,.78); }
+.tile b { display: block; margin: 6px 0 4px; font: 800 38px/1.05 var(--font-display); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tile.is-key b { color: #fff; }
+.tile.is-gold b { color: var(--gold); }
+.tile small { font: 400 13px/1.45 var(--font-body); color: var(--ink-faint); }
+.tile.is-key small { color: rgba(244,243,239,.7); }
+
+/* Cost per loan bars */
+.bars { display: flex; flex-direction: column; gap: 14px; }
+.bar-row { display: grid; grid-template-columns: 128px minmax(0, 1fr) 96px; gap: 12px; align-items: center; }
+.bar-row > span:first-child { font: 500 14px/1.3 var(--font-body); color: var(--ink); }
+.bar { display: flex; height: 30px; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-2); }
+.bar i { display: block; height: 100%; transition: width .35s ease; }
+.bar .out { background: var(--navy); }
+.bar .adv { background: #7390AE; }
+.bar-row.is-new .out { background: var(--gold); }
+.bar-row.is-new .adv { background: var(--gold-light); opacity: .55; }
+.bar-row b { font: 600 15px/1 var(--font-mono); text-align: right; font-variant-numeric: tabular-nums; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; font: 400 13px/18px var(--font-body); color: var(--ink-soft); }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; }
+
+/* Calculation table */
+.calc { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; }
+.calc td { padding: 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.calc td:last-child { text-align: right; font: 500 14.5px/1.4 var(--font-mono); white-space: nowrap; padding-left: 16px; font-variant-numeric: tabular-nums; }
+.calc td small { display: block; margin-top: 3px; font: 400 12px/1.45 var(--font-mono); color: var(--ink-faint); }
+.calc tr.sum td { font-weight: 600; color: var(--ink); border-bottom: 2px solid var(--ink); }
+.calc tr.sum td:last-child { font-weight: 600; }
+.calc tr.neg td:last-child { color: var(--lose); }
+.calc tr.total td { border-bottom: 0; padding-top: 14px; font: 700 16px/1.3 var(--font-display); }
+.calc tr.total td:last-child { font: 700 17px/1.3 var(--font-mono); color: var(--win); }
+.calc tr.head td { text-align: left !important; font-family: var(--font-body) !important; padding-top: 20px; font: 600 12.5px/16px var(--font-body); color: var(--ink-faint); border-bottom: 1px solid var(--line); }
+.calc tr.head:first-child td { padding-top: 0; }
+
+.upside-off { opacity: .55; }
+.upside-note { margin: 12px 0 0; font: 400 13px/1.5 var(--font-body); color: var(--ink-faint); }
+
+/* Honest limits + CTA */
+.limits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.limits div { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-md); padding: 16px 18px; }
+.limits h3 { margin: 0 0 6px; font: 700 15px/1.35 var(--font-display); color: var(--ink); }
+.limits p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink-soft); }
+.roi > .cta { background: var(--navy); border-color: var(--navy); }
+.cta { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; background: var(--navy); color: var(--paper); border-radius: var(--r-lg); padding: 24px 28px; }
+.cta h2 { margin: 0 0 4px; font: 800 22px/1.2 var(--font-display); color: #fff; }
+.cta p { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(244,243,239,.8); max-width: 56ch; }
+.cta a { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: var(--r-full); background: var(--gold-light); color: var(--navy-deep); font: 600 15px/1 var(--font-body); text-decoration: none; white-space: nowrap; }
+.src { padding: 0 4px; font: 400 13px/20px var(--font-body); color: var(--ink-faint); }
+
+@media (max-width: 900px) {
+  .roi-grid { grid-template-columns: 1fr; }
+  .inputs { position: static; }
+  .limits { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .tiles { grid-template-columns: 1fr; }
+  .bar-row { grid-template-columns: 1fr 84px; }
+  .bar-row > span:first-child { grid-column: 1 / -1; }
+  .roi-card { padding: 20px; }
+}
+@media print {
+  .presets, .cta a { display: none; }
+  .inputs { position: static; }
+  .roi-grid { grid-template-columns: 300px 1fr; }
+  .tile.is-key, .bar i, .cta { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sr-foot { margin-top: 24px; }
+}
+</style>
+</head>
+<body>
+<header class="sr-mast">
+  <div class="sr-wrap">
+    <div class="sr-mast__bar">
+      <a class="sr-lockup" href="https://github.com/tajnelakos/akos-tajnel-claude-assets"><img src="../../knowledge-base/flyer-design-system/assets/Logos/pw-lockup-paper.svg" alt="Seekridge"><span class="sr-lockup__div" aria-hidden="true"></span><span class="sr-lockup__product">ROI calculator</span></a>
+    </div>
+    <div class="sr-mast__grid">
+      <div class="sr-mast__hero">
+        <p class="sr-mast__eyebrow">Business case: cost savings</p>
+        <h1 class="sr-mast__title sr-mast__title--long">What it costs you to win a loan from your own customers</h1>
+        <p class="sr-mast__lede">Most lending campaigns go to thousands of customers who aren't planning anything. Put in your own numbers and see what changes when your campaigns and advisors only go to customers with a live moment.</p>
+        <div class="sr-facts"><span class="sr-fact sr-fact--hot">Payback <b id="f-payback">–</b></span><span class="sr-fact">For <b>Head of Retail Banking</b></span><span class="sr-fact">Figures <b>illustrative</b></span></div>
+      </div>
+      <figure class="sr-mast__art"><img src="../../knowledge-base/design-system/dotmaps/dotmap-roi-calculator.svg" alt=""></figure>
+    </div>
+  </div>
+</header>
+
+<main class="roi sr-lift">
+  <section class="roi-card">
+    <div class="presets" role="group" aria-label="Scenario">
+      <span>Scenario</span>
+      <button class="preset" type="button" data-p="conservative">Conservative</button>
+      <button class="preset is-on" type="button" data-p="expected">Expected</button>
+      <button class="preset" type="button" data-p="strong">Strong</button>
+      <button class="preset print" type="button" onclick="window.print()">Save as PDF</button>
+    </div>
+  </section>
+
+  <div class="roi-grid">
+    <form class="inputs" id="inputs" onsubmit="return false">
+      <fieldset class="roi-card">
+        <legend>Your bank today</legend>
+        <div class="field"><label for="customers">Active retail customers</label><div class="box"><input id="customers" type="text" inputmode="decimal" min="0" step="10000"></div><small>The customers Seekridge would analyse. It also sets the licence.</small></div>
+        <div class="field"><label for="loans">Loans funded from existing customers, per year</label><div class="box"><input id="loans" type="text" inputmode="decimal" min="1" step="100"></div><small>Mortgages, car, green and renovation loans.</small></div>
+        <div class="field"><label for="contacts">Customers contacted in lending campaigns, per year</label><div class="box"><input id="contacts" type="text" inputmode="decimal" min="0" step="10000"></div><small>Mail, email, app and call-centre contacts, counted once each.</small></div>
+        <div class="field"><label for="contactCost">Cost per campaign contact</label><div class="box"><em>EUR</em><input id="contactCost" type="text" inputmode="decimal" min="0" step="0.1"></div><small>Blended: production, channel and call-centre time.</small></div>
+        <div class="field"><label for="convToday">Advisor conversations per funded loan</label><div class="box"><input id="convToday" type="text" inputmode="decimal" min="1" step="0.5"></div><small>How many conversations it takes today to fund one loan.</small></div>
+        <div class="field"><label for="convCost">Cost of one advisor conversation</label><div class="box"><em>EUR</em><input id="convCost" type="text" inputmode="decimal" min="0" step="5"></div><small>Prep, the conversation and follow-up, at loaded cost.</small></div>
+      </fieldset>
+
+      <fieldset class="roi-card">
+        <legend>With Seekridge</legend>
+        <div class="field"><label for="contactCut">Fewer campaign contacts</label><div class="box"><input id="contactCut" type="text" inputmode="decimal" min="0" max="90" step="5"><em class="after">%</em></div><small>You contact customers with a live moment, not a whole segment.</small></div>
+        <div class="field"><label for="convNew">Advisor conversations per funded loan</label><div class="box"><input id="convNew" type="text" inputmode="decimal" min="1" step="0.5"></div><small>The advisor opens with the moment and the data behind it.</small></div>
+        <div class="field"><label for="months">Months until moments go live</label><div class="box"><input id="months" type="text" inputmode="decimal" min="0" max="11" step="1"></div><small>Integration and a backtest on your data. Savings start after this.</small></div>
+        <div class="field"><label for="price">Licence per customer analysed, per year</label><div class="box"><em>EUR</em><input id="price" type="text" inputmode="decimal" min="0" step="0.01"></div><small>Illustrative list price for a Tier 1 bank.</small></div>
+        <div class="field"><label for="setup">One-off setup</label><div class="box"><em>EUR</em><input id="setup" type="text" inputmode="decimal" min="0" step="5000"></div></div>
+      </fieldset>
+
+      <fieldset class="roi-card">
+        <legend>Upside: loans you'd otherwise lose</legend>
+        <div class="field"><label for="extra">Extra loans funded</label><div class="box"><input id="extra" type="text" inputmode="decimal" min="0" max="50" step="0.5"><em class="after">%</em></div><small>Customers reached before they sign with another bank.</small></div>
+        <div class="field"><label for="loanSize">Average loan size</label><div class="box"><em>EUR</em><input id="loanSize" type="text" inputmode="decimal" min="0" step="5000"></div></div>
+        <div class="field"><label for="earn">First-year earnings per loan</label><div class="box"><input id="earn" type="text" inputmode="decimal" min="0" step="0.1"><em class="after">%</em></div><small>Arrangement fee plus first-year net interest margin.</small></div>
+        <label class="toggle"><input id="incl" type="checkbox"> Count the upside in the return</label>
+      </fieldset>
+    </form>
+
+    <div class="results">
+      <div class="tiles">
+        <div class="tile is-key"><p>Saved per year, once live</p><b id="o-saving">–</b><small id="o-saving-note"></small></div>
+        <div class="tile is-gold"><p>Return in year one</p><b id="o-roi">–</b><small id="o-roi-note"></small></div>
+        <div class="tile"><p>Cost to win one loan</p><b id="o-cpl">–</b><small id="o-cpl-note"></small></div>
+        <div class="tile"><p>Payback</p><b id="o-payback">–</b><small id="o-payback-note"></small></div>
+      </div>
+
+      <section class="roi-card">
+        <h2 class="roi-h">Where the cost per loan goes</h2>
+        <p class="roi-sub">Same number of loans, fewer wasted contacts and conversations to get there.</p>
+        <div class="bars">
+          <div class="bar-row"><span>Today</span><div class="bar"><i class="out" id="b1o"></i><i class="adv" id="b1a"></i></div><b id="b1">–</b></div>
+          <div class="bar-row is-new"><span>With Seekridge</span><div class="bar"><i class="out" id="b2o"></i><i class="adv" id="b2a"></i></div><b id="b2">–</b></div>
+        </div>
+        <div class="legend"><span><i style="background:var(--navy)"></i>Campaign contacts</span><span><i style="background:#7390AE"></i>Advisor conversations</span><span><i style="background:var(--gold)"></i>With Seekridge</span></div>
+      </section>
+
+      <section class="roi-card">
+        <h2 class="roi-h roi-h--gold">How the number is built</h2>
+        <p class="roi-sub">Every line comes from the inputs on the left. Nothing is hidden.</p>
+        <table class="calc">
+          <tr class="head"><td colspan="2">Campaign contacts</td></tr>
+          <tr><td>Today<small id="c1f"></small></td><td id="c1">–</td></tr>
+          <tr><td>With Seekridge<small id="c2f"></small></td><td id="c2">–</td></tr>
+          <tr class="sum"><td>Saved on campaigns</td><td id="c3">–</td></tr>
+          <tr class="head"><td colspan="2">Advisor time</td></tr>
+          <tr><td>Today<small id="a1f"></small></td><td id="a1">–</td></tr>
+          <tr><td>With Seekridge<small id="a2f"></small></td><td id="a2">–</td></tr>
+          <tr class="sum"><td>Advisor time freed</td><td id="a3">–</td></tr>
+          <tr class="head"><td colspan="2">Year one</td></tr>
+          <tr><td>Savings in year one<small id="y1f"></small></td><td id="y1">–</td></tr>
+          <tr id="uprow"><td>Upside from extra loans<small id="u1f"></small></td><td id="u1">–</td></tr>
+          <tr class="neg"><td>Licence<small id="l1f"></small></td><td id="l1">–</td></tr>
+          <tr class="neg"><td>Setup</td><td id="s1">–</td></tr>
+          <tr class="total"><td>Net benefit in year one</td><td id="n1">–</td></tr>
+        </table>
+        <p class="upside-note" id="upnote"></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="roi-card">
+    <h2 class="roi-h">What this doesn't count</h2>
+    <p class="roi-sub">Worth saying before your finance team does.</p>
+    <div class="limits">
+      <div><h3>Freed time isn't cash yet</h3><p>Advisor time saved only becomes a saving if you use it: more customers per advisor, or fewer hours bought. Most banks put it into more conversations.</p></div>
+      <div><h3>Moments depend on your data</h3><p>How many contacts you can drop depends on your CRM and transaction data. That's why we backtest on your own past loans before go-live, then set these numbers.</p></div>
+      <div><h3>Loan volume stays flat</h3><p>The savings assume you fund the same number of loans. More loans sit in the upside, kept out of the return unless you switch it on.</p></div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div><h2>Check these numbers on your own customers</h2><p>We run a backtest on your past 12 months of loans: which customers showed a moment first, and how early. Then this calculator gets your real numbers.</p></div>
+    <a href="https://github.com/tajnelakos/akos-tajnel-claude-assets/tree/main/sales-tools/roi-calculator">Run a backtest on your customer base</a>
+  </section>
+
+  <p class="src">Seekridge, its prices and every default figure on this page are fictional and illustrative. The model follows a real cost-savings business case built for banks, rebuilt for Seekridge.</p>
+</main>
+
+<footer class="sr-foot"><img src="../../knowledge-base/flyer-design-system/assets/Logos/pw-lockup-paper.svg" alt="Seekridge"><span>ROI calculator · Business case for retail banks · Illustrative figures</span></footer>
+
+<script>
+const PRESETS = {
+  base:         { customers: 900000, loans: 7000, contacts: 600000, contactCost: 2.5, convToday: 8, convCost: 90, price: 0.12, setup: 50000, loanSize: 185000, earn: 2.1 },
+  conservative: { contactCut: 20, convNew: 7.5, months: 4, extra: 1 },
+  expected:     { contactCut: 30, convNew: 7,   months: 3, extra: 2 },
+  strong:       { contactCut: 45, convNew: 6,   months: 3, extra: 4 },
+};
+const $ = id => document.getElementById(id);
+const IDS = ["customers","loans","contacts","contactCost","convToday","convCost","contactCut","convNew","months","price","setup","extra","loanSize","earn"];
+const n = id => Math.max(0, parseFloat(String($(id).value).replace(/[^0-9.]/g, "")) || 0);
+const DEC = { contactCost: 2, price: 2, convToday: 1, convNew: 1, extra: 1, earn: 1 };
+const fmt = id => { const v = n(id); $(id).value = DEC[id] ? grp(v, v % 1 ? DEC[id] : 0) : grp(v); };
+const grp = (x, d = 0) => x.toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d });
+function eur(x) {
+  const a = Math.abs(x), s = x < 0 ? "−" : "";
+  if (a >= 1e9) return `${s}EUR ${grp(a / 1e9, 2)}bn`;
+  if (a >= 1e6) return `${s}EUR ${grp(a / 1e6, 2)}m`;
+  return `${s}EUR ${grp(Math.round(a))}`;
+}
+const eurFull = x => (x < 0 ? "−" : "") + "EUR " + grp(Math.round(Math.abs(x)));
+
+function apply(name) {
+  const p = { ...PRESETS.base, ...PRESETS[name] };
+  IDS.forEach(id => { if (p[id] !== undefined) { $(id).value = p[id]; fmt(id); } });
+  document.querySelectorAll(".preset[data-p]").forEach(b => b.classList.toggle("is-on", b.dataset.p === name));
+  calc();
+}
+
+function calc() {
+  const customers = n("customers"), loans = Math.max(1, n("loans")), contacts = n("contacts"), contactCost = n("contactCost");
+  const convToday = n("convToday"), convCost = n("convCost"), cut = Math.min(90, n("contactCut")) / 100, convNew = n("convNew");
+  const months = Math.min(11, n("months")), price = n("price"), setup = n("setup");
+  const extra = n("extra") / 100, loanSize = n("loanSize"), earn = n("earn") / 100, incl = $("incl").checked;
+  const live = (12 - months) / 12;
+
+  const camp1 = contacts * contactCost, contacts2 = contacts * (1 - cut), camp2 = contacts2 * contactCost;
+  const adv1 = loans * convToday * convCost, adv2 = loans * convNew * convCost;
+  const saveCamp = camp1 - camp2, saveAdv = adv1 - adv2, saving = saveCamp + saveAdv;
+  const savingY1 = saving * live;
+  const extraLoans = loans * extra, upsideYear = extraLoans * loanSize * earn, upsideY1 = upsideYear * live;
+  const licence = customers * price, cost = licence + setup;
+  const benefit = savingY1 + (incl ? upsideY1 : 0);
+  const net = benefit - cost;
+  const roi = cost > 0 ? net / cost : 0;
+  const monthly = (saving + (incl ? upsideYear : 0)) / 12;
+  const payback = monthly > 0 ? months + cost / monthly : Infinity;
+  const cpl1 = (camp1 + adv1) / loans, cpl2 = (camp2 + adv2) / loans;
+
+  $("o-saving").textContent = eur(saving);
+  $("o-saving-note").textContent = `${eur(saveCamp)} on campaigns, ${eur(saveAdv)} of advisor time`;
+  $("o-roi").textContent = cost > 0 ? `${grp(roi, 1)}×` : "–";
+  $("o-roi-note").textContent = `Net benefit ${eur(net)} on ${eur(cost)} spent` + (incl ? ", upside included" : "");
+  $("o-cpl").textContent = eurFull(cpl2);
+  $("o-cpl-note").textContent = `Down from ${eurFull(cpl1)} today (${cpl1 > 0 ? grp((1 - cpl2 / cpl1) * 100) : 0}% less)`;
+  const pb = isFinite(payback) ? (payback < 1 ? "<1 month" : `${grp(payback, 1)} months`) : "Not in year one";
+  $("o-payback").textContent = pb;
+  $("o-payback-note").textContent = `From signing, with ${months} month${months === 1 ? "" : "s"} to go live`;
+  $("f-payback").textContent = pb;
+
+  const max = Math.max(cpl1, cpl2, 1);
+  $("b1o").style.width = (camp1 / loans / max * 100) + "%"; $("b1a").style.width = (adv1 / loans / max * 100) + "%";
+  $("b2o").style.width = (camp2 / loans / max * 100) + "%"; $("b2a").style.width = (adv2 / loans / max * 100) + "%";
+  $("b1").textContent = eurFull(cpl1); $("b2").textContent = eurFull(cpl2);
+
+  $("c1").textContent = eurFull(camp1); $("c1f").textContent = `${grp(contacts)} contacts × EUR ${grp(contactCost, 2)}`;
+  $("c2").textContent = eurFull(camp2); $("c2f").textContent = `${grp(contacts2)} contacts (−${grp(cut * 100)}%) × EUR ${grp(contactCost, 2)}`;
+  $("c3").textContent = eurFull(saveCamp);
+  $("a1").textContent = eurFull(adv1); $("a1f").textContent = `${grp(loans)} loans × ${grp(convToday, 1)} conversations × EUR ${grp(convCost)}`;
+  $("a2").textContent = eurFull(adv2); $("a2f").textContent = `${grp(loans)} loans × ${grp(convNew, 1)} conversations × EUR ${grp(convCost)}`;
+  $("a3").textContent = eurFull(saveAdv);
+  $("y1").textContent = eurFull(savingY1); $("y1f").textContent = `${eur(saving)} a year × ${12 - months} of 12 months live`;
+  $("u1").textContent = eurFull(upsideY1);
+  $("u1f").textContent = `${grp(extraLoans)} extra loans × EUR ${grp(loanSize)} × ${grp(earn * 100, 1)}% × ${12 - months}/12`;
+  $("uprow").classList.toggle("upside-off", !incl);
+  $("upnote").textContent = incl ? "The upside is counted in the net benefit, the return and the payback."
+                                 : `Upside shown but not counted. Switch on "Count the upside in the return" to include it.`;
+  $("l1").textContent = "−" + eurFull(licence); $("l1f").textContent = `${grp(customers)} customers × EUR ${grp(price, 2)}`;
+  $("s1").textContent = "−" + eurFull(setup);
+  $("n1").textContent = eurFull(net);
+}
+
+document.querySelectorAll(".preset[data-p]").forEach(b => b.addEventListener("click", () => apply(b.dataset.p)));
+document.querySelectorAll("#inputs input").forEach(i => i.addEventListener("input", () => {
+  if (["contactCut","convNew","months","extra"].includes(i.id)) document.querySelectorAll(".preset[data-p]").forEach(b => b.classList.remove("is-on"));
+  calc();
+}));
+document.querySelectorAll("#inputs input[type=text]").forEach(i => i.addEventListener("blur", () => fmt(i.id)));
+apply("expected");
+</script>
+</body>
+</html>
