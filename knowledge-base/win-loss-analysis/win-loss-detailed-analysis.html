@@ -121,6 +121,13 @@ td{padding:10px 8px 10px 0;border-bottom:1px solid #ECEBE6} tr:last-child td{bor
 .fl.sm{font-size:13px;gap:6px}
 .rl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4} .rl b{display:block;font-weight:600} .rl span{color:#9CA3AF;font-size:12px}
 @media (max-width:900px){ .fr{grid-template-columns:1fr} }
+.banner{background:#1A3A5C;color:#fff;border-radius:18px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px;overflow:hidden}
+.bn-eye{font-size:12.5px;color:#C9D3DD;letter-spacing:.02em}
+.bn-t{font:700 30px/1.15 'Archivo',sans-serif;margin:4px 0 6px;letter-spacing:-.01em}
+.bn-s{margin:0;font-size:15px;color:#E9C27C;font-weight:500}
+.bn-m{width:200px;flex:none}
+@media (max-width:600px){ .bn-m{display:none} .bn-t{font-size:24px} .banner{padding:20px} }
+.lead{background:#F7F4EC;color:#1C1C1A;border-left:4px solid #C1892E} .lead small{color:#8A5A12} .lead b{color:#1A3A5C}
 .card h2 .open{float:right;font-weight:500;font-size:12.5px;color:#1A3A5C;text-decoration:none}
 .ql2{color:#1A3A5C;font-weight:600;text-decoration:none}
 .kpis .kpi-row{justify-content:flex-start;gap:10px}
@@ -142,7 +149,7 @@ td{padding:10px 8px 10px 0;border-bottom:1px solid #ECEBE6} tr:last-child td{bor
   <main>
     <div class="top"><span class="crumb"><span>Win/loss</span> / <span id="crumbq">Q3 2026</span> / <b id="crumb">Overview</b></span><span class="sp"></span><nav class="qpick" aria-label="Quarter"><a href="#q4-2025/overview" data-q="q4-2025">Q4 2025</a><a href="#q1-2026/overview" data-q="q1-2026">Q1 2026</a><a href="#q2-2026/overview" data-q="q2-2026">Q2 2026</a><a href="#q3-2026/overview" data-q="q3-2026">Q3 2026</a></nav></div>
     <nav class="chips" aria-label="Sections"><a href="#summary" data-sec="summary">All reports</a><a href="#q3-2026/overview" data-sec="overview">Overview</a><a href="#q3-2026/buyers" data-sec="buyers">What buyers told us</a><a href="#q3-2026/quadrant" data-sec="quadrant">Strengths and weak spots</a><a href="#q3-2026/patterns" data-sec="patterns">Where we win and lose</a><a href="#q3-2026/content" data-sec="content">Content that helps</a><a href="#q3-2026/teams" data-sec="teams">What each team should do</a><a href="#q3-2026/deals" data-sec="deals">Deal data</a><a href="#q3-2026/method" data-sec="method">How we did this</a></nav>
-    <div class="wrap">
+    <div class="wrap"><div class="banner"><div><span class="bn-eye">Seekridge · Sales and marketing</span><h1 class="bn-t">Win/loss analysis</h1><p class="bn-s" id="bnsub">Q3 2026 report</p></div><svg class="bn-m" viewBox="0 0 200 90" aria-hidden="true"><path d="M0 80 L40 40 L62 58 L104 14 L150 66 L200 30" fill="none" stroke="#C1892E" stroke-width="3" stroke-linejoin="round" opacity=".9"/><path d="M0 88 L48 56 L78 72 L120 36 L160 78 L200 54" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><circle cx="104" cy="14" r="5" fill="#C1892E"/></svg></div>
 <section class="sec" data-q="summary" data-sec="summary" data-title="Summary of all reports">
   <div class="h"><h1>Summary of all win/loss reports</h1><p>Four quarterly reports, October 2025 to September 2026: how the numbers moved, what keeps coming back, and what each report found and recommended.</p></div>
   <div class="kpis">
@@ -161,7 +168,7 @@ td{padding:10px 8px 10px 0;border-bottom:1px solid #ECEBE6} tr:last-child td{bor
   <div class="grid"><div class="card"><h2>Q4 2025 report <a href="#q4-2025/overview" class="open">Open →</a></h2><p class="s">Our first quarter of win/loss. Reps logged price as the top reason we lost, but we only spoke to 4 buyers, so we can’t tell yet whether that’s true.</p><div class="fr"><div><h4>What we found</h4><ul class="fl sm"><li>We won 12 of 35 deals (34%).</li><li>Price was the most common loss reason in the CRM: 8 of 23 lost deals.</li><li>We lost all 4 deals against Conturo, and all 4 against banks that had built their own tool.</li><li>Reps passed on only 21 of 35 buyer contacts, so we spoke to just 4 buyers.</li></ul></div><div><h4>What we recommended</h4><ol class="rl"><li><b>Talk to more buyers</b><span>Product Marketing</span></li><li><b>Stop chasing banks with their own tool</b><span>Head of Sales</span></li><li><b>Write a Conturo battlecard</b><span>Sales Enablement</span></li></ol></div></div></div><div class="card"><h2>Q1 2026 report <a href="#q1-2026/overview" class="open">Open →</a></h2><p class="s">We won none of the 8 deals where procurement ran the evaluation. And we still aren’t hearing from enough buyers to know why.</p><div class="fr"><div><h4>What we found</h4><ul class="fl sm"><li>We won 9 of 24 deals (38%), up from 34%.</li><li>Procurement-led evaluations: 0 wins out of 8.</li><li>The missing regulatory certification came up in 5 lost deals.</li><li>Yorvale, one of the two buyers who chose us, said seeing the reasons behind their own customers is what convinced their board.</li><li>Only 37 of 59 buyer contacts were passed on over two quarters (63%).</li></ul></div><div><h4>What we recommended</h4><ol class="rl"><li><b>Make the buyer hand-off part of closing a deal</b><span>Head of Sales</span></li><li><b>Offer a backtest to Tier 1 and Tier 2 buyers</b><span>Head of Sales</span></li><li><b>Build a model-risk review pack</b><span>Product Marketing</span></li></ol></div></div></div><div class="card"><h2>Q2 2026 report <a href="#q2-2026/overview" class="open">Open →</a></h2><p class="s">Our best quarter for contract value so far: €1.17M won. The backtest is working: 6 of the 9 banks that ran one signed with us.</p><div class="fr"><div><h4>What we found</h4><ul class="fl sm"><li>We won 10 of 22 deals (45%).</li><li>Every closed deal now comes with the buyer’s contact, so we spoke to 11 buyers, up from 4.</li><li>Three of the eight buyers who chose us said the backtest decided it.</li><li>We lost Marchbanks to NexaScore because we had no bank their size to point to. A first warning sign.</li><li>On-site hosting still cost us 3 deals.</li></ul></div><div><h4>What we recommended</h4><ol class="rl"><li><b>Line up reference customers</b><span>Head of Customer Marketing</span></li><li><b>Send the review pack in every deal</b><span>Head of Sales</span></li><li><b>Scope on-site hosting</b><span>VP Product</span></li></ol></div></div></div><div class="card"><h2>Q3 2026 report <a href="#q3-2026/overview" class="open">Open →</a></h2><p class="s">Larger banks want to hear from a bank their size that already uses us, and we don’t have one yet. Across the last 12 months it came up in 9 of the 16 lost deals we asked about, worth €1.35M a year.</p><div class="fr"><div><h4>What we found</h4><ul class="fl sm"><li>We won 11 of 19 deals (58%), our best quarter yet.</li><li>Only half of the deals reps logged as lost on price were really about price.</li><li>Over 12 months, procurement-led evaluations: 1 win out of 18.</li><li>The backtest keeps working: 7 of the 8 banks that ran one this quarter signed.</li></ul></div><div><h4>What we recommended</h4><ol class="rl"><li><b>Find two large banks to act as references</b><span>Head of Customer Marketing</span></li><li><b>Offer the backtest in every larger deal</b><span>Head of Sales</span></li><li><b>Make a call on the certification</b><span>VP Product</span></li></ol></div></div></div></div>
 </section>
 <section class="sec" data-q="q4-2025" data-sec="overview" data-title="Overview">
-  <div class="h"><h1>Q4 2025 win/loss report</h1><p>35 deals closed between October and December 2025, and 4 conversations with buyers. Prepared in January 2026.</p></div>
+  <div class="h"><h1>Overview</h1><p>35 deals closed between October and December 2025, and 4 conversations with buyers. Prepared in January 2026.</p></div>
   <div class="kpis">
     <div class="kpi k1"><span class="kpi-l">Win rate</span><div class="kpi-row"><b>34%</b></div><small class="kn">we won 12 of 35 deals · first quarter</small></div>
     <div class="kpi k2"><span class="kpi-l">Contract value won</span><div class="kpi-row"><b>€586k</b></div><small class="kn">per year, across 12 deals</small></div>
@@ -260,7 +267,7 @@ td{padding:10px 8px 10px 0;border-bottom:1px solid #ECEBE6} tr:last-child td{bor
   </div>
 </section>
 <section class="sec" data-q="q1-2026" data-sec="overview" data-title="Overview">
-  <div class="h"><h1>Q1 2026 win/loss report</h1><p>24 deals closed between January and March 2026, and 4 conversations with buyers. Prepared in April 2026.</p></div>
+  <div class="h"><h1>Overview</h1><p>24 deals closed between January and March 2026, and 4 conversations with buyers. Prepared in April 2026.</p></div>
   <div class="kpis">
     <div class="kpi k1"><span class="kpi-l">Win rate</span><div class="kpi-row"><b>38%</b><span class="dl up">+3 pts</span></div><small class="kn">we won 9 of 24 deals</small></div>
     <div class="kpi k2"><span class="kpi-l">Contract value won</span><div class="kpi-row"><b>€452k</b><span class="dl dn">−23%</span></div><small class="kn">per year, across 9 deals</small></div>
@@ -359,7 +366,7 @@ td{padding:10px 8px 10px 0;border-bottom:1px solid #ECEBE6} tr:last-child td{bor
   </div>
 </section>
 <section class="sec" data-q="q2-2026" data-sec="overview" data-title="Overview">
-  <div class="h"><h1>Q2 2026 win/loss report</h1><p>22 deals closed between April and June 2026, and 11 conversations with buyers. Prepared in July 2026.</p></div>
+  <div class="h"><h1>Overview</h1><p>22 deals closed between April and June 2026, and 11 conversations with buyers. Prepared in July 2026.</p></div>
   <div class="kpis">
     <div class="kpi k1"><span class="kpi-l">Win rate</span><div class="kpi-row"><b>45%</b><span class="dl up">+8 pts</span></div><small class="kn">we won 10 of 22 deals</small></div>
     <div class="kpi k2"><span class="kpi-l">Contract value won</span><div class="kpi-row"><b>€1.17M</b><span class="dl up">+159%</span></div><small class="kn">per year, across 10 deals</small></div>
@@ -458,7 +465,7 @@ td{padding:10px 8px 10px 0;border-bottom:1px solid #ECEBE6} tr:last-child td{bor
   </div>
 </section>
 <section class="sec" data-q="q3-2026" data-sec="overview" data-title="Overview">
-  <div class="h"><h1>Q3 2026 win/loss report</h1><p>19 deals closed between July and September 2026, and 11 conversations with buyers. Prepared in October 2026.</p></div>
+  <div class="h"><h1>Overview</h1><p>19 deals closed between July and September 2026, and 11 conversations with buyers. Prepared in October 2026.</p></div>
   <div class="kpis">
     <div class="kpi k1"><span class="kpi-l">Win rate</span><div class="kpi-row"><b>58%</b><span class="dl up">+12 pts</span></div><small class="kn">we won 11 of 19 deals</small></div>
     <div class="kpi k2"><span class="kpi-l">Contract value won</span><div class="kpi-row"><b>€836k</b><span class="dl dn">−29%</span></div><small class="kn">per year, across 11 deals</small></div>
@@ -571,7 +578,7 @@ function show(){var st=parse();if(st.q!=='summary')lastQ=st.q;
  secLinks.forEach(function(a){var k=a.dataset.sec;a.classList.toggle('on',k===st.s);if(k!=='summary')a.setAttribute('href','#'+lastQ+'/'+k);});
  qLinks.forEach(function(a){a.classList.toggle('on',a.dataset.q===st.q);a.setAttribute('href','#'+a.dataset.q+'/'+(st.s==='summary'?'overview':st.s));});
  document.body.classList.toggle('is-summary',st.q==='summary');
- var el=document.querySelector('.sec.on');crumb.textContent=el.dataset.title;crumbq.textContent=st.q==='summary'?'All reports':st.q.replace('-',' ').toUpperCase();
+ var el=document.querySelector('.sec.on');document.getElementById('bnsub').textContent=st.q==='summary'?'Summary of all reports · October 2025 to September 2026':{'q4-2025':'Q4 2025 report · October to December 2025','q1-2026':'Q1 2026 report · January to March 2026','q2-2026':'Q2 2026 report · April to June 2026','q3-2026':'Q3 2026 report · July to September 2026'}[st.q];crumb.textContent=el.dataset.title;crumbq.textContent=st.q==='summary'?'All reports':st.q.replace('-',' ').toUpperCase();
  window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},0);}
 window.addEventListener('hashchange',show);show();})();
 </script>
