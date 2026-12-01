@@ -46,7 +46,7 @@ The infographic above is built for a quarterly, exec-facing cadence. This mode i
    - **Product roadmap** (product): feature gaps from lost deals, with the ACV lost against each gap.
    - **Sales training** (sales enablement): the objections that tripped reps up, as coaching scenarios.
    - **Positioning** (product marketing): how buyers compare us with competitors, in their words, so messaging rests on evidence.
-10. **Render as a full analysis page, summary first.** Open with a one-page executive summary: one headline sentence that leads with money, a win-rate trend line, and three recommendations with owners and dates. Then the quadrant, the interview findings, the patterns, a brief for each audience and the close-the-loop table. The five CRM components go in an appendix. Executives read the summary; operators read the appendix. See [`win-loss-detailed-analysis.html`](./win-loss-detailed-analysis.html).
+10. **Render as a light dashboard, one section per screen.** A sidebar switches between sections, so nobody faces a wall of findings. The overview comes first: four number cards, the win-rate trend, why we lost (by contract value), one plain-language takeaway that leads with money, and three recommendations with owners and dates. Other sections: what buyers told us, the quadrant, patterns, content, what each team should do, the CRM detail, and how the work was done. Keep each screen light, and write the way people talk at work: say what a number is ("7 lost deals, worth €610k a year"), not just the number. See [`win-loss-detailed-analysis.html`](./win-loss-detailed-analysis.html).
 
 ## Build the interview pipeline
 
