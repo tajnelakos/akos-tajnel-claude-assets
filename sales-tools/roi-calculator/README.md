@@ -20,7 +20,7 @@ It's rebuilt from a real cost-savings business case Akos made for banks. The reb
 
 ## Files
 
-- [`cost-savings-calculator.html`](./cost-savings-calculator.html) ([open live ↗](https://akostajnel.com/sales-tools/roi-calculator/cost-savings-calculator.html)): the calculator, with the default inputs as the worked example (a Tier 1 bank with 900,000 retail customers and 7,000 loans a year from its own base)
+- [`cost-savings-calculator.html`](./cost-savings-calculator.html) ([open live ↗](https://akostajnel.com/akos-tajnel-claude-assets/sales-tools/roi-calculator/cost-savings-calculator.html)): the calculator, with the default inputs as the worked example (a Tier 1 bank with 900,000 retail customers and 7,000 loans a year from its own base)
 - [`skill.md`](./skill.md): the Claude Skill that turns discovery-call notes into a bank-specific business case using the same model
 
 ## Current limitations
