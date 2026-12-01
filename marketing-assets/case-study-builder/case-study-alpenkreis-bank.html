@@ -3,253 +3,309 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Case study: Alpenkreis Bank + Seekridge</title>
+<title>Case study: Alpenkreis Bank and Seekridge</title>
 <link rel="icon" href="../../knowledge-base/flyer-design-system/assets/Logos/pw-mark-navy.svg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{ --navy:#1A3A5C; --navy-deep:#16324A; --gold:#C1892E; --gold-light:#D9A54B; --paper:#F4F3EF; --ink:#1C1C1A; --ink-soft:#5B6470; --slate:#8A8782; --line:#E1E0D9; --surface:#fff; --surface-2:#FAF9F6; --good:#1F7A4D;
-  --display:'Archivo',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono','SF Mono',Consolas,monospace; }
-*{ box-sizing:border-box; }
-body{ margin:0; padding:32px 16px; background:#E9E8E2; color:var(--ink); font-family:var(--body); -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; gap:32px; }
-.sheet{ width:100%; max-width:860px; min-height:1216px; margin:0 auto; background:var(--paper); border:1px solid var(--line); border-radius:24px; overflow:hidden; display:flex; flex-direction:column; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-.eyebrow{ margin:0 0 12px; display:inline-flex; align-items:center; padding:6px 13px; border-radius:999px; background:var(--navy); color:#fff; font:500 13px/1 var(--body); box-shadow:0 2px 0 rgba(15,42,64,.45); }
-.big{ margin:0 0 10px; font:800 30px/1.08 var(--display); letter-spacing:-.025em; color:var(--ink); text-wrap:balance; }
-.big em{ font-style:normal; color:var(--gold); }
-.lead{ margin:0; font-size:15px; line-height:1.6; color:var(--ink-soft); }
-.body{ padding:30px 44px 34px; display:flex; flex-direction:column; gap:30px; }
+@font-face{ font-family:'Archivo'; font-weight:600; src:url(../../knowledge-base/flyer-design-system/fonts/Archivo-SemiBold.woff2) format('woff2'); }
+@font-face{ font-family:'Archivo'; font-weight:700; src:url(../../knowledge-base/flyer-design-system/fonts/Archivo-Bold.woff2) format('woff2'); }
+@font-face{ font-family:'Archivo'; font-weight:800; src:url(../../knowledge-base/flyer-design-system/fonts/Archivo-ExtraBold.woff2) format('woff2'); }
+@font-face{ font-family:'IBM Plex Sans'; font-weight:400; src:url(../../knowledge-base/flyer-design-system/fonts/IBMPlexSans-Regular.woff2) format('woff2'); }
+@font-face{ font-family:'IBM Plex Sans'; font-weight:500; src:url(../../knowledge-base/flyer-design-system/fonts/IBMPlexSans-Medium.woff2) format('woff2'); }
+@font-face{ font-family:'IBM Plex Sans'; font-weight:600; src:url(../../knowledge-base/flyer-design-system/fonts/IBMPlexSans-SemiBold.woff2) format('woff2'); }
+@font-face{ font-family:'IBM Plex Mono'; font-weight:500; src:url(../../knowledge-base/flyer-design-system/fonts/IBMPlexMono-Medium.woff2) format('woff2'); }
 
-/* Hero */
-.hero{ background:var(--navy); color:var(--paper); padding:28px 44px 34px; }
-.bar{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
-.co{ display:flex; align-items:center; gap:14px; }
-.co img{ height:28px; display:block; }
-.co .x{ font:400 20px/1 var(--body); color:rgba(244,243,239,.5); }
-.co .ak{ font:700 19px/1 var(--display); letter-spacing:-.01em; color:#fff; display:flex; align-items:center; gap:8px; }
-.co .ak i{ width:22px; height:22px; border-radius:6px; background:#fff; display:grid; place-items:center; }
-.co .ak i::before{ content:""; width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-bottom:10px solid var(--navy); }
-.kind{ font:500 13px/1 var(--body); color:var(--navy-deep); background:var(--paper); border-radius:999px; padding:8px 14px; white-space:nowrap; box-shadow:0 2px 0 rgba(0,0,0,.28); }
-.hero-grid{ display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:8px; align-items:center; margin-top:24px; }
-.hero h1{ margin:0 0 14px; font:800 40px/1.06 var(--display); letter-spacing:-.025em; color:#fff; text-wrap:balance; }
-.hero h1 em{ font-style:normal; color:var(--gold-light); }
-.hero .sub{ margin:0; font-size:15.5px; line-height:1.6; color:rgba(244,243,239,.84); max-width:50ch; }
-.art{ margin:0 -34px 0 0; -webkit-mask-image:radial-gradient(ellipse 80% 90% at 50% 45%, #000 60%, transparent 100%); mask-image:radial-gradient(ellipse 80% 90% at 50% 45%, #000 60%, transparent 100%); }
-.art img{ display:block; width:100%; }
-.facts{ display:grid; grid-template-columns:repeat(4,1fr); margin-top:24px; border-top:1px solid rgba(244,243,239,.16); padding-top:18px; }
-.fact{ display:flex; gap:10px; align-items:flex-start; padding-right:12px; }
-.fact + .fact{ border-left:1px solid rgba(244,243,239,.16); padding-left:16px; }
-.fact svg{ width:18px; height:18px; flex:none; stroke:var(--gold-light); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; margin-top:1px; }
-.fact span{ display:block; font:500 12.5px/16px var(--body); color:rgba(244,243,239,.6); }
-.fact b{ display:block; margin-top:3px; font:500 13.5px/1.35 var(--body); color:#fff; }
-
-/* KPI band */
-.kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:-2px; }
-.kpi{ background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:18px 18px 16px; display:flex; flex-direction:column; gap:6px; }
-.kpi b{ font:800 34px/1 var(--display); letter-spacing:-.03em; color:var(--navy); }
-.kpi.is-gold{ background:var(--navy); border-color:var(--navy); }
-.kpi.is-gold b{ color:var(--gold-light); } .kpi.is-gold span{ color:rgba(244,243,239,.82); } .kpi.is-gold small{ color:rgba(244,243,239,.55); }
-.kpi span{ font-size:13px; line-height:1.4; color:var(--ink-soft); }
-.kpi small{ margin-top:auto; font:400 12px/14px var(--body); color:var(--slate); }
-
-/* Challenge / solution / results */
-.csr{ display:grid; grid-template-columns:1fr 1fr 1fr; border-radius:24px; overflow:hidden; background:var(--navy-deep); color:var(--paper); }
-.csr > div{ padding:22px 22px 24px; }
-.csr > div + div{ border-left:1px solid rgba(244,243,239,.12); }
-.csr h3{ margin:0 0 12px; display:inline-flex; padding:5px 12px; border-radius:999px; background:var(--gold-light); color:var(--navy-deep); font:600 13px/1 var(--body); }
-.csr p{ margin:0; font-size:13.8px; line-height:1.55; color:rgba(244,243,239,.88); }
-.csr ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:8px; }
-.csr li{ position:relative; padding-left:16px; font-size:13.5px; line-height:1.45; color:rgba(244,243,239,.9); }
-.csr li::before{ content:"→"; position:absolute; left:0; color:var(--gold-light); }
-.csr li b{ color:#fff; }
-
-/* Context + quote */
-.ctx{ display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:24px; align-items:start; }
-.quote{ position:relative; background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:22px 22px 20px; }
-.quote .qi{ width:40px; height:40px; border-radius:12px; background:var(--gold-light); display:grid; place-items:center; margin-bottom:14px; font:800 34px/1 var(--display); color:var(--navy-deep); padding-top:12px; }
-.quote .qi svg{ width:18px; height:18px; stroke:var(--navy-deep); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-.quote blockquote{ margin:0 0 14px; font:700 17px/1.4 var(--display); letter-spacing:-.01em; color:var(--ink); }
-.quote cite{ font-style:normal; display:block; font:600 13px/1.4 var(--body); color:var(--ink); }
-.quote cite span{ display:block; font:400 12px/1.4 var(--body); color:var(--ink-soft); }
-.stat-inline{ margin-top:16px; display:flex; gap:14px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
-.stat-inline b{ font:800 30px/1 var(--display); letter-spacing:-.03em; color:var(--gold); white-space:nowrap; }
-.stat-inline span{ font-size:13px; line-height:1.45; color:var(--ink-soft); }
-
-/* Page 2: opportunities by type */
-.types{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-.type{ border-radius:20px; background:var(--surface); border:1px solid var(--line); overflow:hidden; display:flex; flex-direction:column; }
-.type-head{ padding:16px 18px 14px; background:var(--navy); color:#fff; }
-.type:first-child .type-head{ background:var(--ink); }
-.type-head span{ display:inline-flex; padding:4px 10px; border-radius:999px; background:rgba(244,243,239,.14); font:500 12px/1 var(--body); color:#fff; }
-.type-head b{ display:block; margin-top:6px; font:800 36px/1 var(--display); letter-spacing:-.03em; }
-.type-head small{ display:block; margin-top:4px; font-size:12.5px; color:rgba(244,243,239,.75); }
-.type-body{ padding:14px 18px 16px; display:flex; flex-direction:column; gap:10px; flex:1; }
-.split{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
-.split li{ display:flex; justify-content:space-between; gap:8px; font-size:12.8px; color:var(--ink-soft); }
-.split li b{ font:600 13px/1.4 var(--body); color:var(--ink); }
-.closed{ margin-top:auto; border-top:1px solid var(--line); padding-top:10px; }
-.closed span{ display:block; font:600 12.5px/14px var(--body); color:var(--slate); }
-.closed b{ display:block; margin-top:4px; font:800 22px/1.1 var(--display); letter-spacing:-.02em; color:var(--good); }
-.closed small{ font-size:12px; color:var(--ink-soft); }
-
-/* Funnel */
-.funnel{ display:flex; flex-direction:column; gap:8px; }
-.fun{ display:grid; grid-template-columns:170px 1fr 120px; gap:14px; align-items:center; }
-.fun .lab{ font:600 13.5px/1.3 var(--body); color:var(--ink); }
-.fun .lab small{ display:block; font:400 12px/1.3 var(--body); color:var(--ink-soft); }
-.fun .bar{ height:34px; border-radius:10px; background:var(--navy); display:flex; align-items:center; padding:0 12px; font:600 12.5px/1 var(--body); color:#fff; }
-.fun:last-child .bar{ background:var(--gold-light); color:var(--navy-deep); }
-.fun .val{ font:800 22px/1 var(--display); letter-spacing:-.02em; color:var(--navy); text-align:right; }
-.fun:last-child .val{ color:var(--gold); }
-
-/* Rollout */
-.road{ list-style:none; margin:0; padding:16px; display:grid; grid-template-columns:repeat(4,1fr); gap:10px; background:var(--navy); border-radius:22px; }
-.road li{ position:relative; border-radius:14px; padding:14px 16px 16px; background:rgba(244,243,239,.06); border:1px solid rgba(244,243,239,.14); }
-.road li::after{ content:""; position:absolute; right:-8px; top:50%; width:6px; height:6px; border-top:2px solid rgba(244,243,239,.4); border-right:2px solid rgba(244,243,239,.4); transform:translateY(-50%) rotate(45deg); }
-.road li:last-child::after{ display:none; }
-.road li:last-child{ background:var(--gold-light); border-color:var(--gold-light); }
-.road .w{ display:block; font:500 12.5px/16px var(--body); color:rgba(244,243,239,.65); }
-.road h4{ margin:6px 0 3px; font:700 16px/1.2 var(--display); color:#fff; }
-.road p{ margin:0; font-size:12.5px; line-height:1.4; color:rgba(244,243,239,.75); }
-.road li:last-child .w{ color:rgba(22,50,74,.7); } .road li:last-child h4{ color:var(--navy-deep); } .road li:last-child p{ color:rgba(22,50,74,.85); }
-
-.cta{ border-radius:22px; padding:24px 26px; background:var(--gold-light); color:var(--navy-deep); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:20px; align-items:center; }
-.cta h2{ margin:0; font:800 26px/1.08 var(--display); letter-spacing:-.02em; }
-.cta p{ margin:6px 0 0; font-size:14px; line-height:1.5; color:rgba(22,50,74,.85); }
-.btn{ font:600 15px/20px var(--body); background:var(--navy-deep); color:#fff; border-radius:12px; padding:13px 18px; white-space:nowrap; text-decoration:none; }
-
-.note{ margin:0; font:400 12px/16px var(--body); color:var(--slate); }
-.band{ margin-top:auto; background:var(--navy-deep); color:rgba(244,243,239,.78); padding:16px 44px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; font:400 13px/16px var(--body); }
-.band img{ height:20px; display:block; } .band b{ color:#fff; font-weight:500; }
-.pageno{ color:rgba(244,243,239,.55); font-size:12px; }
-
+:root{ --navy:#1A3A5C; --navy-deep:#16324A; --gold:#C1892E; --gold-light:#D9A54B; --paper:#F4F3EF; --ink:#1C1C1A; --ink-soft:#4E5763; --slate:#8A8782; --line:#DEDCD4; --white:#fff;
+  --display:'Archivo',system-ui,sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',monospace; }
 @page{ size:A4; margin:0; }
-@media print{ body{ background:none; padding:0; gap:0; } .sheet{ border:0; border-radius:0; max-width:none; min-height:297mm; break-after:page; } }
-@media (max-width:720px){
-  .hero, .body{ padding-left:22px; padding-right:22px; } .band{ padding:16px 22px; } .sheet{ min-height:0; }
-  .hero-grid, .ctx, .cta{ grid-template-columns:1fr; } .art{ max-width:320px; margin:0; } .hero h1{ font-size:32px; }
-  .facts, .kpis{ grid-template-columns:1fr 1fr; row-gap:14px; } .fact:nth-child(3){ border-left:0; padding-left:0; }
-  .csr, .types{ grid-template-columns:1fr; } .csr > div + div{ border-left:0; border-top:1px solid rgba(244,243,239,.12); }
-  .fun{ grid-template-columns:1fr 80px; } .fun .bar{ grid-column:1 / -1; grid-row:2; }
-  .road{ grid-template-columns:1fr 1fr; } .road li::after{ display:none; } .bar, .co{ flex-wrap:wrap; }
-}
+*{ box-sizing:border-box; }
+html{ background:#E4E2DB; }
+body{ margin:0; padding:24px 0; color:var(--ink); font-family:var(--body); -webkit-font-smoothing:antialiased; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.page{ width:210mm; height:297mm; margin:0 auto 24px; background:var(--paper); position:relative; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 6px 28px rgba(20,30,45,.18); }
+@media print{ html{ background:none; } body{ padding:0; } .page{ margin:0; box-shadow:none; page-break-after:always; } }
+
+/* type */
+p{ margin:0; }
+.eyebrow{ font:500 7.6pt/1 var(--mono); letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
+h2{ margin:0 0 2.4mm; font:800 15pt/1.12 var(--display); letter-spacing:-.02em; color:var(--navy-deep); }
+.prose p{ font-size:9.4pt; line-height:1.56; color:var(--ink); }
+.prose p + p{ margin-top:2.2mm; }
+.prose p.eyebrow{ font:500 7.6pt/1 var(--mono); color:var(--gold); }
+.prose p.eyebrow + h2 + p{ margin-top:0; }
+.prose h2:not(:first-child){ margin-top:6mm; }
+
+/* logos */
+.logos{ display:flex; align-items:center; gap:3.5mm; }
+.logos img{ height:6.4mm; display:block; }
+.logos .x{ font:400 12pt/1 var(--body); opacity:.5; }
+.ak{ font:700 11.5pt/1 var(--display); letter-spacing:-.01em; display:flex; align-items:center; gap:2mm; }
+.ak i{ width:5.2mm; height:5.2mm; border-radius:1.4mm; background:currentColor; display:grid; place-items:center; }
+.ak i::before{ content:""; width:0; height:0; border-left:1.4mm solid transparent; border-right:1.4mm solid transparent; border-bottom:2.4mm solid var(--navy); }
+
+/* running header and footer, pages 2-3 */
+.run{ display:flex; justify-content:space-between; align-items:center; padding:9mm 16mm 0; color:var(--navy-deep); }
+.run .logos img{ height:5.2mm; }
+.run .ak{ font-size:9.5pt; } .run .ak i{ width:4.4mm; height:4.4mm; } .run .ak i::before{ border-bottom-color:var(--paper); }
+.run .eyebrow{ color:var(--slate); }
+.foot{ margin-top:auto; padding:0 16mm 8mm; display:flex; justify-content:space-between; gap:8mm; font:400 6.8pt/1.45 var(--body); color:var(--slate); }
+.foot b{ font-weight:500; color:var(--ink-soft); }
+
+/* quotes */
+.quote{ position:relative; }
+.quote blockquote{ margin:0; font:700 12.5pt/1.32 var(--display); letter-spacing:-.012em; color:var(--navy-deep); }
+.quote blockquote::before{ content:"“"; display:block; height:7mm; font:800 30pt/1 var(--display); color:var(--gold); }
+.quote cite{ display:block; margin-top:2.6mm; font:normal 400 8pt/1.4 var(--body); color:var(--ink-soft); }
+.quote cite b{ display:block; font-weight:600; color:var(--ink); }
+.person{ display:flex; gap:4mm; align-items:center; margin-top:3mm; }
+.person img{ width:13mm; height:13mm; border-radius:50%; object-fit:cover; flex:none; }
+.person cite{ margin:0; }
+
+/* ---------- page 1 ---------- */
+.cover-top{ background:var(--navy); color:#fff; padding:7mm 16mm 5mm; display:flex; justify-content:space-between; align-items:center; }
+.cover-top .eyebrow{ color:var(--gold-light); }
+.cover-photo{ height:78mm; position:relative; }
+.cover-photo img{ width:100%; height:100%; object-fit:cover; object-position:50% 38%; display:block; }
+.cover-head{ background:var(--navy); color:#fff; padding:7mm 16mm 7mm; display:grid; grid-template-columns:1fr 68mm; gap:9mm; align-items:center; position:relative; }
+.cover-head::before{ content:""; position:absolute; left:16mm; top:0; width:22mm; height:1.4mm; background:var(--gold); }
+.cover-head h1{ margin:0; font:800 22pt/1.06 var(--display); letter-spacing:-.025em; text-wrap:balance; }
+.cover-head h1 em{ font-style:normal; color:var(--gold-light); }
+.cover-head p{ font-size:8.7pt; line-height:1.55; color:rgba(244,243,239,.84); }
+.p1-body{ display:grid; grid-template-columns:1fr 50mm; gap:10mm; padding:6.5mm 16mm 4mm; }
+.side{ display:flex; flex-direction:column; gap:5mm; }
+.facts{ border-top:1.2mm solid var(--navy); padding-top:3mm; }
+.facts dl{ margin:0; display:grid; gap:2.4mm; }
+.facts dt{ font:500 6.8pt/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--slate); }
+.facts dd{ margin:.9mm 0 0; font-size:8.4pt; line-height:1.35; color:var(--ink); }
+.glance{ background:var(--white); border-bottom:1px solid var(--line); padding:4.4mm 16mm; display:grid; grid-template-columns:repeat(4,1fr); gap:6mm; }
+.glance div + div{ border-left:1px solid var(--line); padding-left:6mm; }
+.glance div b{ display:block; font:800 15pt/1 var(--display); letter-spacing:-.02em; color:var(--navy); }
+.glance div span{ display:block; margin-top:.8mm; font-size:7.8pt; line-height:1.35; color:var(--ink-soft); }
+.glance div:first-of-type b{ color:var(--gold); }
+.p1-body .quote{ margin-top:4mm; padding-top:3mm; border-top:1px solid var(--line); }
+
+/* ---------- page 2 ---------- */
+.p2-story{ display:grid; grid-template-columns:1fr 1fr; gap:9mm; padding:7mm 16mm 0; }
+.p2-story .quote{ margin-top:4.5mm; }
+.p2-story .quote blockquote{ font-size:11pt; }
+.moment{ margin:7mm 16mm 6mm; background:var(--navy); color:#fff; border-radius:3.5mm; overflow:hidden; display:grid; grid-template-columns:72mm 1fr; }
+.moment .ph{ position:relative; }
+.moment .ph img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:42% 50%; }
+.moment .txt{ padding:6mm 7mm 6mm; }
+.moment .eyebrow{ color:var(--gold-light); }
+.moment h2{ margin:1.6mm 0 1.6mm; color:#fff; font-size:13.5pt; }
+.moment .intro{ font-size:8.8pt; line-height:1.5; color:rgba(244,243,239,.86); }
+.moment h3{ margin:3.6mm 0 1.6mm; font:600 7pt/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:rgba(244,243,239,.6); }
+.moment ul{ margin:0; padding:0; list-style:none; display:grid; gap:1.3mm; }
+.moment li{ position:relative; padding-left:4.4mm; font-size:8.6pt; line-height:1.4; }
+.moment li::before{ content:""; position:absolute; left:0; top:1.4mm; width:2mm; height:2mm; border-radius:50%; background:var(--gold-light); }
+.moment .gets{ font-size:8.6pt; line-height:1.45; color:rgba(244,243,239,.9); }
+.moment .stat{ margin-top:3.6mm; padding-top:3.2mm; border-top:1px solid rgba(244,243,239,.18); display:flex; gap:4mm; align-items:baseline; }
+.moment .stat b{ font:800 17pt/1 var(--display); color:var(--gold-light); letter-spacing:-.02em; white-space:nowrap; }
+.moment .stat span{ font-size:8.3pt; line-height:1.4; color:rgba(244,243,239,.86); }
+
+/* ---------- page 3 ---------- */
+.p3{ padding:7mm 16mm 0; }
+.p3 .lede{ font-size:9.4pt; line-height:1.55; color:var(--ink-soft); max-width:150mm; }
+.types{ display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin-top:6mm; }
+.type{ background:var(--white); border:1px solid var(--line); border-radius:3mm; padding:4mm 4.2mm; display:flex; flex-direction:column; }
+.type .eyebrow{ color:var(--navy); }
+.type b{ margin-top:2.4mm; font:800 17pt/1 var(--display); letter-spacing:-.02em; color:var(--gold); }
+.type .what{ margin-top:1mm; font-size:8.2pt; font-weight:500; color:var(--ink); }
+.type p{ margin-top:2.4mm; font-size:8pt; line-height:1.45; color:var(--ink-soft); }
+.type small{ margin-top:auto; padding-top:2.6mm; font-size:7.4pt; color:var(--slate); }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:9mm; margin-top:9mm; }
+.h3{ margin:0 0 3mm; font:700 10pt/1.2 var(--display); color:var(--navy-deep); }
+.funnel{ display:grid; gap:2.2mm; }
+.funnel .r{ display:grid; grid-template-columns:24mm 1fr; gap:3mm; align-items:center; }
+.funnel .l{ font-size:7.8pt; line-height:1.25; color:var(--ink); }
+.funnel .l small{ display:block; color:var(--slate); font-size:7pt; }
+.track{ display:flex; align-items:center; gap:2mm; }
+.bar{ height:6mm; background:var(--navy); border-radius:1.2mm; display:flex; align-items:center; padding:0 2.2mm; color:#fff; font:600 7.8pt/1 var(--body); }
+.track > span{ font-size:7.6pt; color:var(--slate); }
+.bar.g{ background:var(--gold); }
+.note{ margin-top:2.6mm; font-size:7.2pt; line-height:1.4; color:var(--slate); }
+.timeline{ display:grid; gap:0; border-left:1.2mm solid var(--line); margin-left:1mm; }
+.timeline div{ position:relative; padding:0 0 3mm 5mm; }
+.timeline div::before{ content:""; position:absolute; left:-2.3mm; top:.6mm; width:3.4mm; height:3.4mm; border-radius:50%; background:var(--paper); border:1mm solid var(--navy); }
+.timeline div:last-child::before{ background:var(--gold); border-color:var(--gold); }
+.timeline div:last-child{ padding-bottom:0; }
+.timeline b{ display:block; font:600 8.4pt/1.2 var(--body); color:var(--ink); }
+.timeline span{ display:block; margin-top:.6mm; font-size:7.8pt; line-height:1.35; color:var(--ink-soft); }
+.close{ display:grid; grid-template-columns:42mm 1fr; gap:8mm; align-items:center; margin-top:9mm; padding-top:8mm; border-top:1px solid var(--line); }
+.close img{ width:42mm; height:42mm; border-radius:3mm; object-fit:cover; }
+.close blockquote{ font-size:15pt; }
+.takeaway{ margin-top:9mm; font:800 13.5pt/1.25 var(--display); letter-spacing:-.015em; color:var(--navy-deep); max-width:160mm; }
+.takeaway em{ font-style:normal; color:var(--gold); }
+.cta{ margin:auto 16mm 6mm; background:var(--gold-light); border-radius:3.5mm; padding:6mm 7mm; display:flex; justify-content:space-between; align-items:center; gap:8mm; }
+.cta b{ display:block; font:800 13pt/1.2 var(--display); color:var(--navy-deep); }
+.cta p{ margin-top:1.4mm; font-size:8.6pt; line-height:1.45; color:var(--navy-deep); }
+.cta a{ flex:none; background:var(--navy-deep); color:#fff; text-decoration:none; font:600 9pt/1 var(--body); padding:3.6mm 5.4mm; border-radius:2mm; }
 </style>
 </head>
 <body>
 
-<!-- ===================== FRONT ===================== -->
-<div class="sheet">
-  <header class="hero">
-    <div class="bar">
-      <div class="co"><img src="../../knowledge-base/flyer-design-system/assets/Logos/pw-lockup-paper.svg" alt="Seekridge"><span class="x">×</span><span class="ak"><i></i>Alpenkreis Bank</span></div>
-      <span class="kind">Case study: retail banking</span>
+<!-- ============ PAGE 1 ============ -->
+<section class="page" id="page-1">
+  <div class="cover-top">
+    <div class="logos" style="color:#fff">
+      <img src="../../knowledge-base/flyer-design-system/assets/Logos/pw-lockup-paper.svg" alt="Seekridge">
+      <span class="x">×</span>
+      <span class="ak"><i></i>Alpenkreis Bank</span>
     </div>
-    <div class="hero-grid">
-      <div>
-        <h1>How Alpenkreis Bank found <em>€52M of new business</em> in its own customer base</h1>
-        <p class="sub">A regional bank with 40,000 customers used Seekridge to spot whose savings were starting to leave, whose salary landed elsewhere and who was ready for a mortgage, and to put each opportunity in front of the right banker at the right time.</p>
-      </div>
-      <figure class="art"><img src="../../knowledge-base/design-system/dotmaps/dotmap-case-alpenkreis.svg" alt=""></figure>
-    </div>
-    <div class="facts">
-      <div class="fact"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><div><span>Customer</span><b>Alpenkreis Bank</b></div></div>
-      <div class="fact"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg><div><span>Industry</span><b>Retail banking</b></div></div>
-      <div class="fact"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg><div><span>Focus</span><b>Deposits, main bank, mortgages</b></div></div>
-      <div class="fact"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><span>Market</span><b>Germany, 14 branches</b></div></div>
-    </div>
-  </header>
+    <span class="eyebrow">Case study · Retail banking · Germany</span>
+  </div>
+  <div class="cover-photo"><img src="photos/cover-meeting.jpg" alt="A banker talking with a couple across a desk"></div>
+  <div class="cover-head">
+    <h1>How Alpenkreis Bank found <em>EUR 52m of new business</em> in customers it already had</h1>
+    <p>A regional bank with 40,000 customers used Seekridge to see whose savings were starting to leave, whose salary landed elsewhere and who was getting ready for a bigger home. Then it told its bankers who to call each week, and why.</p>
+  </div>
+  <div class="glance">
+      <div><b>EUR 52.1m</b><span>kept or lent in six months</span></div>
+    <div><b>958 deals</b><span>closed, from 4,860 moments</span></div>
+    <div><b>286 salaries</b><span>switched in from other banks</span></div>
+    <div><b>14 branches</b><span>live in six months</span></div>
+  </div>
 
-  <main class="body">
-    <section>
-      <p class="eyebrow">Results in the first six months</p>
-      <div class="kpis">
-        <div class="kpi is-gold"><b>€52.1M</b><span>Deposits kept and new lending from Seekridge moments</span><small>€20.7M savings kept · €31.4M mortgages</small></div>
-        <div class="kpi"><b>4,860</b><span>New opportunities found in the existing base</span><small>Deposits, main bank, mortgage</small></div>
-        <div class="kpi"><b>31,200</b><span>Customer records read with transaction and market data</span><small>78% of all customers</small></div>
-        <div class="kpi"><b>286</b><span>Salaries switched in from other banks</span><small>Now their main bank</small></div>
+  <div class="p1-body">
+    <div>
+      <div class="prose">
+        <p class="eyebrow" style="margin-bottom:2mm">Why now</p>
+        <h2>The money was leaving quietly</h2>
+        <p>At the 2025 year-end review, Alpenkreis saw that EUR 38m of savings had left in twelve months. Most of it went to digital banks paying more interest. Nobody had called those customers. Nobody had known they were going.</p>
+        <p>Bankers did get a list every month. But it was just names, with no reason attached, and most of them never got a call. Meanwhile the bank spent most of its marketing budget winning new customers.</p>
       </div>
-    </section>
-
-    <section class="csr">
-      <div><h3>Challenge</h3><p>Alpenkreis knew its customers’ accounts, but not where their financial lives had moved. Salaries paid in elsewhere, savings drifting to digital banks and mortgages taken with other lenders stayed invisible until the money had gone.</p></div>
-      <div><h3>Solution</h3><p>Seekridge read the bank’s own transaction, savings and customer data, with questions to its AI agent and market data, and turned it into ranked moments, each with the reason attached, delivered as tasks in the bankers’ CRM.</p></div>
-      <div><h3>Results</h3><ul><li><b>€52.1M</b> kept or lent in six months</li><li><b>958</b> deals closed, from 4,860 moments</li><li><b>14 of 14</b> branches live by month six</li></ul></div>
-    </section>
-
-    <section class="ctx">
-      <div>
-        <p class="eyebrow">Context</p>
-        <h2 class="big">The best leads were already <em>customers.</em></h2>
-        <p class="lead">Like most regional banks, Alpenkreis competed hard for new customers, while its own customers quietly moved salaries, savings and mortgages to other banks. Bankers received monthly lists, but with no reason attached, most names went uncalled. The bank wanted to know who to call each week, and why, before a competitor did.</p>
-        <div class="stat-inline"><b>1 in 4</b><span>Alpenkreis customers turned out to have their salary paid in at another bank.</span></div>
-      </div>
-      <figure class="quote">
-        <div class="qi">“</div>
-        <blockquote>“We used to find out a customer had moved their savings when the balance was already gone. Now our bankers call weeks earlier, and they know exactly why.”</blockquote>
-        <cite>Katrin Albers<span>Head of Retail Banking, Alpenkreis Bank</span></cite>
+      <figure class="quote" style="margin-left:0;margin-right:0;margin-bottom:0">
+        <blockquote>We used to find out a customer had moved their savings when the balance was already gone. By then there's nothing left to talk about.</blockquote>
+        <div class="person"><img src="photos/katrin-albers.jpg" alt=""><cite><b>Katrin Albers</b>Head of Retail Banking, Alpenkreis Bank</cite></div>
       </figure>
-    </section>
-  </main>
-  <div class="band"><img src="../../knowledge-base/flyer-design-system/assets/Logos/pw-lockup-paper.svg" alt="Seekridge"><span><b>seekridge.example</b>&nbsp;&nbsp;&nbsp;hello@seekridge.example</span><span class="pageno">Seekridge and Alpenkreis Bank are fictional; all figures are illustrative, page 1/2</span></div>
-</div>
+    </div>
 
-<!-- ===================== BACK ===================== -->
-<div class="sheet">
-  <main class="body" style="padding-top:40px">
-    <section>
-      <p class="eyebrow">New opportunities identified, by type</p>
-      <h2 class="big">4,860 moments in six months, <em>in customers the bank already had.</em></h2>
-      <div class="types" style="margin-top:16px">
-        <article class="type">
-          <div class="type-head"><span>Deposits</span><b>2,140</b><small>opportunities found</small></div>
-          <div class="type-body">
-            <ul class="split"><li>Money starting to leave<b>1,310</b></li><li>Balance drifting down<b>830</b></li></ul>
-            <div class="closed"><span>Closed</span><b>€20.7M</b><small>560 savers kept, average €37k</small></div>
-          </div>
-        </article>
-        <article class="type">
-          <div class="type-head"><span>Main bank</span><b>1,520</b><small>opportunities found</small></div>
-          <div class="type-body">
-            <ul class="split"><li>Salary landing elsewhere<b>1,060</b></li><li>Bills paid from elsewhere<b>460</b></li></ul>
-            <div class="closed"><span>Closed</span><b>286 salaries</b><small>Now their main bank</small></div>
-          </div>
-        </article>
-        <article class="type">
-          <div class="type-head"><span>Mortgages</span><b>1,200</b><small>opportunities found</small></div>
-          <div class="type-body">
-            <ul class="split"><li>Ready for a mortgage<b>740</b></li><li>Mortgage elsewhere<b>460</b></li></ul>
-            <div class="closed"><span>Closed</span><b>€31.4M</b><small>112 mortgages, average €280k</small></div>
-          </div>
-        </article>
+    <aside class="side">
+      <div class="facts"><dl>
+        <div><dt>Bank</dt><dd>Alpenkreis Bank, 14 branches around Hamburg</dd></div>
+        <div><dt>Customers</dt><dd>40,000 retail customers</dd></div>
+        <div><dt>Focus</dt><dd>Savings, main bank, mortgages</dd></div>
+        <div><dt>Led by</dt><dd>Katrin Albers, Head of Retail Banking</dd></div>
+        <div><dt>Data used</dt><dd>Transactions, savings, CRM, the bank's AI agent, market and interest-rate data</dd></div>
+        <div><dt>Live</dt><dd>All branches since September 2026</dd></div>
+      </dl></div>
+    </aside>
+  </div>
+
+  <div class="foot"><span>Seekridge, Alpenkreis Bank and the people named are fictional, all figures are illustrative and the photos are stock images.</span><b>1/3</b></div>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section class="page" id="page-2">
+  <div class="run">
+    <div class="logos"><img src="../../knowledge-base/flyer-design-system/assets/Logos/pw-lockup-navy.svg" alt="Seekridge"><span class="x">×</span><span class="ak"><i></i>Alpenkreis Bank</span></div>
+    <span class="eyebrow">Case study</span>
+  </div>
+
+  <div class="p2-story">
+    <div class="prose">
+      <p class="eyebrow" style="margin-bottom:2mm">The decision</p>
+      <h2>Why Alpenkreis chose Seekridge</h2>
+      <p>The bank looked at two other options. Its group's data team offered to build a model in-house, in about a year. A second vendor offered a customer score, with a methodology document behind it.</p>
+      <p>Katrin asked for something else: proof on the bank's own customers. Within a week, Seekridge ran a backtest on the bank's 2025 data. Seven in ten customers who moved their savings that year had shown a moment at least four weeks before they left. And every moment came with the data points behind it, in plain words.</p>
+      <figure class="quote" style="margin:4.5mm 0 0">
+        <blockquote>A score tells me someone is likely to leave. A moment tells my banker what happened and what to say. That's what gets a call made.</blockquote>
+        <cite><b>Katrin Albers</b>Head of Retail Banking, Alpenkreis Bank</cite>
+      </figure>
+    </div>
+    <div class="prose">
+      <p class="eyebrow" style="margin-bottom:2mm">Getting live</p>
+      <h2>The hard part</h2>
+      <p>Seekridge's side was quick. The backtest results were ready in the first week, and the first moments came straight after. The work was on the bank's side, in two places.</p>
+      <p>First, data protection. The bank's data protection officer reviewed every data source before go-live, and wanted the backtest run on pseudonymised data first. That's the right order for a bank, and it set the pace.</p>
+      <p>Second, the CRM. Alpenkreis wanted moments as tasks in the bankers' existing CRM, not in another tool to log into. Building that connection with the bank's IT team took a month. It was worth it: on day one of the pilot, every moment was already where the bankers work.</p>
+      <figure class="quote" style="margin:4.5mm 0 0">
+        <blockquote>Most of my calls now start with something the customer actually did. They don't feel like sales calls, and customers notice.</blockquote>
+        <div class="person"><img src="photos/jana-petersen.jpg" alt=""><cite><b>Jana Petersen</b>Personal banker, Hamburg-Altona branch</cite></div>
+      </figure>
+    </div>
+  </div>
+
+  <div class="moment">
+    <div class="ph"><img src="photos/moment-family.jpg" alt="A young family unpacking moving boxes in a new home"></div>
+    <div class="txt">
+      <p class="eyebrow">What a moment looks like</p>
+      <h2>A growing family that needs a bigger home</h2>
+      <p class="intro">One of the moments Alpenkreis bankers got most often.</p>
+      <h3>The data points behind it</h3>
+      <ul>
+        <li>Child benefit for a new child started arriving</li>
+        <li>Regular spending at baby and children's shops</li>
+        <li>Income up over the last three months</li>
+        <li>Questions to the bank's AI agent about borrowing for a bigger home</li>
+        <li>Market data: larger homes for sale nearby, and current mortgage rates</li>
+      </ul>
+      <h3>What the banker gets</h3>
+      <p class="gets">A task in the CRM with the reason in plain words, and the next step: offer a mortgage conversation.</p>
+      <div class="stat"><b>41 of 112</b><span>new mortgages came from 310 growing-family moments. Before, most of these families would have gone to an online broker, and the bank would have found out too late.</span></div>
+    </div>
+  </div>
+
+  <div class="foot"><span>Seekridge, Alpenkreis Bank and the people named are fictional, all figures are illustrative and the photos are stock images.</span><b>2/3</b></div>
+</section>
+
+<!-- ============ PAGE 3 ============ -->
+<section class="page" id="page-3">
+  <div class="run">
+    <div class="logos"><img src="../../knowledge-base/flyer-design-system/assets/Logos/pw-lockup-navy.svg" alt="Seekridge"><span class="x">×</span><span class="ak"><i></i>Alpenkreis Bank</span></div>
+    <span class="eyebrow">Case study</span>
+  </div>
+
+  <div class="p3">
+    <p class="eyebrow" style="margin-bottom:2mm">The results</p>
+    <h2 style="font-size:19pt">Six months in, EUR 52.1m kept or lent</h2>
+    <p class="lede">4,860 moments, all in customers the bank already had. Here's what they turned into.</p>
+
+    <div class="types">
+      <div class="type"><span class="eyebrow">Savings</span><b>EUR 20.7m</b><span class="what">kept, from 560 savers</span><p>Money starting to leave, or a balance drifting down. Bankers called before the money went.</p><small>2,140 moments found</small></div>
+      <div class="type"><span class="eyebrow">Main bank</span><b>286 salaries</b><span class="what">switched in from other banks</span><p>Salary landing elsewhere, or bills paid from another account. Now Alpenkreis is their main bank.</p><small>1,520 moments found</small></div>
+      <div class="type"><span class="eyebrow">Mortgages</span><b>EUR 31.4m</b><span class="what">in 112 new mortgages</span><p>Getting ready for a bigger home, or a mortgage with another lender coming up for renewal.</p><small>1,200 moments found</small></div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <p class="h3">From moment to closed deal</p>
+        <div class="funnel">
+          <div class="r"><span class="l">Moments found</span><div class="track"><div class="bar" style="width:88%">4,860</div><span>100%</span></div></div>
+          <div class="r"><span class="l">Banker called<small>within two weeks</small></span><div class="track"><div class="bar" style="width:61.6%">3,410</div><span>70%</span></div></div>
+          <div class="r"><span class="l">Offer made</span><div class="track"><div class="bar" style="width:33.4%">1,850</div><span>38%</span></div></div>
+          <div class="r"><span class="l">Closed</span><div class="track"><div class="bar g" style="width:17.6%">958</div><span>20%</span></div></div>
+        </div>
+        <p class="note">EUR 20.7m savings kept + EUR 31.4m new mortgages = EUR 52.1m, plus 286 salaries switched in.</p>
       </div>
-    </section>
-
-    <section>
-      <p class="eyebrow">From moment to closed business</p>
-      <div class="funnel">
-        <div class="fun"><div class="lab">Moments found<small>Ranked, with the reason</small></div><div class="bar" style="width:100%">100%</div><div class="val">4,860</div></div>
-        <div class="fun"><div class="lab">Banker contacted<small>Within two weeks</small></div><div class="bar" style="width:70%">70%</div><div class="val">3,410</div></div>
-        <div class="fun"><div class="lab">Offer made<small>Savings, salary switch or mortgage</small></div><div class="bar" style="width:38%">38%</div><div class="val">1,850</div></div>
-        <div class="fun"><div class="lab">Closed<small>€52.1M kept or lent</small></div><div class="bar" style="width:20%">20%</div><div class="val">958</div></div>
+      <div>
+        <p class="h3">How the rollout went</p>
+        <div class="timeline">
+          <div><b>April</b><span>Data connected, backtest in week one</span></div>
+          <div><b>May</b><span>Data protection review and CRM connection</span></div>
+          <div><b>June – July</b><span>Pilot in two Hamburg branches</span></div>
+          <div><b>August – September</b><span>All 14 branches</span></div>
+        </div>
       </div>
-      <p class="note" style="margin-top:10px">Closed value: €20.7M savings kept + €31.4M new mortgage lending = €52.1M, plus 286 salaries switched in.</p>
-    </section>
+    </div>
 
-    <section>
-      <p class="eyebrow">How the rollout went</p>
-      <ol class="road">
-        <li><span class="w">April</span><h4>Connect</h4><p>CRM, transaction and AI-agent data linked</p></li>
-        <li><span class="w">May</span><h4>Backtest</h4><p>Moments checked against 2025 outcomes</p></li>
-        <li><span class="w">June – July</span><h4>Pilot</h4><p>Two Hamburg branches</p></li>
-        <li><span class="w">August – September</span><h4>All 14 branches</h4><p>Rolled out on the pilot’s numbers</p></li>
-      </ol>
-    </section>
+    <figure class="close quote" style="margin-left:0;margin-right:0;margin-bottom:0">
+      <img src="photos/katrin-albers.jpg" alt="Katrin Albers">
+      <div>
+        <blockquote>Seekridge found EUR 52m of new business in our own customer base. Now our bankers start every week knowing who to call, and why.</blockquote>
+        <cite><b>Katrin Albers</b>Head of Retail Banking, Alpenkreis Bank</cite>
+      </div>
+    </figure>
 
-    <section class="cta">
-      <div><h2>Find the moments in your own customer base.</h2><p>Share a sample of your data. In 30 minutes, we’ll show you the opportunities in it, and the evidence behind each one.</p></div>
-      <a class="btn" href="#">Book a live test</a>
-    </section>
-  </main>
-  <div class="band"><img src="../../knowledge-base/flyer-design-system/assets/Logos/pw-lockup-paper.svg" alt="Seekridge"><span><b>seekridge.example</b>&nbsp;&nbsp;&nbsp;hello@seekridge.example</span><span class="pageno">Seekridge and Alpenkreis Bank are fictional; all figures are illustrative, page 2/2</span></div>
-</div>
+    <p class="takeaway">Alpenkreis's next EUR 50m was already in its customer base. <em>Seekridge showed its bankers who to call, when, and why.</em></p>
+  </div>
+
+  <div class="cta">
+    <div><b>Find the moments in your own customer base.</b><p>Share a sample of your data. In 30 minutes, we'll show you the moments in it and the data behind each one.</p></div>
+    <a href="mailto:hello@seekridge.example">Book a live test</a>
+  </div>
+
+  <div class="foot"><span>Seekridge, Alpenkreis Bank and the people named are fictional, all figures are illustrative and the photos are stock images (Pexels: RDNE Stock project, Alwyn Dias, Poli Godoy, cottonbro studio). seekridge.example · hello@seekridge.example</span><b>3/3</b></div>
+</section>
 
 </body>
 </html>
