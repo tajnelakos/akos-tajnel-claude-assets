@@ -1,6 +1,7 @@
 """Capture the screenshots shown inside the portfolio dropdowns.
 Each shot scrolls a page so an anchor text sits near the top, then captures the viewport.
-Run from the repo root: python portfolio/make-shots.py"""
+Run from the repo root: python portfolio/make-shots.py [name ...]
+pkg-4 (the spreadsheet preview) comes from marketing-assets/packaging/matrix-preview.py."""
 import pathlib
 from playwright.sync_api import sync_playwright
 from PIL import Image
@@ -20,6 +21,9 @@ SHOTS = {
   "calls-2": ("knowledge-base/sales-call-analysis/call-analysis-summary.html", "HASH:findings", 1280, 820),
   "campaigns-1": ("marketing-assets/persona-email-sequence/campaign-performance-analysis.html", "HASH:overview", 1280, 820),
   "campaigns-2": ("marketing-assets/persona-email-sequence/campaign-performance-analysis.html", "HASH:subjects", 1280, 820),
+  "pkg-1": ("marketing-assets/packaging/seekridge-packages.html", "SLIDE:2", 1980, 1200),
+  "pkg-2": ("marketing-assets/packaging/seekridge-packages.html", "SLIDE:5", 1980, 1200),
+  "pkg-3": ("marketing-assets/packaging/seekridge-packages.html", "SLIDE:7", 1980, 1200),
   "competitors-1": ("sales-tools/competitor-monitoring/competitor-analyses.html", None, 1280, 820),
   "competitors-2": ("sales-tools/competitor-monitoring/competitor-analyses.html", "Germany, Austria and Switzerland", 1280, 820),
   "bc-1": ("sales-tools/battlecard/nexascore.html", None, 1280, 900),
@@ -53,6 +57,10 @@ with sync_playwright() as p:
         pg.goto(url); pg.wait_for_timeout(1500)
         if anchor and anchor.startswith("HASH:"): anchor = None
         y = 0
+        if anchor and anchor.startswith("SLIDE:"):
+            tmp = OUT / f"{name}.png"; pg.locator(".slide").nth(int(anchor[6:]) - 1).screenshot(path=str(tmp))
+            im = Image.open(tmp).convert("RGB"); im.thumbnail((1200, 1200)); im.save(OUT / f"{name}.jpg", quality=72, optimize=True)
+            tmp.unlink(); pg.close(); print("ok", name); continue
         if anchor and anchor.startswith("PAGE:"):
             el = pg.locator(f"#page-{anchor[5:]}"); tmp = OUT / f"{name}.png"; el.screenshot(path=str(tmp))
             im = Image.open(tmp).convert("RGB"); im.thumbnail((1200, 1400))
