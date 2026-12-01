@@ -1,9 +1,13 @@
-"""Draws a spreadsheet-style preview of the packaging matrix for the portfolio (portfolio/shots/pkg-4.jpg).
-Run from the repo root: python marketing-assets/packaging/matrix-preview.py"""
+"""Draws a spreadsheet-style preview of the packaging matrix for the portfolio card (pkg-4.jpg).
+The portfolio front page lives in its own repo (tajnelakos/tajnelakos.github.io), so the image is written
+to that repo's src/shots folder. Point SHOTS at it if your checkout is somewhere else.
+Run from the repo root: SHOTS=../tajnelakos.github.io/src/shots python marketing-assets/packaging/matrix-preview.py"""
+import os
 import pathlib, html, openpyxl
 from playwright.sync_api import sync_playwright
 from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
+SHOTS = pathlib.Path(os.environ.get("SHOTS", ROOT.parent / "tajnelakos.github.io/src/shots"))
 wb = openpyxl.load_workbook(ROOT / "marketing-assets/packaging/seekridge-packaging-matrix.xlsx")
 ws = wb["Moments platform"]
 rows = []
@@ -30,10 +34,10 @@ thead th{{height:20px}} col.a{{width:170px}} col.b{{width:360px}} col.c{{width:1
 </style></head><body><div class="bar">seekridge-packaging-matrix.xlsx</div><div class="fx">fx&nbsp;&nbsp;Moments platform: features by package</div>
 <table><colgroup><col style="width:34px"><col class="a"><col class="b"><col class="c"><col class="d"><col class="e"></colgroup>
 <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>{''.join(rows)}</table><div class="tabs">{tabs}</div></body></html>"""
-tmp = ROOT / "portfolio/shots/_matrix.html"; tmp.write_text(page)
+tmp = SHOTS / "_matrix.html"; tmp.write_text(page)
 with sync_playwright() as p:
     kw = {"executable_path": "/usr/bin/google-chrome"} if pathlib.Path("/usr/bin/google-chrome").exists() else {}
     b = p.chromium.launch(**kw); pg = b.new_page(viewport={"width": 1280, "height": 820})
-    pg.goto(tmp.as_uri()); pg.wait_for_timeout(500); png = ROOT / "portfolio/shots/pkg-4.png"; pg.screenshot(path=str(png)); b.close()
-im = Image.open(png).convert("RGB"); im.thumbnail((1200, 1400)); im.save(ROOT / "portfolio/shots/pkg-4.jpg", quality=72, optimize=True)
+    pg.goto(tmp.as_uri()); pg.wait_for_timeout(500); png = SHOTS / "pkg-4.png"; pg.screenshot(path=str(png)); b.close()
+im = Image.open(png).convert("RGB"); im.thumbnail((1200, 1400)); im.save(SHOTS / "pkg-4.jpg", quality=72, optimize=True)
 png.unlink(); tmp.unlink(); print("ok pkg-4")
