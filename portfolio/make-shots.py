@@ -26,9 +26,9 @@ SHOTS = {
   "bc-3": ("sales-tools/battlecard/conturo.html", None, 1280, 900),
   "bc-4": ("sales-tools/battlecard/pocketlens.html", None, 1280, 900),
   "bc-detail": ("sales-tools/battlecard/nexascore.html", "Where they", 1280, 900),
-  "case-1": ("marketing-assets/case-study-builder/case-study-alpenkreis-bank.html", None, 1100, 1000),
-  "case-2": ("marketing-assets/case-study-builder/case-study-alpenkreis-bank.html", "New opportunities by type", 1100, 1000),
-  "case-3": ("marketing-assets/case-study-builder/case-study-alpenkreis-bank.html", "From moment to closed business", 1100, 1000),
+  "case-1": ("marketing-assets/case-study-builder/case-study-alpenkreis-bank.html", "PAGE:1", 900, 1180),
+  "case-2": ("marketing-assets/case-study-builder/case-study-alpenkreis-bank.html", "PAGE:2", 900, 1180),
+  "case-3": ("marketing-assets/case-study-builder/case-study-alpenkreis-bank.html", "PAGE:3", 900, 1180),
   "onepager-1": ("marketing-assets/one-pager-builder/one-pager-retail-banking.html", None, 1000, 1300),
   "onepager-2": ("marketing-assets/one-pager-builder/one-pager-retail-banking.html", "Call before", 1000, 1300),
   "trifold-1": ("knowledge-base/flyer-design-system/examples/trifold-retail-banks.html", None, 1280, 900),
@@ -49,6 +49,10 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={"width": w, "height": h})
         pg.goto((ROOT / rel).as_uri()); pg.wait_for_timeout(1500)
         y = 0
+        if anchor and anchor.startswith("PAGE:"):
+            el = pg.locator(f"#page-{anchor[5:]}"); tmp = OUT / f"{name}.png"; el.screenshot(path=str(tmp))
+            im = Image.open(tmp).convert("RGB"); im.thumbnail((1200, 1400))
+            im.save(OUT / f"{name}.jpg", quality=72, optimize=True); tmp.unlink(); pg.close(); print("ok", name); continue
         if anchor:
             y = pg.evaluate(FIND, anchor)
             if y is None: print("ANCHOR NOT FOUND", name); pg.close(); continue

@@ -6,14 +6,16 @@ Case studies are usually the most fabricated piece of B2B content in the buildin
 
 ## The approach
 
-Takes a closed-won account's real CRM record and/or call transcript — not a rep's plausible-sounding summary of how the deal went — and produces a Challenge/Solution/Results case study, citing which specific artifact backs each claim. Explicitly separates "this happened, and we have proof" from "this would be a nice claim to make," including the often-skipped step of flagging that a quote pulled from a sales call transcript needs the customer's own consent before it can run as a public testimonial.
+Two stages. First, a source-checked draft built from a closed-won account's real CRM record and call transcripts, citing what backs each claim and flagging what isn't confirmed yet, including the customer's sign-off before any quote runs. Then, once results are in, a finished three-page PDF that reads like a story rather than a form: why the bank acted, why it chose Seekridge, what it took to go live, one moment explained, and the results, carried by quotes from the buyer and a banker on the ground, with stock photos. The skill covers the structure, the quote rules, the tone, which photos to find and how to lay out the pages.
 
 ## Files
 
-- [`skill.md`](./skill.md) — the Claude Skill definition
-- [`example.md`](./example.md) — Nordkredit, built from the actual win-loss CRM record and sales-call-analysis transcript already in this repo
-- [`case-study-nordkredit.html`](https://tajnelakos.github.io/akos-tajnel-claude-assets/marketing-assets/case-study-builder/case-study-nordkredit.html) — the same Nordkredit draft as a designed page, with what is and isn't confirmed
-- [`case-study-alpenkreis-bank.html`](https://tajnelakos.github.io/akos-tajnel-claude-assets/marketing-assets/case-study-builder/case-study-alpenkreis-bank.html) — what a finished, customer-facing case study looks like once results are in: Alpenkreis Bank (the demo bank in the product screens) after six months. Front and back, with KPIs (customer records enriched, new opportunities found by type, closed business value), challenge / solution / results, a customer quote and the rollout. Every figure and the quote are illustrative, and labeled as such
+- [`skill.md`](./skill.md): the Claude Skill definition, both stages
+- [`case-study-alpenkreis-bank.pdf`](./case-study-alpenkreis-bank.pdf) ([HTML](https://tajnelakos.github.io/akos-tajnel-claude-assets/marketing-assets/case-study-builder/case-study-alpenkreis-bank.html)): the finished case study. Alpenkreis Bank, the demo bank in the product screens, six months after go-live. Every figure, name and quote is illustrative and labelled as such, and the photos are stock images from Pexels
+- [`photos/`](./photos): the cropped photos the case study uses
+- [`make-pdf.py`](./make-pdf.py): prints a case study page to an A4 PDF and warns if a page overflows
+- [`example.md`](./example.md): the stage 1 draft for Nordkredit, built from the real win-loss CRM record and sales-call transcript in this repo
+- [`case-study-nordkredit.html`](https://tajnelakos.github.io/akos-tajnel-claude-assets/marketing-assets/case-study-builder/case-study-nordkredit.html): the same Nordkredit draft as a page, with what is and isn't confirmed
 
 ## Why this account specifically
 
