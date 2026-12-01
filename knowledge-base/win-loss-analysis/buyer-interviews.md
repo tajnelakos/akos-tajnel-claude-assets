@@ -30,7 +30,7 @@ Thirty buyer interviews were run over the trailing twelve months, using the [int
 - **Buyer said:** NexaScore was a little cheaper, but that wasn't it. They asked both vendors for a bank of their size already live. NexaScore named two; we named none.
 - **Competitor view:** NexaScore passed the same live-demo test we set for them, so the demo stopped being a difference.
 - **Quote:** "The price gap was small. The reference gap wasn't."
-- **Goes to:** Positioning (reference programme for Tier 1), Sales training (the "who else our size uses this" question).
+- **Goes to:** Positioning (proof at Tier 1 scale: a launch-partner bank), Sales training (the "who else our size uses this" question).
 
 ### OPP-1020 · Ravensworth Bank Group · lost to NexaScore · €126,372
 

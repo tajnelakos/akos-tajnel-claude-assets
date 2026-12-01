@@ -13,7 +13,7 @@ A running record of what each quarterly win/loss report found, what was decided,
 **Decided**
 | Decision | Owner | Due |
 |---|---|---|
-| Build a Tier 1 reference programme: two banks above 2M customers taking reference calls | Head of Customer Marketing | 31 Mar 2027 |
+| Win one large bank as a launch partner: better terms for a bank already in late-stage talks, in return for being a reference and a case study. Until then, lead with results from our biggest current customers | Head of Sales | 31 Mar 2027 |
 | Offer the backtest in every Tier 1 and Tier 2 evaluation | Head of Sales | From 1 Jan 2027 |
 | Yes, no or a date on the regulatory certification | VP Product | 31 Jan 2027 |
 | Send the review pack before the model-risk meeting is booked, in every deal | Head of Sales | From 1 Nov 2026 |
