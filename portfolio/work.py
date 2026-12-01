@@ -78,3 +78,18 @@ GROUPS = [
          links=[("Web ↗", P + "knowledge-base/design-system/components.html"), ("Video ↗", P + "knowledge-base/video-design-system/preview.html"), ("Print ↗", G + "/tree/main/knowledge-base/flyer-design-system")]),
   ]),
 ]
+
+# Real, published work from my current role (shown in its own section, not with the Seekridge assets).
+PH = "https://www.pricehubble.com/"
+REAL = [
+    dict(title="PriceHubble website: homepage and industry pages",
+         line="The new homepage and the mortgage lending, insurance and real estate pages, all built around one engine: Seed, Signal, Sell.",
+         stat="4 pages", stat_note="Live on pricehubble.com",
+         text="Made together with PriceHubble's web designer: I shaped the messaging and the page structure, the designer did the visual design. Each industry page opens on that buyer's own problem, then shows the same engine in their terms: refinancing and risk for lenders, moves and underinsurance for insurers, new mandates for real estate agents.",
+         shots=[("ph-home-1", "Homepage: hero"), ("ph-home-2", "Homepage: one engine, four industries"),
+                ("ph-mortgage-1", "Mortgage and lending page"), ("ph-mortgage-2", "Mortgage and lending: Seed, Signal, Sell"),
+                ("ph-insurance-1", "Insurance page"), ("ph-insurance-2", "Insurance: Seed, Signal, Sell"),
+                ("ph-realtors-1", "Real estate agents page"), ("ph-realtors-2", "Real estate agents: Seed, Signal, Sell")],
+         links=[("See the homepage ↗", PH), ("Mortgage lending ↗", PH + "industries/mortgage-lending"),
+                ("Insurance ↗", PH + "industries/insurers"), ("Real estate ↗", PH + "industries/realtors")]),
+]

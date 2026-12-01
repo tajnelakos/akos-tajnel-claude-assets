@@ -1,6 +1,6 @@
 <header class="nav" id="top">
   <div class="wrap nav__in">
-    <nav class="nav__links" aria-label="Sections"><a href="#top">Home</a><a href="#about">About</a><a href="#work">Work</a><a href="#ai">How I use AI</a><a href="#contact">Contact</a></nav>
+    <nav class="nav__links" aria-label="Sections"><a href="#top">Home</a><a href="#about">About</a><a href="#real">Real work</a><a href="#work">Work</a><a href="#ai">How I use AI</a><a href="#contact">Contact</a></nav>
     <a class="brand" href="#top"><b>Akos Tajnel</b><span>Product Marketing Lead</span></a>
     <div class="nav__social">
       <a href="https://www.linkedin.com/in/akos-tajnel/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
@@ -61,6 +61,15 @@
         <div class="ui-card rv"><h3>Content and brand</h3><p>LinkedIn, print and video, all from one set of brand rules.</p></div>
         <div class="ui-card rv"><h3>AI workflows</h3><p>Claude skills that turn all of the above into a repeatable process.</p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="real">
+    <div class="wrap">
+      <p class="kicker">Real work</p>
+      <h2>Published at PriceHubble</h2>
+      <p class="sec__intro">Live work from my current role, public and in use today. Click to take a look.</p>
+      <div class="cards cards--real">{REAL}</div>
     </div>
   </section>
 
@@ -174,13 +183,13 @@ var FILM = "{P}knowledge-base/video-design-system/assets/Films/segment-retail-le
     b.addEventListener('click', function () {
       $$('.filter').forEach(function (x) { x.classList.toggle('is-on', x === b); x.setAttribute('aria-pressed', x === b); });
       var g = b.getAttribute('data-g');
-      $$('.card').forEach(function (c) { c.hidden = g !== 'all' && c.getAttribute('data-g') !== g; });
+      $$('#work .card').forEach(function (c) { c.hidden = g !== 'all' && c.getAttribute('data-g') !== g; });
     });
   });
 
   // Pop-up
   var modal = $('#modal'), cur = 0, lastFocus = null;
-  function visible() { return $$('.card').filter(function (c) { return !c.hidden; }).map(function (c) { return +c.getAttribute('data-i'); }); }
+  function visible() { var sec = PROJECTS[cur].sec; return $$('.card[data-s="' + sec + '"]').filter(function (c) { return !c.hidden; }).map(function (c) { return +c.getAttribute('data-i'); }); }
   function strip(p) {
     var cls = p.tall ? 'strip strip--tall' : 'strip';
     var imgs = p.shots.map(function (s) { return '<img src="' + IMG[s[0]] + '" alt="' + s[1].replace(/"/g, '&quot;') + '">'; }).join('');
@@ -193,6 +202,7 @@ var FILM = "{P}knowledge-base/video-design-system/assets/Films/segment-retail-le
     $('#m-stat').textContent = p.stat; $('#m-note').textContent = p.note;
     var body = '';
     if (p.video) body += '<div class="film"><video src="' + FILM + '" poster="' + IMG.poster + '" preload="metadata" playsinline aria-label="Seekridge retail banking film"></video><button class="film__play" type="button" aria-label="Play the film">' + PLAY + '</button></div>';
+    if (p.text) body += '<p class="modal__text">' + p.text + '</p>';
     if (p.shots.length) body += strip(p);
     $('#m-body').innerHTML = body;
     $('#m-links').innerHTML = p.links.map(function (l, k) { return '<a class="btn ' + (k === 0 ? 'btn--solid' : 'btn--line') + '" href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>'; }).join('');

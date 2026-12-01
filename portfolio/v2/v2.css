@@ -256,3 +256,5 @@ p { margin: 0; }
   .lb { padding: 20px; }
   .repo { padding: 28px 22px; }
 }
+
+.modal__text { max-width: 68ch; margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: inherit; }
