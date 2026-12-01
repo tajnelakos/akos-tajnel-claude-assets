@@ -7,18 +7,19 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "portfolio" / "shots"
 # name: (page, anchor text or None for the top, viewport width, viewport height)
+ONLY = set(__import__("sys").argv[1:])
 SHOTS = {
   "launch-1": ("marketing-assets/product-launch-process/launch-process.html", None, 1280, 820),
   "launch-2": ("marketing-assets/product-launch-process/launch-process.html", "Each stage produces what the next one needs", 1280, 820),
   "launch-3": ("marketing-assets/product-launch-process/launch-process.html", "Demo readiness, by market and use case", 1280, 820),
   "launch-4": ("marketing-assets/product-launch-process/launch-process.html", "Feedback, measured against the launch KPIs", 1280, 820),
-  "winloss-1": ("knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html", None, 1280, 820),
-  "winloss-2": ("knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html", "Key findings", 1280, 820),
-  "winloss-3": ("knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html", "Buyer Demographics", 1280, 820),
-  "calls-1": ("knowledge-base/sales-call-analysis/call-analysis-summary.html", None, 1280, 820),
-  "calls-2": ("knowledge-base/sales-call-analysis/call-analysis-summary.html", "Buying moment distribution", 1280, 820),
-  "campaigns-1": ("marketing-assets/persona-email-sequence/campaign-performance-analysis.html", None, 1280, 820),
-  "campaigns-2": ("marketing-assets/persona-email-sequence/campaign-performance-analysis.html", "Key findings", 1280, 820),
+  "winloss-1": ("knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html", "HASH:q3-2026/overview", 1280, 820),
+  "winloss-2": ("knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html", "HASH:summary", 1280, 820),
+  "winloss-3": ("knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html", "HASH:q3-2026/quadrant", 1280, 820),
+  "calls-1": ("knowledge-base/sales-call-analysis/call-analysis-summary.html", "HASH:overview", 1280, 820),
+  "calls-2": ("knowledge-base/sales-call-analysis/call-analysis-summary.html", "HASH:findings", 1280, 820),
+  "campaigns-1": ("marketing-assets/persona-email-sequence/campaign-performance-analysis.html", "HASH:overview", 1280, 820),
+  "campaigns-2": ("marketing-assets/persona-email-sequence/campaign-performance-analysis.html", "HASH:subjects", 1280, 820),
   "competitors-1": ("sales-tools/competitor-monitoring/competitor-analyses.html", None, 1280, 820),
   "competitors-2": ("sales-tools/competitor-monitoring/competitor-analyses.html", "Germany, Austria and Switzerland", 1280, 820),
   "bc-1": ("sales-tools/battlecard/nexascore.html", None, 1280, 900),
@@ -46,8 +47,11 @@ with sync_playwright() as p:
     kw = {"executable_path": "/usr/bin/google-chrome"} if pathlib.Path("/usr/bin/google-chrome").exists() else {}
     b = p.chromium.launch(**kw)
     for name, (rel, anchor, w, h) in SHOTS.items():
+        if ONLY and name not in ONLY: continue
         pg = b.new_page(viewport={"width": w, "height": h})
-        pg.goto((ROOT / rel).as_uri()); pg.wait_for_timeout(1500)
+        url = (ROOT / rel).as_uri() + ("#" + anchor[5:] if anchor and anchor.startswith("HASH:") else "")
+        pg.goto(url); pg.wait_for_timeout(1500)
+        if anchor and anchor.startswith("HASH:"): anchor = None
         y = 0
         if anchor and anchor.startswith("PAGE:"):
             el = pg.locator(f"#page-{anchor[5:]}"); tmp = OUT / f"{name}.png"; el.screenshot(path=str(tmp))
@@ -62,6 +66,7 @@ with sync_playwright() as p:
         im = Image.open(tmp).convert("RGB"); im.thumbnail((1200, 1400))
         im.save(OUT / f"{name}.jpg", quality=72, optimize=True); tmp.unlink(); pg.close()
         print("ok", name)
+    if ONLY: b.close(); raise SystemExit
     # Sales deck: screenshot individual slides
     DECK = [1, 3, 5, 6, 7, 11]
     pg = b.new_page(viewport={"width": 1400, "height": 900})
