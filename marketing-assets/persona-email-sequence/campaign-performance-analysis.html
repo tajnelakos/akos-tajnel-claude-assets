@@ -1,242 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Persona Campaign Performance</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<title>Email campaign analysis · Seekridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-  :root{
-    color-scheme: light;
-    --bg:#F0F3F2; --surface:#FFFFFF; --surface-2:#F5F7F6;
-    --ink:#10201D; --ink-soft:#4A5C58; --ink-faint:#93A19D; --line:#DCE3E1;
-    --accent:#0F6E64; --accent-deep:#0B4F48; --accent-bg:#E3F1EE;
-    --a:#2F6FB0; --a-bg:#E9F1F9;
-    --b:#B3651F; --b-bg:#FBF0E4;
-    --font-display:'Archivo', system-ui, sans-serif;
-    --font-body:'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-    --font-mono:'IBM Plex Mono', 'SF Mono', Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      color-scheme: dark;
-      --bg:#12181A; --surface:#1A2124; --surface-2:#1F2729;
-      --ink:#E7EEEC; --ink-soft:#A9B6B2; --ink-faint:#697875; --line:#2B3436;
-      --accent:#4BB3A4; --accent-deep:#6FC9BB; --accent-bg:#182927;
-      --a:#6FA8DC; --a-bg:#182430;
-      --b:#E0A05C; --b-bg:#2A2015;
-    }
-  }
-  :root[data-theme="dark"]{
-    color-scheme: dark;
-    --bg:#12181A; --surface:#1A2124; --surface-2:#1F2729;
-    --ink:#E7EEEC; --ink-soft:#A9B6B2; --ink-faint:#697875; --line:#2B3436;
-    --accent:#4BB3A4; --accent-deep:#6FC9BB; --accent-bg:#182927;
-    --a:#6FA8DC; --a-bg:#182430;
-    --b:#E0A05C; --b-bg:#2A2015;
-  }
+*{box-sizing:border-box} html,body{margin:0}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;color:#1C1C1A;background:#fff;font-size:14px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.left{overflow:auto;border-right:1px solid #ECEBE6;padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}
+.logo{display:block;width:136px;margin:4px 10px 0} .logo svg{width:100%;height:auto;display:block}
+.gl{font-size:14px;font-weight:600;color:#1C1C1A;margin:0 10px 8px}
+.fict{margin-top:auto;font-size:12px;color:#9CA3AF;line-height:1.5;padding:0 8px}
+main{min-width:0}
+.top{height:64px;border-bottom:1px solid #ECEBE6;display:flex;align-items:center;gap:12px;padding:0 28px;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);z-index:3}
+.crumb{font-size:14px;color:#9CA3AF} .crumb b{color:#1C1C1A;font-weight:500}
+.top .sp{flex:1}
+.tag{font-size:12.5px;padding:6px 12px;border-radius:999px;background:#F4F3EF;color:#6B7280}
+.wrap{padding:28px;max-width:1080px}
+.sec{display:flex;flex-direction:column;gap:22px}
+.js .sec{display:none} .js .sec.on{display:flex}
+.sec + .sec{margin-top:48px} .js .sec + .sec{margin-top:0}
+.h{display:flex;flex-direction:column;gap:4px}
+.h h1{font:600 22px/1.25 'Archivo',sans-serif;margin:0;letter-spacing:-.01em}
+.h p{margin:0;color:#6B7280;font-size:14.5px;max-width:70ch}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;background:#F4F6F9}
+.kpi.k2{background:#F7F4EC} .kpi.k3{background:#F4F6F9} .kpi.k4{background:#F7F4EC}
+.kpi-l{font-size:13.5px;font-weight:500}
+.kpi-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.kpi-row b{font:600 28px/1 'Archivo',sans-serif;letter-spacing:-.01em}
+.kpi-row small{font-size:12px;color:#6B7280;text-align:right}
+.grid{display:grid;gap:16px} .g21{grid-template-columns:1.6fr 1fr} .g2{grid-template-columns:1fr 1fr} .g3{grid-template-columns:repeat(3,1fr)}
+.card{background:#FAFAF8;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card h2{font-size:14.5px;font-weight:600;margin:0}
+.card .s{font-size:12.5px;color:#9CA3AF;margin:-10px 0 0}
+.card svg{width:100%;height:auto;display:block}
+.ax{font:12px 'IBM Plex Sans',sans-serif;fill:#9CA3AF} .ax2{font:10.5px 'IBM Plex Sans',sans-serif;fill:#D5D3CC} .axl{font:500 12px 'IBM Plex Sans',sans-serif;fill:#6B7280}
+.val{font:600 13px 'IBM Plex Sans',sans-serif;fill:#1C1C1A} .dn1{font:600 17px 'Archivo',sans-serif;fill:#1C1C1A}
+.qz{font:600 13px 'IBM Plex Sans',sans-serif} .ql{font:500 12px 'IBM Plex Sans',sans-serif;fill:#1C1C1A}
+.donut{display:flex;align-items:center;gap:18px} .donut svg{width:150px;flex:none}
+.leg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;flex:1;font-size:13px}
+.leg li{display:flex;align-items:center;gap:8px} .leg i{width:8px;height:8px;border-radius:50%} .leg span{margin-left:auto;font-variant-numeric:tabular-nums}
+.lead{background:#1A3A5C;color:#fff;border-radius:16px;padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.lead small{color:#C9D3DD;font-size:12.5px} .lead p{margin:0;font:500 17px/1.45 'IBM Plex Sans',sans-serif} .lead b{color:#E9C27C;font-weight:600}
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rec{background:#FAFAF8;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.rec .n{width:24px;height:24px;border-radius:8px;background:#fff;border:1px solid #ECEBE6;font:600 12px/22px 'Archivo',sans-serif;text-align:center}
+.rec b{font-size:14px;font-weight:600} .rec p{margin:0;color:#6B7280;font-size:13px;line-height:1.45} .rec small{color:#9CA3AF;font-size:12px;margin-top:auto}
+.hb{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 44px;align-items:center;gap:12px;font-size:13px}
+.hb-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .hb-l em{font-style:normal;color:#9CA3AF;font-size:12px}
+.hb-t{height:6px;background:#EDEDE8;border-radius:99px;overflow:hidden} .hb-t span{display:block;height:100%;border-radius:99px}
+.hb-v{text-align:right;font-variant-numeric:tabular-nums;color:#6B7280}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{border-radius:16px;padding:18px 20px;background:#FAFAF8;display:flex;flex-direction:column;gap:4px}
+.stat b{font:600 24px/1.1 'Archivo',sans-serif} .stat span{font-size:13px;color:#6B7280}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:#9CA3AF;font-size:12px;padding:0 8px 10px 0;border-bottom:1px solid #ECEBE6}
+td{padding:10px 8px 10px 0;border-bottom:1px solid #ECEBE6} tr:last-child td{border-bottom:0} td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;white-space:nowrap} .pill.ok{background:#EEF2F6;color:#1A3A5C} .pill.no{background:#FBEFE0;color:#8A5A12}
+.zones{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.zc{background:#FAFAF8;border-radius:16px;padding:16px 18px;display:flex;gap:10px} .zc i{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.zc b{font-size:13.5px} .zc p{margin:4px 0 0;font-size:12.5px;color:#6B7280;line-height:1.45}
+.team ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:13.5px;line-height:1.45;color:#3F4650}
+.team .who{font-size:12px;color:#9CA3AF;margin-top:-8px}
+.loopl{display:flex;flex-direction:column;gap:12px}
+.li{background:#FAFAF8;border-radius:16px;padding:16px 20px;display:grid;grid-template-columns:1.1fr 1.4fr auto;gap:18px;align-items:center;font-size:13.5px}
+.li b{font-weight:600} .li span{color:#6B7280;line-height:1.45}
+.st{font-size:12px;padding:4px 12px;border-radius:99px;white-space:nowrap} .st.ok{background:#E9F5EE;color:#1F7A4D} .st.bad{background:#FBEAE8;color:#B33A2E}
+.note{font-size:12.5px;color:#9CA3AF;margin:0;line-height:1.5}
+.files a{display:block;padding:7px 0;font-size:13px;text-decoration:none;border-bottom:1px solid #ECEBE6} .files a:last-child{border:0}
+.files a span{color:#9CA3AF;font-size:12px;display:block}
+.right{border-left:1px solid #ECEBE6;padding:22px 20px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:26px}
+.right h3{font-size:14px;font-weight:500;margin:0 0 10px}
+.secnav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;text-decoration:none;font-size:14px}
+.secnav a:hover{background:#F7F7F4} .secnav a.on{background:#EEF2F6;color:#1A3A5C;font-weight:500}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;opacity:.85}
+.quotes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.quotes li{display:flex;gap:10px} .quotes p{margin:0;font-size:13px;line-height:1.45} .quotes small{color:#9CA3AF;font-size:12px}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none} .dot.w{background:#1A3A5C} .dot.l{background:#C1892E}
+.chips{display:none}
 
-  *{ box-sizing:border-box; }
-  body{ background:var(--bg); color:var(--ink); font-family:var(--font-body); margin:0; padding:44px 20px 90px; -webkit-font-smoothing:antialiased; }
-  .page{ max-width:1000px; margin:0 auto; display:flex; flex-direction:column; gap:36px; }
-  h1,h2,h3{ font-family:var(--font-display); text-wrap:balance; margin:0; }
-  a{ color:inherit; }
-  code{ font-family:var(--font-mono); background:var(--surface-2); padding:1px 6px; border-radius:3px; font-size:.9em; }
+@media (max-width:900px){ .app{display:block} .left{display:none} .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 20px;border-bottom:1px solid #ECEBE6;position:sticky;top:64px;background:#fff;z-index:2}
+ .chips a{flex:none;font-size:13px;padding:7px 14px;border-radius:99px;background:#F4F3EF;text-decoration:none;white-space:nowrap} .chips a.on{background:#1A3A5C;color:#fff}
+ .wrap{padding:20px} .top{padding:0 20px} .kpis,.g21,.g2,.g3,.recs,.zones,.stats{grid-template-columns:1fr 1fr} .g21,.g2,.recs{grid-template-columns:1fr} .li{grid-template-columns:1fr} }
+@media (max-width:560px){ .kpis,.zones,.stats,.g3{grid-template-columns:1fr} .crumb span{display:none} }
 
-  .masthead{ display:flex; flex-direction:column; gap:12px; border-bottom:2px solid var(--ink); padding-bottom:20px; }
-  .eyebrow{ font-family:var(--font-body, 'IBM Plex Sans', system-ui, sans-serif); font-size:12.5px;;  color:var(--accent-deep); display:inline-flex; align-items:center; align-self:flex-start; padding:6px 13px; border-radius:999px; background:#1A3A5C; color:#fff; font-weight:500; box-shadow:0 2px 0 rgba(15,42,64,.45)}
-  .masthead h1{ font-size:clamp(24px,4vw,34px); font-weight:800; }
-  .meta-row{ display:flex; gap:22px; flex-wrap:wrap; font-family:var(--font-mono); font-size:12.5px; color:var(--ink-soft); }
-  .meta-row b{ color:var(--ink); font-weight:500; }
+.left .secnav{display:flex;flex-direction:column;gap:2px}
+.wrap{max-width:1120px}
+.qcards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.quotecards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.qc{background:#FAFAF8;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.qc p{margin:0;font-size:14.5px;line-height:1.5} .qc small{color:#9CA3AF;font-size:12.5px;display:flex;align-items:center;gap:8px}
+.qc .dot{margin:0}
+.take{font-size:13px;color:#6B7280;margin:-4px 0 0;line-height:1.45}
+@media (max-width:900px){ .quotecards{grid-template-columns:1fr} }
 
-  .kpis{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
-  .kpi{ background:var(--surface); padding:16px 14px; display:flex; flex-direction:column; gap:5px; }
-  .kpi-value{ font-family:var(--font-mono); font-size:23px; font-weight:600; font-variant-numeric:tabular-nums; }
-  .kpi-label{ font-size:11px; color:var(--ink-soft); line-height:1.3; }
+.secnav a{color:#1C1C1A}
+.gl{display:block} .gl + .secnav{margin-bottom:6px}
+.groups{display:flex;flex-direction:column;gap:20px}
+.qpick{display:flex;gap:4px;background:#F4F3EF;padding:4px;border-radius:12px}
+.qpick a{text-decoration:none;font-size:13px;padding:6px 12px;border-radius:9px;color:#6B7280;white-space:nowrap}
+.qpick a.on{background:#fff;color:#1A3A5C;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.is-summary .qpick{visibility:hidden}
+.kpi .kn{font-size:12px;color:#6B7280}
+.dl{font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px} .dl.up{background:#E9F5EE;color:#1F7A4D} .dl.dn{background:#FBEAE8;color:#B33A2E}
+.fl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.45}
+.sh{font-size:15px;font-weight:600;margin:6px 0 -8px}
+.empty{color:#9CA3AF;font-size:13px;margin:0}
+.empty-card{align-items:flex-start} .empty-card b{font-size:15px} .empty-card p{margin:0;color:#6B7280;max-width:60ch;line-height:1.5}
+.tr-i{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:12px 0;border-top:1px solid #ECEBE6;font-size:13.5px}
+.tr-i b{display:block;font-weight:600} .tr-i span{color:#9CA3AF;font-size:12px}
+.tr-s{display:flex;flex-direction:column;gap:4px;align-items:flex-start} .tr-s small{color:#6B7280;font-size:12.5px;line-height:1.4}
+.st.mid{background:#FBF4E6;color:#8A5A12} .st.open{background:#EEF2F6;color:#1A3A5C}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid #ECEBE6;padding-top:14px}
+.fr h4{margin:0 0 8px;font-size:12.5px;font-weight:500;color:#9CA3AF}
+.fl.sm{font-size:13px;gap:6px}
+.rl{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.4} .rl b{display:block;font-weight:600} .rl span{color:#9CA3AF;font-size:12px}
+@media (max-width:900px){ .fr{grid-template-columns:1fr} }
+.banner{background:#1A3A5C;color:#fff;border-radius:18px;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px;overflow:hidden}
+.bn-eye{font-size:12.5px;color:#C9D3DD;letter-spacing:.02em}
+.bn-t{font:700 30px/1.15 'Archivo',sans-serif;margin:4px 0 6px;letter-spacing:-.01em}
+.bn-s{margin:0;font-size:15px;color:#E9C27C;font-weight:500}
+.bn-m{width:200px;flex:none}
+@media (max-width:600px){ .bn-m{display:none} .bn-t{font-size:24px} .banner{padding:20px} }
+.lead{background:#F7F4EC;color:#1C1C1A;border-left:4px solid #C1892E} .lead small{color:#8A5A12} .lead b{color:#1A3A5C}
+.card h2 .open{float:right;font-weight:500;font-size:12.5px;color:#1A3A5C;text-decoration:none}
+.ql2{color:#1A3A5C;font-weight:600;text-decoration:none}
+.kpis .kpi-row{justify-content:flex-start;gap:10px}
+@media (max-width:900px){ .qpick{overflow-x:auto} .tr-i{grid-template-columns:1fr} }
+@media (max-width:600px){ .crumb{display:none} .top .sp{display:none} .qpick{flex:1} .qpick a{flex:1;text-align:center;padding:6px 6px} .is-summary .qpick{visibility:visible} }
 
-  section.panel{ background:var(--surface); border:1px solid var(--line); padding:22px 24px; display:flex; flex-direction:column; gap:16px; }
-  .panel h2{ font-size:19px; font-weight:700; }
-  .panel .sub{ font-size:12.5px; color:var(--ink-faint); margin-top:-10px; }
-  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:22px; }
-
-  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
-  th,td{ text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th{ font-family:var(--font-body, 'IBM Plex Sans', system-ui, sans-serif); font-size:12.5px;;  color:var(--ink-faint); font-weight:500; }
-  td.num{ font-family:var(--font-mono); font-variant-numeric:tabular-nums; text-align:right; }
-
-  .variant-box{ background:var(--surface-2); padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
-  .variant-box.a{ border-left:3px solid var(--a); }
-  .variant-box.b{ border-left:3px solid var(--b); }
-  .variant-label{ font-family:var(--font-body, 'IBM Plex Sans', system-ui, sans-serif); font-size:12.5px;;  color:var(--ink-faint); }
-  .variant-metrics{ display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
-  .vm-value{ font-family:var(--font-mono); font-size:18px; font-weight:600; }
-  .vm-label{ font-size:10.5px; color:var(--ink-soft); }
-  .winner-tag{ display:inline-block; font-family:var(--font-mono); font-size:10.5px; background:var(--accent); color:#fff; padding:2px 7px; border-radius:3px; margin-left:6px; }
-
-  .bar-row{ display:grid; grid-template-columns:60px 1fr 46px; gap:10px; align-items:center; margin-bottom:6px; }
-  .bar-label{ font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); }
-  .bar-track{ background:var(--surface-2); height:13px; border-radius:6px; overflow:hidden; }
-  .bar-fill{ height:100%; border-radius:6px; }
-  .bar-count{ font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); text-align:right; font-variant-numeric:tabular-nums; }
-
-  .findings{ display:flex; flex-direction:column; gap:0; }
-  .finding{ padding:14px 0; border-top:1px solid var(--line); }
-  .findings .finding:first-child{ border-top:none; }
-  .finding-head{ font-weight:600; font-size:14.5px; margin-bottom:4px; }
-  .finding-body{ font-size:13.5px; line-height:1.55; color:var(--ink-soft); }
-
-  .panel-highlight{ background:var(--accent-bg); border:1px solid var(--accent); border-top:3px solid var(--accent); }
-  .panel-highlight h2{ color:var(--accent-deep); }
-
-  .kf{ list-style:none; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:14px 0 0; }
-  .kf-item{ background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; display:flex; flex-direction:column; gap:6px; }
-  .kf-stat{ font:800 26px/1.05 'Archivo', system-ui, sans-serif; letter-spacing:-.02em; color:#1A3A5C; }
-  .kf-item:first-child .kf-stat{ color:#C1892E; }
-  .kf-item b{ font:700 15px/1.3 'Archivo', system-ui, sans-serif; color:var(--ink); }
-  .kf-item p{ margin:0; font-size:13.5px; line-height:1.45; color:var(--ink-soft); }
-  @media (max-width:760px){ .kf{ grid-template-columns:1fr; } }
-  footer{ border-top:1px solid var(--line); padding-top:18px; font-size:12.5px; color:var(--ink-faint); font-family:var(--font-mono); }
-
-  @media (max-width:760px){
-    .kpis{ grid-template-columns:repeat(2,1fr); }
-    .grid2{ grid-template-columns:1fr; }
-    .variant-metrics{ grid-template-columns:repeat(2,1fr); }
-    table{ font-size:12px; }
-  }
+.lead{background:#F7F4EC;color:#1C1C1A;border-left:4px solid #C1892E} .lead small{color:#8A5A12} .lead b{color:#1A3A5C}
+.fc{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.fcard{background:#FAFAF8;border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.fcard .tg{align-self:flex-start;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:#EEF2F6;color:#1A3A5C}
+.fcard b{font-size:14.5px;font-weight:600;line-height:1.35} .fcard p{margin:0;font-size:13.5px;color:#3F4650;line-height:1.5} .fcard small{font-size:12px;color:#9CA3AF} .fcard small a{color:#1A3A5C}
+.mp{font-size:12px;padding:3px 10px;border-radius:99px;white-space:nowrap} .mp.s{background:#E9F5EE;color:#1F7A4D} .mp.m{background:#EEF2F6;color:#1A3A5C} .mp.w{background:#F3F2EE;color:#6B6A66} .mp.r{background:#FBEAE8;color:#B33A2E}
+td a{color:#1A3A5C;text-decoration:none;font-weight:500}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.var{background:#fff;border:1px solid #ECEBE6;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.var.win{border-color:#C1892E;box-shadow:0 0 0 1px #C1892E inset}
+.var .vn{font-size:12px;color:#9CA3AF;display:flex;justify-content:space-between;align-items:center} .var .vn em{font-style:normal;font-size:11.5px;font-weight:600;color:#8A5A12;background:#FBF4E6;padding:2px 8px;border-radius:99px}
+.var .sl{font-size:13.5px;font-weight:600;line-height:1.35}
+.var dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0;font-size:13px} .var dt{color:#6B7280} .var dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.legend{display:flex;gap:16px;font-size:12.5px;color:#6B7280} .legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+@media (max-width:900px){ .fc,.vs{grid-template-columns:1fr} }
 </style>
-<link rel="stylesheet" href="../../knowledge-base/design-system/report-theme.css">
-
-<header class="sr-mast">
-  <div class="sr-wrap">
-    <div class="sr-mast__bar">
-      <a class="sr-lockup" href="https://github.com/tajnelakos/akos-tajnel-claude-assets"><img src="../../knowledge-base/flyer-design-system/assets/Logos/pw-lockup-paper.svg" alt="Seekridge"><span class="sr-lockup__div" aria-hidden="true"></span><span class="sr-lockup__product">Campaigns</span></a>
-      <nav class="sr-nav" aria-label="Related pages"><a href="../../sales-tools/competitor-monitoring/competitor-analyses.html">Competitor analyses</a><a href="../../knowledge-base/sales-call-analysis/call-analysis-summary.html">Call rollup</a><a href="../../knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html">Win/loss</a><a href="campaign-performance-analysis.html" class="is-on" aria-current="page">Campaigns</a></nav>
-    </div>
-    <div class="sr-mast__grid">
-      <div class="sr-mast__hero">
-        <p class="sr-mast__eyebrow">Persona Email Sequence</p>
-        <h1 class="sr-mast__title sr-mast__title--long">Campaign Performance — Two Persona Sequences, A/B Tested</h1>
-        <p class="sr-mast__lede">Two persona email sequences, A/B tested on 500 contacts: which subject lines, angles and steps actually moved replies and meetings.</p>
-        <div class="sr-facts"><span class="sr-fact">Campaigns <b>Head of Deposits & Savings (HoDS) · Head of Retail Banking (HoRB)</b></span><span class="sr-fact">Period <b>Jul – Aug 2026</b></span><span class="sr-fact">Contacts <b>500</b> (240 + 260)</span><span class="sr-fact">Source <b><a href="./campaign-metrics.csv">campaign-metrics.csv</a></b></span></div>
-      </div>
-      <figure class="sr-mast__art"><img src="../../knowledge-base/design-system/dotmaps/dotmap-campaigns.svg" alt=""></figure>
-    </div>
-  </div>
-</header>
-<div class="page sr-report sr-lift">
-
-
-  <div class="kpis">
-    <div class="kpi"><div class="kpi-value">1,143 / 1,215</div><div class="kpi-label">Emails delivered, HoDS / HoRB</div></div>
-    <div class="kpi"><div class="kpi-value">53.5% / 55.1%</div><div class="kpi-label">Overall open rate, HoDS / HoRB</div></div>
-    <div class="kpi"><div class="kpi-value">22 / 28</div><div class="kpi-label">Meetings booked, HoDS / HoRB</div></div>
-    <div class="kpi"><div class="kpi-value">1.92% / 2.30%</div><div class="kpi-label">Meeting rate (of delivered)</div></div>
-  </div>
-
-  <div class="panel panel-highlight">
-    <div class="eyebrow">Read this first</div>
-    <h2>Key findings</h2>
-    <ul class="kf">
-      <li class="kf-item"><span class="kf-stat">14 vs 8 · 19 vs 9</span><b>Specific subject lines won, but “specific” differs by persona</b><p>Deposits buyers: the outflow they can’t see, as a question. Retail banking buyers: a hard number.</p></li>
-      <li class="kf-item"><span class="kf-stat">6 · 8 replies</span><b>Email 4 reversed the drop in both sequences</b><p>Up from 4 and 5. It’s the trust-trigger email: a peer reference, or a real rollout plan.</p></li>
-      <li class="kf-item"><span class="kf-stat">2.30% vs 1.92%</span><b>Retail banking leaders booked more meetings</b><p>Deposits leaders often already run a churn model, so the bar to a meeting is higher.</p></li>
-      <li class="kf-item"><span class="kf-stat">0 unsubscribes</span><b>The soft close cost nothing</b><p>No “last chance” email needed to end either sequence.</p></li>
-    </ul>
-  </div>
-
-  <section class="panel">
-    <h2>Head of Deposits & Savings — variant comparison</h2>
-    <div class="sub">Combined across all 5 emails · 120 contacts per variant</div>
-    <div class="grid2">
-      <div class="variant-box a">
-        <div class="variant-label">Variant A — declarative</div>
-        <div class="variant-metrics">
-          <div><div class="vm-value">50.5%</div><div class="vm-label">Open rate</div></div>
-          <div><div class="vm-value">12.0%</div><div class="vm-label">Click rate</div></div>
-          <div><div class="vm-value">2.8%</div><div class="vm-label">Reply rate</div></div>
-          <div><div class="vm-value">8</div><div class="vm-label">Meetings booked</div></div>
-        </div>
-      </div>
-      <div class="variant-box b">
-        <div class="variant-label">Variant B — named worry, as a question <span class="winner-tag">Winner</span></div>
-        <div class="variant-metrics">
-          <div><div class="vm-value">56.6%</div><div class="vm-label">Open rate</div></div>
-          <div><div class="vm-value">17.1%</div><div class="vm-label">Click rate</div></div>
-          <div><div class="vm-value">5.1%</div><div class="vm-label">Reply rate</div></div>
-          <div><div class="vm-value">14</div><div class="vm-label">Meetings booked</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>Head of Retail Banking — variant comparison</h2>
-    <div class="sub">Combined across all 5 emails · 130 contacts per variant</div>
-    <div class="grid2">
-      <div class="variant-box a">
-        <div class="variant-label">Variant A — declarative number <span class="winner-tag">Winner</span></div>
-        <div class="variant-metrics">
-          <div><div class="vm-value">60.3%</div><div class="vm-label">Open rate</div></div>
-          <div><div class="vm-value">19.8%</div><div class="vm-label">Click rate</div></div>
-          <div><div class="vm-value">5.8%</div><div class="vm-label">Reply rate</div></div>
-          <div><div class="vm-value">19</div><div class="vm-label">Meetings booked</div></div>
-        </div>
-      </div>
-      <div class="variant-box b">
-        <div class="variant-label">Variant B — cost-of-inaction question</div>
-        <div class="variant-metrics">
-          <div><div class="vm-value">50.1%</div><div class="vm-label">Open rate</div></div>
-          <div><div class="vm-value">13.0%</div><div class="vm-label">Click rate</div></div>
-          <div><div class="vm-value">3.1%</div><div class="vm-label">Reply rate</div></div>
-          <div><div class="vm-value">9</div><div class="vm-label">Meetings booked</div></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>Engagement decay across the sequence — winning variant only</h2>
-    <div class="sub">Open rate (% of delivered), Email 1 → 5 — note the Email 4 uptick in reply/meeting terms in both campaigns, described above</div>
-    <div class="grid2">
-      <div>
-        <div class="variant-label" style="margin-bottom:10px">Head of Deposits & Savings — Variant B</div>
-        <div class="bar-row"><div class="bar-label">Email 1</div><div class="bar-track"><div class="bar-fill" style="width:66.4%;background:var(--b)"></div></div><div class="bar-count">66.4%</div></div>
-        <div class="bar-row"><div class="bar-label">Email 2</div><div class="bar-track"><div class="bar-fill" style="width:56.9%;background:var(--b)"></div></div><div class="bar-count">56.9%</div></div>
-        <div class="bar-row"><div class="bar-label">Email 3</div><div class="bar-track"><div class="bar-fill" style="width:53.1%;background:var(--b)"></div></div><div class="bar-count">53.1%</div></div>
-        <div class="bar-row"><div class="bar-label">Email 4</div><div class="bar-track"><div class="bar-fill" style="width:57.7%;background:var(--b)"></div></div><div class="bar-count">57.7%</div></div>
-        <div class="bar-row"><div class="bar-label">Email 5</div><div class="bar-track"><div class="bar-fill" style="width:48.1%;background:var(--b)"></div></div><div class="bar-count">48.1%</div></div>
-      </div>
-      <div>
-        <div class="variant-label" style="margin-bottom:10px">Head of Retail Banking — Variant A</div>
-        <div class="bar-row"><div class="bar-label">Email 1</div><div class="bar-track"><div class="bar-fill" style="width:67.2%;background:var(--a)"></div></div><div class="bar-count">67.2%</div></div>
-        <div class="bar-row"><div class="bar-label">Email 2</div><div class="bar-track"><div class="bar-fill" style="width:64.2%;background:var(--a)"></div></div><div class="bar-count">64.2%</div></div>
-        <div class="bar-row"><div class="bar-label">Email 3</div><div class="bar-track"><div class="bar-fill" style="width:59.2%;background:var(--a)"></div></div><div class="bar-count">59.2%</div></div>
-        <div class="bar-row"><div class="bar-label">Email 4</div><div class="bar-track"><div class="bar-fill" style="width:58.1%;background:var(--a)"></div></div><div class="bar-count">58.1%</div></div>
-        <div class="bar-row"><div class="bar-label">Email 5</div><div class="bar-track"><div class="bar-fill" style="width:51.8%;background:var(--a)"></div></div><div class="bar-count">51.8%</div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="panel">
-    <h2>Full email-by-email data</h2>
-    <div class="sub">Winning variant per campaign — see <a href="./campaign-metrics.csv">campaign-metrics.csv</a> for both variants, all fields</div>
-    <table>
-      <thead><tr><th>Campaign</th><th>Email</th><th>Subject</th><th class="num">Delivered</th><th class="num">Opened</th><th class="num">Replied</th><th class="num">Meetings</th></tr></thead>
-      <tbody>
-        <tr><td>Head of Deposits &amp; Savings</td><td>1</td><td>Who started moving savings out this month?</td><td class="num">119</td><td class="num">79</td><td class="num">7</td><td class="num">3</td></tr>
-        <tr><td>Head of Deposits &amp; Savings</td><td>2</td><td>How late does your churn model see it?</td><td class="num">116</td><td class="num">66</td><td class="num">5</td><td class="num">2</td></tr>
-        <tr><td>Head of Deposits &amp; Savings</td><td>3</td><td>Does your savings team ever see the list?</td><td class="num">113</td><td class="num">60</td><td class="num">4</td><td class="num">2</td></tr>
-        <tr><td>Head of Deposits &amp; Savings</td><td>4</td><td>What a peer did instead of matching every rate</td><td class="num">111</td><td class="num">64</td><td class="num">6</td><td class="num">3</td></tr>
-        <tr><td>Head of Deposits &amp; Savings</td><td>5</td><td>Which of your savers would we have flagged last year?</td><td class="num">108</td><td class="num">52</td><td class="num">7</td><td class="num">4</td></tr>
-        <tr><td>Head of Retail Banking</td><td>1</td><td>The main-bank number banks like yours actually hit</td><td class="num">128</td><td class="num">86</td><td class="num">9</td><td class="num">4</td></tr>
-        <tr><td>Head of Retail Banking</td><td>2</td><td>Where this actually plugs into your bankers' day</td><td class="num">123</td><td class="num">79</td><td class="num">6</td><td class="num">3</td></tr>
-        <tr><td>Head of Retail Banking</td><td>3</td><td>What customers notice when you call first</td><td class="num">120</td><td class="num">71</td><td class="num">5</td><td class="num">3</td></tr>
-        <tr><td>Head of Retail Banking</td><td>4</td><td>A real rollout timeline, not a 'go-live in a day' claim</td><td class="num">117</td><td class="num">68</td><td class="num">8</td><td class="num">5</td></tr>
-        <tr><td>Head of Retail Banking</td><td>5</td><td>You don't have to sell this to your risk team</td><td class="num">112</td><td class="num">58</td><td class="num">7</td><td class="num">4</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-
-  <footer>campaign-performance-analysis.html · built from campaign-metrics.csv · Seekridge persona-email-sequence · fictional data, for illustration</footer>
-
+</head>
+<body>
+<div class="app">
+  <aside class="left">
+    <span class="logo"><svg role="img" aria-label="Seekridge" xmlns="http://www.w3.org/2000/svg" viewBox="20 20 379 100" width="379" height="100"><title>Seekridge</title><g transform="translate(20,20)"><path d="M 4 92 L 30 50 L 46 68 L 70 26 L 96 92" fill="none" stroke="#1A3A5C" stroke-width="10" stroke-linejoin="miter" stroke-miterlimit="10"/><path d="M 0 94 H 100" fill="none" stroke="#1A3A5C" stroke-width="8"/><circle cx="70" cy="12" r="9" fill="#C1892E"/></g><path fill="#1A3A5C" d="M158.522 88.648Q155.282 88.648 152.36599999999999 88.0Q149.45 87.352 147.209 85.92099999999999Q144.968 84.49 143.699 82.303Q142.43 80.116 142.43 76.984Q142.43 76.714 142.43 76.417Q142.43 76.12 142.484 75.958H150.476Q150.422 76.12 150.422 76.39Q150.422 76.66 150.422 76.876Q150.422 78.604 151.36700000000002 79.792Q152.312 80.98 154.14800000000002 81.57400000000001Q155.984 82.168 158.414 82.168Q159.98 82.168 161.195 81.97900000000001Q162.41 81.79 163.35500000000002 81.439Q164.3 81.088 164.921 80.602Q165.542 80.116 165.839 79.46799999999999Q166.136 78.82 166.136 78.01Q166.136 76.55199999999999 165.191 75.63399999999999Q164.246 74.716 162.599 74.068Q160.952 73.42 158.9 72.88Q156.848 72.34 154.688 71.773Q152.528 71.206 150.476 70.369Q148.424 69.532 146.804 68.344Q145.184 67.156 144.212 65.32000000000001Q143.24 63.484 143.24 60.891999999999996Q143.24 58.138000000000005 144.401 56.14Q145.562 54.142 147.668 52.846000000000004Q149.774 51.55 152.52800000000002 50.929Q155.282 50.308 158.522 50.308Q161.546 50.308 164.24599999999998 50.929Q166.946 51.55 168.998 52.9Q171.05 54.25 172.211 56.302Q173.372 58.354 173.372 61.162V61.81H165.542V61.378Q165.542 59.92 164.678 58.894000000000005Q163.814 57.868 162.248 57.274Q160.682 56.68 158.576 56.68Q156.308 56.68 154.715 57.111999999999995Q153.122 57.544 152.28500000000003 58.381Q151.448 59.218 151.448 60.352000000000004Q151.448 61.647999999999996 152.393 62.485Q153.338 63.322 154.985 63.943Q156.632 64.564 158.684 65.05Q160.736 65.536 162.89600000000002 66.13Q165.056 66.724 167.108 67.53399999999999Q169.16 68.344 170.78 69.559Q172.4 70.774 173.372 72.556Q174.344 74.338 174.344 76.822Q174.344 81.088 172.292 83.68Q170.24 86.272 166.676 87.46000000000001Q163.112 88.648 158.522 88.648ZM192.528 88.648Q187.82999999999998 88.648 184.644 87.055Q181.458 85.462 179.838 82.168Q178.218 78.874 178.218 73.798Q178.218 68.668 179.838 65.40100000000001Q181.458 62.134 184.61700000000002 60.541Q187.776 58.948 192.36599999999999 58.948Q196.686 58.948 199.656 60.486999999999995Q202.626 62.025999999999996 204.138 65.239Q205.65 68.452 205.65 73.528V75.472H185.832Q185.94 77.956 186.615 79.684Q187.29 81.412 188.721 82.249Q190.152 83.086 192.528 83.086Q193.824 83.086 194.877 82.762Q195.93 82.438 196.686 81.78999999999999Q197.442 81.142 197.874 80.17Q198.30599999999998 79.19800000000001 198.30599999999998 77.956H205.65Q205.65 80.656 204.678 82.654Q203.706 84.652 201.978 85.975Q200.25 87.298 197.84699999999998 87.973Q195.444 88.648 192.528 88.648ZM185.94 70.72H197.928Q197.928 69.1 197.523 67.912Q197.118 66.724 196.416 65.968Q195.714 65.212 194.715 64.861Q193.716 64.51 192.474 64.51Q190.422 64.51 189.04500000000002 65.185Q187.668 65.86 186.93900000000002 67.237Q186.21 68.614 185.94 70.72ZM223.564 88.648Q218.86599999999999 88.648 215.68 87.055Q212.494 85.462 210.874 82.168Q209.254 78.874 209.254 73.798Q209.254 68.668 210.874 65.40100000000001Q212.494 62.134 215.65300000000002 60.541Q218.812 58.948 223.402 58.948Q227.722 58.948 230.692 60.486999999999995Q233.662 62.025999999999996 235.174 65.239Q236.686 68.452 236.686 73.528V75.472H216.868Q216.976 77.956 217.651 79.684Q218.326 81.412 219.757 82.249Q221.188 83.086 223.564 83.086Q224.86 83.086 225.913 82.762Q226.966 82.438 227.722 81.78999999999999Q228.478 81.142 228.91 80.17Q229.34199999999998 79.19800000000001 229.34199999999998 77.956H236.686Q236.686 80.656 235.714 82.654Q234.742 84.652 233.014 85.975Q231.286 87.298 228.88299999999998 87.973Q226.48 88.648 223.564 88.648ZM216.976 70.72H228.964Q228.964 69.1 228.559 67.912Q228.154 66.724 227.452 65.968Q226.75 65.212 225.751 64.861Q224.752 64.51 223.51 64.51Q221.458 64.51 220.08100000000002 65.185Q218.704 65.86 217.97500000000002 67.237Q217.246 68.614 216.976 70.72ZM241.694 88.0V48.904H249.2V71.422L259.136 59.596000000000004H267.938L258.218 70.72L268.424 88.0H259.838L253.304 76.012L249.2 80.008V88.0ZM271.97400000000005 88.0V59.596000000000004H278.184L278.778 64.024H279.156Q279.696 62.620000000000005 280.56000000000006 61.459Q281.42400000000004 60.298 282.72 59.596000000000004Q284.016 58.894000000000005 285.744 58.894000000000005Q286.66200000000003 58.894000000000005 287.418 59.083000000000006Q288.17400000000004 59.272000000000006 288.552 59.434V66.238H286.23Q284.55600000000004 66.238 283.28700000000003 66.697Q282.01800000000003 67.156 281.154 68.128Q280.29 69.1 279.885 70.50399999999999Q279.48 71.908 279.48 73.798V88.0ZM291.994 55.438V48.958H299.5V55.438ZM291.994 88.0V59.596000000000004H299.5V88.0ZM315.956 88.648Q312.446 88.648 309.88100000000003 87.055Q307.31600000000003 85.462 305.91200000000003 82.168Q304.50800000000004 78.874 304.50800000000004 73.744Q304.50800000000004 68.614 305.939 65.34700000000001Q307.37 62.08 309.881 60.513999999999996Q312.392 58.948 315.68600000000004 58.948Q317.522 58.948 319.115 59.352999999999994Q320.708 59.757999999999996 321.923 60.622Q323.13800000000003 61.486000000000004 324.002 62.728H324.326V48.958H331.832V88.0H325.67600000000004L325.082 84.166H324.704Q323.3 86.434 321.03200000000004 87.541Q318.764 88.648 315.956 88.648ZM318.332 82.492Q320.438 82.492 321.76099999999997 81.52000000000001Q323.084 80.548 323.73199999999997 78.712Q324.38 76.876 324.38 74.338V73.366Q324.38 71.476 324.029 69.91Q323.678 68.344 322.922 67.291Q322.166 66.238 321.03200000000004 65.67099999999999Q319.898 65.104 318.332 65.104Q316.064 65.104 314.71400000000006 65.995Q313.36400000000003 66.886 312.77000000000004 68.695Q312.17600000000004 70.504 312.17600000000004 73.20400000000001V74.446Q312.17600000000004 77.146 312.77000000000004 78.928Q313.36400000000003 80.71 314.71400000000006 81.601Q316.064 82.492 318.332 82.492ZM342.88800000000003 98.152Q340.998 98.152 339.324 97.369Q337.65000000000003 96.586 336.624 95.074Q335.598 93.562 335.598 91.456Q335.598 89.08 336.975 87.649Q338.35200000000003 86.218 340.08 85.516Q338.838 84.814 338.055 83.68Q337.272 82.546 337.272 81.034Q337.272 78.928 338.81100000000004 77.60499999999999Q340.35 76.282 342.348 75.904Q340.35 74.662 339.24300000000005 72.745Q338.136 70.828 338.136 68.452Q338.136 65.374 339.675 63.268Q341.214 61.162 344.103 60.055Q346.992 58.948 350.934 58.948Q352.5 58.948 353.877 59.11Q355.254 59.272000000000006 356.38800000000003 59.65Q358.386 58.462 359.115 57.031000000000006Q359.844 55.6 359.898 54.736H366.86400000000003Q366.86400000000003 56.734 366.135 58.192Q365.406 59.65 364.05600000000004 60.595Q362.706 61.54 360.81600000000003 61.972Q362.22 63.16 362.976 64.834Q363.732 66.508 363.732 68.452Q363.732 71.476 362.274 73.60900000000001Q360.81600000000003 75.742 358.14300000000003 76.876Q355.47 78.01 351.744 78.01H347.42400000000004Q346.128 78.01 345.48 78.469Q344.832 78.928 344.832 79.792Q344.832 80.494 345.399 81.007Q345.966 81.52 347.262 81.52H359.088Q362.652 81.52 364.78499999999997 83.707Q366.918 85.894 366.918 89.296Q366.918 91.888 365.568 93.886Q364.218 95.884 361.842 97.018Q359.466 98.152 356.38800000000003 98.152ZM346.02 93.13H356.01Q356.982 93.13 357.73800000000006 92.779Q358.494 92.428 358.92600000000004 91.807Q359.358 91.186 359.358 90.376Q359.358 88.972 358.494 88.27Q357.63 87.568 356.334 87.568H346.02Q344.724 87.568 343.887 88.324Q343.05 89.08 343.05 90.322Q343.05 91.564 343.887 92.347Q344.724 93.13 346.02 93.13ZM350.934 73.15Q353.58 73.15 354.957 71.935Q356.334 70.72 356.334 68.452Q356.334 66.184 354.957 64.969Q353.58 63.754000000000005 350.934 63.754000000000005Q348.342 63.754000000000005 346.96500000000003 64.969Q345.588 66.184 345.588 68.452Q345.588 69.91 346.182 70.99Q346.776 72.07 347.964 72.61Q349.152 73.15 350.934 73.15ZM383.42800000000005 88.648Q378.73 88.648 375.544 87.055Q372.358 85.462 370.73800000000006 82.168Q369.11800000000005 78.874 369.11800000000005 73.798Q369.11800000000005 68.668 370.73800000000006 65.40100000000001Q372.358 62.134 375.51700000000005 60.541Q378.67600000000004 58.948 383.266 58.948Q387.586 58.948 390.55600000000004 60.486999999999995Q393.526 62.025999999999996 395.038 65.239Q396.55 68.452 396.55 73.528V75.472H376.732Q376.84000000000003 77.956 377.51500000000004 79.684Q378.19000000000005 81.412 379.62100000000004 82.249Q381.052 83.086 383.42800000000005 83.086Q384.72400000000005 83.086 385.77700000000004 82.762Q386.83000000000004 82.438 387.586 81.78999999999999Q388.34200000000004 81.142 388.774 80.17Q389.206 79.19800000000001 389.206 77.956H396.55Q396.55 80.656 395.57800000000003 82.654Q394.60600000000005 84.652 392.87800000000004 85.975Q391.15000000000003 87.298 388.74700000000007 87.973Q386.34400000000005 88.648 383.42800000000005 88.648ZM376.84000000000003 70.72H388.82800000000003Q388.82800000000003 69.1 388.423 67.912Q388.01800000000003 66.724 387.31600000000003 65.968Q386.61400000000003 65.212 385.615 64.861Q384.61600000000004 64.51 383.374 64.51Q381.322 64.51 379.94500000000005 65.185Q378.56800000000004 65.86 377.83900000000006 67.237Q377.11 68.614 376.84000000000003 70.72Z"/></svg>
+</span>
+    <div><p class="gl">Email campaign analysis</p><nav class="secnav" aria-label="Sections"><a href="#overview" data-go="overview"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Overview</span></a><a href="#subjects" data-go="subjects"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 18L8 6l4 12M5.5 14h5M14 6h4a3 3 0 0 1 0 6h-4zM14 12h5a3 3 0 0 1 0 6h-5z"/></svg><span>Which subject lines won</span></a><a href="#emails" data-go="emails"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Email by email</span></a><a href="#next" data-go="next"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg><span>What we’d do next</span></a><a href="#data" data-go="data"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>All the numbers</span></a><a href="#method" data-go="method"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.5"/></svg><span>How we did this</span></a></nav></div>
+    <p class="fict">Seekridge is a fictional company, and every figure here is made up for illustration. A portfolio piece by Akos Tajnel.</p>
+  </aside>
+  <main>
+    <div class="top"><span class="crumb"><span>Email campaign analysis</span> / <b id="crumb"></b></span><span class="sp"></span><span class="tag">Jul – Aug 2026</span></div>
+    <nav class="chips" aria-label="Sections"><a href="#overview" data-go="overview">Overview</a><a href="#subjects" data-go="subjects">Which subject lines won</a><a href="#emails" data-go="emails">Email by email</a><a href="#next" data-go="next">What we’d do next</a><a href="#data" data-go="data">All the numbers</a><a href="#method" data-go="method">How we did this</a></nav>
+    <div class="wrap"><div class="banner"><div><span class="bn-eye">Seekridge · Sales and marketing</span><h1 class="bn-t">Email campaign analysis</h1><p class="bn-s">Two buyer sequences · 500 contacts · July to August 2026</p></div><svg class="bn-m" viewBox="0 0 200 90" aria-hidden="true"><path d="M0 80 L40 40 L62 58 L104 14 L150 66 L200 30" fill="none" stroke="#C1892E" stroke-width="3" stroke-linejoin="round" opacity=".9"/><path d="M0 88 L48 56 L78 72 L120 36 L160 78 L200 54" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><circle cx="104" cy="14" r="5" fill="#C1892E"/></svg></div><section class="sec" data-sec="overview" id="s-overview" data-title="Overview"><div class="h"><h1>Overview</h1><p>Two five-email sequences, one for each buyer, sent to 500 contacts in July and August 2026. Each had two versions of the subject lines, so we could see which worked better.</p></div>
+<div class="kpis"><div class="kpi k1"><span class="kpi-l">Contacts</span><div class="kpi-row"><b>500</b></div><small class="kn">240 deposits leaders, 260 retail banking leaders</small></div><div class="kpi k2"><span class="kpi-l">Emails delivered</span><div class="kpi-row"><b>2,358</b></div><small class="kn">across both sequences</small></div><div class="kpi k3"><span class="kpi-l">Meetings booked</span><div class="kpi-row"><b>50</b></div><small class="kn">22 deposits, 28 retail banking</small></div><div class="kpi k4"><span class="kpi-l">Meeting rate</span><div class="kpi-row"><b>2.1%</b></div><small class="kn">of delivered emails</small></div></div>
+<div class="lead"><small>The main takeaway</small><p>Specific subject lines won in both campaigns, but “specific” means different things. <b>Deposits leaders</b> opened a question about savings they can’t see leaving. <b>Retail banking leaders</b> opened a hard number.</p></div>
+<div class="card"><h2>What we found</h2><ul class="fl">
+<li>The winning version booked 14 meetings against 8 for deposits leaders, and 19 against 9 for retail banking leaders.</li>
+<li>Email 4 got more replies than email 3 in both sequences (6 vs 4, and 8 vs 5). It’s the email that builds trust: a story from a peer bank, or a real rollout plan.</li>
+<li>Retail banking leaders booked meetings more often (2.3% vs 1.9% of delivered emails). Many deposits leaders already run a churn model, so the bar for a meeting is higher.</li>
+<li>Nobody unsubscribed after the last email. The soft close cost us nothing, so there’s no need for a “last chance” email.</li></ul></div></section><section class="sec" data-sec="subjects" id="s-subjects" data-title="Which subject lines won"><div class="h"><h1>Which subject lines won</h1><p>Each sequence was split in two. Same emails, different subject-line style. Numbers are for all five emails together.</p></div><div class="card"><h2>Head of Deposits & Savings</h2><p class="s">120 contacts per version · first subject line shown</p><div class="vs"><div class="var"><div class="vn">Version A: States the problem</div><div class="sl">“Outflows start small, and early”</div>
+<dl><dt>Opened</dt><dd>51%</dd><dt>Clicked</dt><dd>12%</dd><dt>Replied</dt><dd>2.8%</dd><dt>Meetings booked</dt><dd>8</dd></dl></div><div class="var win"><div class="vn">Version B: Asks about the worry<em>Winner</em></div><div class="sl">“Who started moving savings out this month?”</div>
+<dl><dt>Opened</dt><dd>57%</dd><dt>Clicked</dt><dd>17%</dd><dt>Replied</dt><dd>5.1%</dd><dt>Meetings booked</dt><dd>14</dd></dl></div></div></div><div class="card"><h2>Head of Retail Banking</h2><p class="s">130 contacts per version · first subject line shown</p><div class="vs"><div class="var win"><div class="vn">Version A: Leads with a hard number<em>Winner</em></div><div class="sl">“The main-bank number banks like yours actually hit”</div>
+<dl><dt>Opened</dt><dd>60%</dd><dt>Clicked</dt><dd>20%</dd><dt>Replied</dt><dd>5.8%</dd><dt>Meetings booked</dt><dd>19</dd></dl></div><div class="var"><div class="vn">Version B: Asks about the cost of waiting</div><div class="sl">“How many customers moved their savings out last quarter?”</div>
+<dl><dt>Opened</dt><dd>50%</dd><dt>Clicked</dt><dd>13%</dd><dt>Replied</dt><dd>3.1%</dd><dt>Meetings booked</dt><dd>9</dd></dl></div></div></div></section><section class="sec" data-sec="emails" id="s-emails" data-title="Email by email"><div class="h"><h1>Email by email</h1><p>How opens and replies changed from the first email to the last, for the winning version of each sequence (B for deposits leaders, A for retail banking leaders).</p></div>
+<div class="grid g2">
+  <div class="card"><h2>Open rate</h2><p class="s">Share of delivered emails that were opened</p><svg viewBox="0 0 500 240" role="img" aria-label="Open rate by email"><line x1="44" x2="490" y1="200" y2="200" stroke="#ECEBE6"/><text x="34" y="204" text-anchor="end" class="ax">40%</text><line x1="44" x2="490" y1="149" y2="149" stroke="#ECEBE6"/><text x="34" y="153" text-anchor="end" class="ax">50%</text><line x1="44" x2="490" y1="97" y2="97" stroke="#ECEBE6"/><text x="34" y="101" text-anchor="end" class="ax">60%</text><line x1="44" x2="490" y1="46" y2="46" stroke="#ECEBE6"/><text x="34" y="50" text-anchor="end" class="ax">70%</text><text x="74" y="228" text-anchor="middle" class="ax">Email 1</text><text x="170" y="228" text-anchor="middle" class="ax">Email 2</text><text x="267" y="228" text-anchor="middle" class="ax">Email 3</text><text x="364" y="228" text-anchor="middle" class="ax">Email 4</text><text x="460" y="228" text-anchor="middle" class="ax">Email 5</text><polyline points="74,60 170,75 267,101 364,107 460,139" fill="none" stroke="#1A3A5C" stroke-width="2.5" stroke-linejoin="round"/><circle cx="74" cy="60" r="4" fill="#fff" stroke="#1A3A5C" stroke-width="2.5"/><circle cx="170" cy="75" r="4" fill="#fff" stroke="#1A3A5C" stroke-width="2.5"/><circle cx="267" cy="101" r="4" fill="#fff" stroke="#1A3A5C" stroke-width="2.5"/><circle cx="364" cy="107" r="4" fill="#fff" stroke="#1A3A5C" stroke-width="2.5"/><circle cx="460" cy="139" r="4" fill="#fff" stroke="#1A3A5C" stroke-width="2.5"/><polyline points="74,64 170,113 267,133 364,109 460,158" fill="none" stroke="#C1892E" stroke-width="2.5" stroke-linejoin="round"/><circle cx="74" cy="64" r="4" fill="#fff" stroke="#C1892E" stroke-width="2.5"/><circle cx="170" cy="113" r="4" fill="#fff" stroke="#C1892E" stroke-width="2.5"/><circle cx="267" cy="133" r="4" fill="#fff" stroke="#C1892E" stroke-width="2.5"/><circle cx="364" cy="109" r="4" fill="#fff" stroke="#C1892E" stroke-width="2.5"/><circle cx="460" cy="158" r="4" fill="#fff" stroke="#C1892E" stroke-width="2.5"/></svg><div class="legend"><span><i style="background:#C1892E"></i>Deposits &amp; Savings</span><span><i style="background:#1A3A5C"></i>Retail Banking</span></div></div>
+  <div class="card"><h2>Replies</h2><p class="s">Number of replies to each email</p><svg viewBox="0 0 500 220" role="img" aria-label="Replies by email"><line x1="40" x2="490" y1="176" y2="176" stroke="#ECEBE6"/><text x="30" y="180" text-anchor="end" class="ax">0</text><line x1="40" x2="490" y1="100" y2="100" stroke="#ECEBE6"/><text x="30" y="104" text-anchor="end" class="ax">5</text><line x1="40" x2="490" y1="24" y2="24" stroke="#ECEBE6"/><text x="30" y="28" text-anchor="end" class="ax">10</text><rect x="58" y="70" width="22" height="106" rx="6" fill="#C1892E"/><text x="69" y="64" text-anchor="middle" class="val">7</text><rect x="84" y="39" width="22" height="137" rx="6" fill="#1A3A5C"/><text x="95" y="33" text-anchor="middle" class="val">9</text><text x="82" y="196" text-anchor="middle" class="ax">Email 1</text><rect x="146" y="100" width="22" height="76" rx="6" fill="#C1892E"/><text x="157" y="94" text-anchor="middle" class="val">5</text><rect x="172" y="85" width="22" height="91" rx="6" fill="#1A3A5C"/><text x="183" y="79" text-anchor="middle" class="val">6</text><text x="170" y="196" text-anchor="middle" class="ax">Email 2</text><rect x="234" y="115" width="22" height="61" rx="6" fill="#C1892E"/><text x="245" y="109" text-anchor="middle" class="val">4</text><rect x="260" y="100" width="22" height="76" rx="6" fill="#1A3A5C"/><text x="271" y="94" text-anchor="middle" class="val">5</text><text x="258" y="196" text-anchor="middle" class="ax">Email 3</text><rect x="322" y="85" width="22" height="91" rx="6" fill="#C1892E"/><text x="333" y="79" text-anchor="middle" class="val">6</text><rect x="348" y="54" width="22" height="122" rx="6" fill="#1A3A5C"/><text x="359" y="48" text-anchor="middle" class="val">8</text><text x="346" y="196" text-anchor="middle" class="ax">Email 4</text><rect x="410" y="70" width="22" height="106" rx="6" fill="#C1892E"/><text x="421" y="64" text-anchor="middle" class="val">7</text><rect x="436" y="70" width="22" height="106" rx="6" fill="#1A3A5C"/><text x="447" y="64" text-anchor="middle" class="val">7</text><text x="434" y="196" text-anchor="middle" class="ax">Email 5</text></svg><div class="legend"><span><i style="background:#C1892E"></i>Deposits &amp; Savings</span><span><i style="background:#1A3A5C"></i>Retail Banking</span></div></div>
 </div>
-
-<footer class="sr-foot"><img src="../../knowledge-base/flyer-design-system/assets/Logos/pw-mark-paper.svg" alt=""><span>Seekridge is a fictional company; every figure is illustrative.</span><span>A portfolio by Akos Tajnel</span><span><a href="https://github.com/tajnelakos/akos-tajnel-claude-assets">See the whole repo</a></span></footer>
+<p class="note">Opens drop steadily, as expected. Replies don’t: they pick up again at email 4, the trust-building email, and stay up at email 5.</p></section><section class="sec" data-sec="next" id="s-next" data-title="What we’d do next"><div class="h"><h1>What we’d do next</h1><p>Based on these results, for the next round of sends.</p></div>
+<div class="recs">
+  <div class="rec"><span class="n">1</span><b>Keep the winning style for each buyer</b><p>A question about the worry for deposits leaders, a hard number for retail banking leaders.</p></div>
+  <div class="rec"><span class="n">2</span><b>Test the trust email earlier</b><p>Email 4 brought replies back. Try moving the peer story or rollout plan to email 2 and see if replies come sooner.</p></div>
+  <div class="rec"><span class="n">3</span><b>Keep the soft close</b><p>No one unsubscribed after it. A pushy last email would add risk and nothing else.</p></div>
+</div></section><section class="sec" data-sec="data" id="s-data" data-title="All the numbers"><div class="h"><h1>All the numbers</h1><p>Every email in the winning version of each sequence. The CSV has both versions and every field.</p></div><div class="card"><table><tr><th>Sequence</th><th class="n">Email</th><th>Subject line</th><th class="n">Delivered</th><th class="n">Opened</th><th class="n">Replied</th><th class="n">Meetings</th></tr><tr><td>Head of Deposits & Savings</td><td class="n">1</td><td>Who started moving savings out this month?</td><td class="n">119</td><td class="n">79</td><td class="n">7</td><td class="n">3</td></tr><tr><td>Head of Deposits & Savings</td><td class="n">2</td><td>How late does your churn model see it?</td><td class="n">116</td><td class="n">66</td><td class="n">5</td><td class="n">2</td></tr><tr><td>Head of Deposits & Savings</td><td class="n">3</td><td>Does your savings team ever see the list?</td><td class="n">113</td><td class="n">60</td><td class="n">4</td><td class="n">2</td></tr><tr><td>Head of Deposits & Savings</td><td class="n">4</td><td>What a peer did instead of matching every rate</td><td class="n">111</td><td class="n">64</td><td class="n">6</td><td class="n">3</td></tr><tr><td>Head of Deposits & Savings</td><td class="n">5</td><td>Which of your savers would we have flagged last year?</td><td class="n">108</td><td class="n">52</td><td class="n">7</td><td class="n">4</td></tr><tr><td>Head of Retail Banking</td><td class="n">1</td><td>The main-bank number banks like yours actually hit</td><td class="n">128</td><td class="n">86</td><td class="n">9</td><td class="n">4</td></tr><tr><td>Head of Retail Banking</td><td class="n">2</td><td>Where this actually plugs into your bankers&#x27; day</td><td class="n">123</td><td class="n">79</td><td class="n">6</td><td class="n">3</td></tr><tr><td>Head of Retail Banking</td><td class="n">3</td><td>What customers notice when you call first</td><td class="n">120</td><td class="n">71</td><td class="n">5</td><td class="n">3</td></tr><tr><td>Head of Retail Banking</td><td class="n">4</td><td>A real rollout timeline, not a &#x27;go-live in a day&#x27; claim</td><td class="n">117</td><td class="n">68</td><td class="n">8</td><td class="n">5</td></tr><tr><td>Head of Retail Banking</td><td class="n">5</td><td>You don&#x27;t have to sell this to your risk team</td><td class="n">112</td><td class="n">58</td><td class="n">7</td><td class="n">4</td></tr></table></div></section><section class="sec" data-sec="method" id="s-method" data-title="How we did this"><div class="h"><h1>How we did this</h1><p>A simple A/B test, run the same way for both buyers.</p></div>
+<div class="grid g3">
+  <div class="stat"><b>2</b><span>buyer sequences: Head of Deposits &amp; Savings, and Head of Retail Banking</span></div>
+  <div class="stat"><b>5</b><span>emails in each sequence, sent a few days apart</span></div>
+  <div class="stat"><b>2</b><span>subject-line versions per sequence, each sent to half the contacts</span></div>
+</div>
+<div class="grid g2">
+  <div class="card"><h2>How we judged a winner</h2><ul class="fl" style="font-size:13.5px"><li>Meetings booked first, then replies. Opens are the weakest signal, since many email apps open emails automatically.</li><li>Rates are worked out on delivered emails, not sent ones.</li></ul></div>
+  <div class="card files"><h2>Files</h2><a href="./campaign-head-of-deposits-and-savings.md">Deposits &amp; Savings sequence<span>All five emails</span></a><a href="./campaign-head-of-retail-banking.md">Retail Banking sequence<span>All five emails</span></a><a href="./campaign-metrics.csv">Campaign numbers<span>CSV, both versions</span></a><a href="./reply-handling-playbook.md">Reply handling<span>What to do when someone answers</span></a><a href="./deliverability-checklist.md">Deliverability checklist<span>Before anything goes out</span></a></div>
+</div></section></div>
+  </main>
+</div>
+<script>
+(function(){document.documentElement.classList.add('js');
+var secs=[].slice.call(document.querySelectorAll('.sec')),links=[].slice.call(document.querySelectorAll('[data-go]')),crumb=document.getElementById('crumb');
+function show(){var id=(location.hash||'').slice(1);if(!document.querySelector('.sec[data-sec="'+id+'"]'))id=secs[0].dataset.sec;
+secs.forEach(function(s){s.classList.toggle('on',s.dataset.sec===id)});links.forEach(function(a){a.classList.toggle('on',a.dataset.go===id)});
+crumb.textContent=document.querySelector('.sec.on').dataset.title;window.scrollTo(0,0);setTimeout(function(){window.scrollTo(0,0)},0);}
+window.addEventListener('hashchange',show);show();})();
+</script>
+</body>
+</html>
