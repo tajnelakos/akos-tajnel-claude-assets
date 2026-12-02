@@ -13,7 +13,7 @@ The front page at [akostajnel.com](https://akostajnel.com/) lives in its own rep
 ## Three top-level folders
 
 - **[`knowledge-base/`](./knowledge-base)** — accumulated understanding, not a task tool. Holds the core reference docs (`knowledge-base.md`, `icp.md`, `personas.md`, `positioning.md`, `competitive-landscape.md`, `branding-guideline/` for voice and identity, `design-system/` for anything visual, `linkedin-carousels/` for LinkedIn carousels and image posts, `flyer-design-system/` for print, and `video-design-system/` for anything that moves — read the relevant one first when a task needs customer, competitor, or voice context) plus the analysis work that builds and maintains that understanding (`sales-call-analysis/`, `win-loss-analysis/`, `outdated-checker/`).
-- **[`sales-tools/`](./sales-tools)** — what a rep or sales-facing process actually uses: `competitor-monitoring/`, `battlecard/`, `sales-deck-builder/`, `roi-calculator/`.
+- **[`sales-tools/`](./sales-tools)** — what a rep or sales-facing process actually uses: `competitor-monitoring/`, `battlecard/`, `sales-deck-builder/`.
 - **[`marketing-assets/`](./marketing-assets)** — content marketing produces and ships: `persona-email-sequence/`, `case-study-builder/`, `one-pager-builder/`, `blog-post-builder/`, `linkedin-caption-builder/`, `product-launch-process/`.
 
 Every folder inside these three holds a flat set of files — `README.md`, `skill.md` (and `gpt.md` where relevant), plus a worked example — no nested subfolders. The exceptions are the three design systems packaged in the Claude design system format — [`linkedin-carousels/`](./knowledge-base/linkedin-carousels), [`flyer-design-system/`](./knowledge-base/flyer-design-system) and [`video-design-system/`](./knowledge-base/video-design-system) — which keep that format's folders (`components/`, `assets/` and `fonts/`, plus `examples/` for flyers and `films/` for video).
@@ -33,7 +33,6 @@ Every folder inside these three holds a flat set of files — `README.md`, `skil
 | "Make a flyer, leaflet or one-pager to print" | [`flyer-design-system`](./knowledge-base/flyer-design-system) (start with its README, then copy the closest file in `examples/`) |
 | "Make a product video" / "Write the script or beat sheet for a film" / "Check this cut" | [`video-design-system`](./knowledge-base/video-design-system) (start with its README, the film book; build with `skill.md`) |
 | "Build a deck (or just an outline) for [meeting/persona]" | [`sales-deck-builder`](./sales-tools/sales-deck-builder) |
-| "What would this save [bank]?" / "Build the ROI or business case" / "What's the payback?" | [`roi-calculator`](./sales-tools/roi-calculator) |
 | "Build a nurture sequence for [persona]" | [`persona-email-sequence`](./marketing-assets/persona-email-sequence) |
 | "Build the full, run-ready campaign for [persona], with tracking/A-B tests" | [`persona-email-sequence/skill.md`](./marketing-assets/persona-email-sequence/skill.md)'s deep-dive campaign mode |
 | "Build a case study for [closed-won account]" | [`case-study-builder`](./marketing-assets/case-study-builder) |
@@ -57,7 +56,6 @@ This is here so an AI assistant (or a reader unfamiliar with the role) can see w
 **Weekly**
 - Competitive brief for the sales team → [`competitor-monitoring`](./sales-tools/competitor-monitoring)
 - Build a deck for an upcoming key meeting → [`sales-deck-builder`](./sales-tools/sales-deck-builder)
-- A lending prospect asks what it would save them → [`roi-calculator`](./sales-tools/roi-calculator)
 - A blog post or LinkedIn post tied to a real finding (a new call pattern, a win-loss stat, a POV from `positioning.md`) → [`blog-post-builder`](./marketing-assets/blog-post-builder) or [`linkedin-caption-builder`](./marketing-assets/linkedin-caption-builder)
 
 **Monthly**
