@@ -30,8 +30,10 @@ def args(rows, left, right, cls=""):
 
 def page(slug, c):
     rival = c["rival"]
-    glance = "".join(
-        f'<div class="{"key" if g["key"] else ""}"><dt>{g["k"]}</dt><dd>{g["v"]}</dd></div>' for g in c["glance"])
+    rows = lambda items: "".join(
+        f'<div class="{"key" if g["key"] else ""}"><dt>{g["k"]}</dt><dd>{g["v"]}</dd></div>' for g in items)
+    glance = (f'<div class="col"><p class="colh">The company</p><dl>{rows(c.get("company", []))}</dl></div>'
+              f'<div class="col"><p class="colh">Against us</p><dl>{rows(c["glance"])}</dl></div>')
     changed = (f'<p class="changed"><b>{c["changed"][0]}</b><span>{c["changed"][1]}</span></p>'
                if c.get("changed") else "")
     differ = f'<p class="differ">{c["differ"]}</p>' if c.get("differ") else ""
@@ -58,7 +60,7 @@ def page(slug, c):
     <div class="head"><p class="vs">Seekridge vs</p><h1>{rival}</h1><p class="lede">{c["lede"]}</p><div class="chips">{chips(c["facts"])}</div></div>
   </header>
   <div class="body">
-    <section><span class="tab">At a glance</span><dl class="glance">{glance}</dl>{changed}</section>
+    <section><span class="tab">At a glance</span><div class="glance">{glance}</div>{changed}</section>
     <section><span class="tab gold">Their pitch, and the quick dismiss</span>
       <div class="pitch"><div class="they"><span class="lbl">They say</span><p>{c["they_say"]}</p></div>
       <div class="dismiss"><span class="lbl">Quick dismiss</span>{c["quick_dismiss"]}</div></div>{differ}</section>

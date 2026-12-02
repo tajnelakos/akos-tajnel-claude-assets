@@ -1,6 +1,6 @@
 {
   "rival": "Pocketlens",
-  "lede": "A customer-facing money-insights widget for banking apps. Rarely in our bank deals, but a real rival at credit unions, where it is cheap, familiar and already installed.",
+  "lede": "A money-insights widget that members see inside their banking app. We rarely meet them in bank deals, but they’re a real competitor at credit unions, where they’re cheap, well known and often already installed.",
   "facts": [
     "Threat <b>Low</b> outside credit unions",
     "Updated <b>November 2026</b>",
@@ -9,90 +9,75 @@
   "glance": [
     {
       "k": "Head-to-head",
-      "v": "7 of 15 won<small>All credit-union deals, last 12 months</small>",
+      "v": "7 of 15 won<small>Credit union deals, last 12 months</small>",
       "key": true
     },
     {
       "k": "Their price",
-      "v": "About the same<small>~2% above our web-app deal size</small>",
+      "v": "About the same<small>~2% more than our web-app deal</small>",
       "key": true
     },
     {
-      "k": "Founded",
-      "v": "2019, Vienna",
+      "k": "How they sell",
+      "v": "Price per app user, now with a 90-day paid pilot",
       "key": false
     },
     {
-      "k": "Funding",
-      "v": "Bootstrapped",
-      "key": false
-    },
-    {
-      "k": "Targets",
-      "v": "Credit unions and banks’ digital channel teams",
-      "key": false
-    },
-    {
-      "k": "Sells through",
-      "v": "Per active app user, now with a 90-day paid pilot",
-      "key": false
-    },
-    {
-      "k": "Buyer they reach",
+      "k": "Who they talk to",
       "v": "Digital channel leads and credit-union managers",
       "key": false
     },
     {
       "k": "Recent moves",
-      "v": "Switzerland launch, a savings-goals module and a digital-banking platform integration",
+      "v": "Launched in Switzerland<small>Added savings goals, and a link to a digital-banking platform</small>",
       "key": false
     }
   ],
   "changed": [
     "Changed Oct 2026",
-    "Pocketlens replaced its free tier with a 90-day paid pilot and launched in Switzerland. The “free tool” objection is going away."
+    "Pocketlens dropped its free version for a 90-day paid pilot, and launched in Switzerland. The “but it’s free” argument is going away."
   ],
   "they_say": "“Money insights your members will love, inside your banking app.”",
-  "quick_dismiss": "It works in the app, but <b>nothing reaches the banker</b>: buyers tell us most members open it twice and stop. It has no ranked opportunities, no evidence trail, and nothing lands in the CRM.",
-  "differ": "Pocketlens gives members <span>a spending summary</span>. We give the bankers <span>the reason to call</span>, in the tools they already use.",
+  "quick_dismiss": "It looks nice in the app, but nothing reaches the banker. Buyers tell us <b>most members open it twice and stop</b>. It doesn’t tell bankers who to call or why, and nothing goes into the CRM.",
+  "differ": "Pocketlens gives members <span>a spending summary</span>. We give bankers <span>a reason to call</span>, in the tools they already use.",
   "strong": [
     {
-      "pt": "Already installed and familiar",
-      "say": "<b>Don’t attack it.</b> Ask how often members open it, and whether bankers ever see it."
+      "pt": "Already installed, and members know it",
+      "say": "<b>Don’t attack it.</b> Ask how often members open it, and whether bankers ever see what’s in it."
     },
     {
-      "pt": "Simple per-user pricing",
-      "say": "<b>Match on clarity, not price.</b> Show the cost per conversation that turns into a product, not per user."
+      "pt": "Simple price per user",
+      "say": "<b>Be just as clear, but don’t fight on price.</b> Show the cost per banker conversation that leads to a sale, not per user."
     }
   ],
   "weak": [
     {
       "pt": "Members stop opening it",
-      "say": "Offer a pilot measured on banker conversations, the result buyers care about."
+      "say": "Offer a pilot measured on banker conversations. That’s the result the buyer cares about."
     },
     {
-      "pt": "Built for members, not bankers",
-      "say": "Insights for customers and opportunities for bankers are different jobs; Pocketlens can stay in the app."
+      "pt": "Made for members, not for bankers",
+      "say": "It’s a different job. Pocketlens can stay in the app; we help the bankers."
     }
   ],
   "we_weaker": [
     {
-      "pt": "Nothing customer-facing",
-      "say": "Don’t compete on app features. Compete on what bankers do with each moment and the reason behind it."
+      "pt": "We have nothing for members in the app",
+      "say": "Don’t compete on app features. Compete on what bankers do with each opportunity, and why."
     }
   ],
   "landmines": [
     {
       "q": "“How many members open the insights every week?”",
-      "why": "Repeat use is the gap buyers already feel."
+      "why": "Buyers already know usage is low."
     },
     {
       "q": "“When a member opens an insight, does a banker ever see it?”",
-      "why": "Opens the bank-facing conversation."
+      "why": "Opens the conversation about bankers."
     },
     {
       "q": "“What would make a new tool stick with your bankers this time?”",
-      "why": "Lets the buyer describe the pilot we should run."
+      "why": "The buyer tells you which pilot to run."
     }
   ],
   "quotes": [
@@ -110,8 +95,50 @@
     }
   ],
   "dont_say": [
-    "<b>“Pocketlens is a bad product.”</b> Members like parts of it. We win on what bankers do, not on disparaging it.",
-    "<b>“It’s free anyway.”</b> No longer true: the free tier became a 90-day paid pilot in October 2026."
+    "<b>“Pocketlens is a bad product.”</b> Members like parts of it. We win on what bankers do, not by putting it down.",
+    "<b>“It’s free anyway.”</b> Not any more. Since October 2026 it’s a 90-day paid pilot."
   ],
-  "sources": "Owner: Product Marketing, Competitive Intelligence. Sources: <a href=\"../../knowledge-base/competitive-landscape.md\">competitive-landscape.md</a>, <a href=\"../../knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html\">win/loss deep dive</a>, <a href=\"../competitor-monitoring/competitor-analyses.html\">competitor analyses</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-04-riverton-credit-union.md\">call-04-riverton-credit-union.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-12-harborlight-credit-union.md\">call-12-harborlight-credit-union.md</a>. Built with the <a href=\"./skill.md\">battlecard skill</a>"
+  "sources": "Owner: Product Marketing, Competitive Intelligence. Sources: <a href=\"../../knowledge-base/competitive-landscape.md\">competitive-landscape.md</a>, <a href=\"../../knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html\">win/loss deep dive</a>, <a href=\"../competitor-monitoring/competitor-analyses.html\">competitor analyses</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-04-riverton-credit-union.md\">call-04-riverton-credit-union.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-12-harborlight-credit-union.md\">call-12-harborlight-credit-union.md</a>. Built with the <a href=\"./skill.md\">battlecard skill</a>",
+  "company": [
+    {
+      "k": "HQ",
+      "v": "Vienna",
+      "key": false
+    },
+    {
+      "k": "Founded",
+      "v": "2019",
+      "key": false
+    },
+    {
+      "k": "Employees",
+      "v": "~40",
+      "key": false
+    },
+    {
+      "k": "Funding",
+      "v": "Small seed round",
+      "key": false
+    },
+    {
+      "k": "Regions",
+      "v": "Austria, Germany, and now Switzerland",
+      "key": false
+    },
+    {
+      "k": "Ideal client",
+      "v": "Credit unions and small banks",
+      "key": false
+    },
+    {
+      "k": "Customers",
+      "v": "~150 credit unions and banks",
+      "key": false
+    },
+    {
+      "k": "Revenue",
+      "v": "Not public<small>Est. EUR 3–4m</small>",
+      "key": false
+    }
+  ]
 }

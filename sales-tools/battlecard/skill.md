@@ -18,8 +18,10 @@ Turn the deep, analyst-maintained competitor data in `competitive-landscape.md` 
 
 Shorter beats complete. A rep should get the whole card in a minute; every line must be something they would say, ask or avoid on a call.
 
+**Write it the way sales talks.** Reps across the company read this, many in their second or third language. Use plain, casual English: short sentences, everyday words, one idea per line. No analyst words ("evidence trail", "model-level", "parity", "proof at scale", "redefine"). Every point must be concrete enough to picture, e.g. "They're about 8% cheaper", "Ask them to explain one named customer", not "Price the cost of an explanation that fails an audit". If a colleague would have to read a line twice, rewrite it.
+
 1. **Header.** Competitor name, a one-sentence lede on how they compete right now, and three fact pills: threat level, last updated, and the head-to-head record. The pill that matters most for this competitor gets the highlight.
-2. **At a glance.** Eight facts in a grid. Lead with the two a rep needs most: the head-to-head record and their price against ours, both computed from the win/loss CRM export (`Competitor Faced`, `Outcome`, `Deal Size`, `Competitor Quoted Price`). Then founded, size or funding, who they target, how they sell, which buyer they reach, and reviews or recent moves.
+2. **At a glance.** Two columns side by side. **The company:** HQ, founded, employees, funding or ownership, regions, ideal client, customers and revenue (from `competitive-landscape.md`; mark estimates as "Est." and write "Not public" rather than guessing silently). **Against us:** the head-to-head record and their price against ours first, both computed from the win/loss CRM export (`Competitor Faced`, `Outcome`, `Deal Size`, `Competitor Quoted Price`), then how they sell, who they talk to, and reviews or recent moves.
 3. **What changed.** One line on the latest move from the competitor analyses site that changes what a rep can say. If a claim on an older card has become false, say so here.
 4. **Their pitch, and the quick dismiss.** Their actual public message, quoted, beside a two-sentence reality check that is sourced, not invented. Then one line on how we differ, written as a contrast a rep can repeat.
 5. **Where they're strong, and what to say. Where they're weak, and how to use it.** Three of each at most. Every point is paired with a line the rep can act on. Concede real strengths; don't argue with them.
@@ -42,7 +44,7 @@ Always two A4 pages, in a fixed order so a rep who has used one card can find an
 ```
 PAGE 1 — the overview
 [Cover] "Competitor battlecard" · Internal use only | Seekridge vs <rival>, lede, threat · updated · head-to-head
-[At a glance] 8 facts in a two-column table; head-to-head and price first
+[At a glance] The company (HQ, founded, employees, funding, regions, ideal client, customers, revenue) | Against us (head-to-head and price first)
 [What changed] one line, from the latest competitor analyses edition
 [Pitch and quick dismiss] they say (quoted) | quick dismiss (sourced) + one-line contrast
 [Landmines] 3 spoken questions, each with why it works

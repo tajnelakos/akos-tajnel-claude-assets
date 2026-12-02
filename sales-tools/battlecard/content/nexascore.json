@@ -1,6 +1,6 @@
 {
   "rival": "NexaScore",
-  "lede": "The fastest-moving competitor, and winning most head-to-heads. Their explanation feature is live, so the fight is now about proof at scale.",
+  "lede": "Our toughest competitor right now: they’ve won 7 of our last 8 deals against them. Their explanations feature is live, so don’t say it isn’t. We win by showing results on the bank’s real customers.",
   "facts": [
     "Threat <b>Medium-high</b>",
     "Updated <b>September 2026</b>",
@@ -9,108 +9,93 @@
   "glance": [
     {
       "k": "Head-to-head",
-      "v": "1 of 8 won<small>Since their launch. They are beating us</small>",
+      "v": "1 of 8 won<small>Since they launched. They’re beating us right now</small>",
       "key": true
     },
     {
       "k": "Their price",
-      "v": "~8% below us<small>Average quote vs our deal size</small>",
+      "v": "About 8% cheaper<small>Compared with our average deal</small>",
       "key": true
     },
     {
-      "k": "Founded",
-      "v": "2022",
+      "k": "How they sell",
+      "v": "Lots of LinkedIn, content and conferences",
       "key": false
     },
     {
-      "k": "Size and funding",
-      "v": "~120 people<small>Series B, ~$60M</small>",
-      "key": false
-    },
-    {
-      "k": "Targets",
-      "v": "Forward-leaning banks, EU-wide",
-      "key": false
-    },
-    {
-      "k": "Sells through",
-      "v": "Content, conferences, heavy LinkedIn",
-      "key": false
-    },
-    {
-      "k": "Buyer they reach",
-      "v": "Innovation and growth leads, often before risk",
+      "k": "Who they talk to",
+      "v": "Innovation and growth teams",
       "key": false
     },
     {
       "k": "Reviews",
-      "v": "~4.1/5 on G2<small>~25 reviews. Praise: modern UI. Complaint: promised features late</small>",
+      "v": "~4.1/5 on G2<small>~25 reviews. People like the design, and complain that features arrive late</small>",
       "key": false
     }
   ],
   "changed": [
     "Changed Jul 2026",
-    "Action explanations went generally available. Any old line saying the feature is missing or in beta is now false."
+    "Their explanations feature is now live for everyone. If an old deck says it’s missing or in beta, that’s wrong now."
   ],
-  "they_say": "“AI-native customer moments, with regulatory explanations. Now generally available.”",
-  "quick_dismiss": "It shipped, but <b>the explanation is a chart of which feature categories matter across the model</b>, not the transaction, customer and market data points behind one customer. One named reference, no proof at scale, and buyers report it thins out on sole traders and small-business owners.",
-  "differ": "They show <span>what the model weighs</span>. We show <span>why this customer</span>, on the buyer’s own data, live.",
+  "they_say": "“AI-native customer moments, with explanations. Now generally available.”",
+  "quick_dismiss": "It’s live, but it explains <b>how their model works in general, not why one specific customer was picked</b>. A banker can’t use “income counts for 30%” on a call. They also have only one customer they’ll name, and buyers say it works badly for people who run a small business through a personal account.",
+  "differ": "They show <span>how their model works</span>. We show <span>why this customer, right now</span>, on the bank’s own data.",
   "strong": [
     {
-      "pt": "A strong first demo and a modern UI",
-      "say": "<b>Don’t fight the demo.</b> Move the bar: “Ask them to run one moment live, on a customer your team picks.”"
+      "pt": "Great first demo, nice-looking product",
+      "say": "<b>Don’t try to out-demo them.</b> Change the test: “Pick one of your customers, and let’s both show live why they were flagged.”"
     },
     {
-      "pt": "Live CRM integration, same as ours",
-      "say": "<b>Treat it as parity.</b> Don’t spend time on it; spend it on the evidence trail."
+      "pt": "They connect to the bank’s CRM, like we do",
+      "say": "<b>It’s a draw.</b> Don’t spend time here. Move on to why each customer was picked."
     },
     {
-      "pt": "Now cheaper than us, ~8% on average",
-      "say": "<b>Don’t discount.</b> Price the cost of an explanation that fails an audit, not the licence."
+      "pt": "About 8% cheaper than us",
+      "say": "<b>Don’t drop your price.</b> Show what the extra 8% buys: bankers who know why they’re calling each customer, so more calls turn into sales."
     }
   ],
   "weak": [
     {
-      "pt": "Explanation is model-level, not customer-level",
-      "say": "Ask for a customer-level breakdown in the second meeting. Buyers who pushed found the gap themselves."
+      "pt": "They can explain the model, not one customer",
+      "say": "In the second meeting, ask them to explain one named customer. Buyers who asked found the gap themselves."
     },
     {
-      "pt": "Thin on sole traders and small-business owners",
-      "say": "If the bank has many customers who run a business through a personal account, run the live test on those records specifically."
+      "pt": "Weak on small-business owners",
+      "say": "Many banks have customers who run a small business through a personal account. Ask to test on exactly those customers."
     },
     {
-      "pt": "Delivery has lagged the pitch",
-      "say": "One customer reports a longer implementation than promised. Ask for references on timelines, not just the product."
+      "pt": "Projects take longer than promised",
+      "say": "One bank told us it took months longer than they were told. Ask NexaScore for a reference on timelines, not just on features."
     }
   ],
   "we_weaker": [
     {
-      "pt": "We’re the smaller company",
-      "say": "Answer with specifics, not reassurance: data-portability terms, number of similar-sized customers live, runway if they ask."
+      "pt": "We’re a smaller company",
+      "say": "Don’t just say “trust us”. Give facts: how many similar banks are live with us, and how the bank gets its data back if we part ways."
     },
     {
-      "pt": "No on-prem deployment",
-      "say": "NexaScore is cloud-only too, so it’s rarely the decider here. Raise it early if the bank has an on-prem rule."
+      "pt": "We can’t install on the bank’s own servers",
+      "say": "NexaScore can’t either, so it rarely decides the deal. Still, ask early if the bank needs it."
     }
   ],
   "landmines": [
     {
-      "q": "“How many customers run the explanation feature live today, not just have access to it?”",
-      "why": "Surfaces the one-reference problem without you saying it."
+      "q": "“How many banks actually use the explanations feature today, not just have it switched on?”",
+      "why": "They have one customer they’ll name. This shows it without you saying it."
     },
     {
-      "q": "“Could your team pick five customers, and have each vendor show why each one was flagged?”",
-      "why": "Moves the evaluation from a demo to a live test, where we win."
+      "q": "“Could your team pick five customers, and each vendor shows why they flagged them?”",
+      "why": "It turns the demo into a real test on their own data. That’s where we win."
     },
     {
       "q": "“How many of your customers run a small business through a personal account?”",
-      "why": "Sets up the customer types where their moments are weakest."
+      "why": "That’s exactly where their results get weak."
     }
   ],
   "quotes": [
     {
       "q": "The explanation turned out to be a chart of which feature categories mattered across the whole model, not the actual data points behind one customer.",
-      "by": "Head of Model Risk, Nordic bank, relaying a peer’s evaluation<br/><a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>"
+      "by": "Nordic bank, relaying a peer’s evaluation<br/><a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>"
     },
     {
       "q": "Implementation’s taken longer than we were told, and the explanation feature… is technically live but our team’s found it thinner in practice than the sales demo suggested.",
@@ -122,9 +107,51 @@
     }
   ],
   "dont_say": [
-    "<b>“It’s still in beta”</b> or “it doesn’t exist”. It shipped in July 2026, and buyers will check.",
-    "<b>“AI-native is just marketing.”</b> It’s a real approach; it just isn’t the differentiator any more.",
-    "<b>“Their product isn’t ready.”</b> They won 7 of our last 8 head-to-heads. Compete on proof, not on dismissal."
+    "<b>“It’s still in beta.”</b> It’s been live since July 2026, and buyers will check.",
+    "<b>“AI-native is just marketing.”</b> Their approach is real. It just isn’t what makes them different any more.",
+    "<b>“Their product isn’t ready.”</b> They’ve beaten us in 7 of our last 8 deals. Win with proof, not by putting them down."
   ],
-  "sources": "Owner: Product Marketing, Competitive Intelligence. Sources: <a href=\"../../knowledge-base/competitive-landscape.md\">competitive-landscape.md</a>, <a href=\"../../knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html\">win/loss deep dive</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-03-court-street-bank.md\">call-03-court-street-bank.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-09-ironbridge-bank.md\">call-09-ironbridge-bank.md</a>. Built with the <a href=\"./skill.md\">battlecard skill</a>"
+  "sources": "Owner: Product Marketing, Competitive Intelligence. Sources: <a href=\"../../knowledge-base/competitive-landscape.md\">competitive-landscape.md</a>, <a href=\"../../knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html\">win/loss deep dive</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-03-court-street-bank.md\">call-03-court-street-bank.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-09-ironbridge-bank.md\">call-09-ironbridge-bank.md</a>. Built with the <a href=\"./skill.md\">battlecard skill</a>",
+  "company": [
+    {
+      "k": "HQ",
+      "v": "Amsterdam",
+      "key": false
+    },
+    {
+      "k": "Founded",
+      "v": "2022",
+      "key": false
+    },
+    {
+      "k": "Employees",
+      "v": "~120",
+      "key": false
+    },
+    {
+      "k": "Funding",
+      "v": "Series B, ~$60M",
+      "key": false
+    },
+    {
+      "k": "Regions",
+      "v": "EU-wide",
+      "key": false
+    },
+    {
+      "k": "Ideal client",
+      "v": "Retail and digital banks that like new tech",
+      "key": false
+    },
+    {
+      "k": "Customers",
+      "v": "1 named reference<small>A Dutch digital bank. Others “under NDA”</small>",
+      "key": false
+    },
+    {
+      "k": "Revenue",
+      "v": "Not public<small>Est. EUR 8–10m</small>",
+      "key": false
+    }
+  ]
 }
