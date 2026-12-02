@@ -17,7 +17,7 @@ Everything here is built around **[Seekridge](./knowledge-base/knowledge-base.md
 ## Three kinds of folder
 
 - **[`knowledge-base/`](./knowledge-base)** — accumulated understanding: the core reference docs (company, ICP, personas, positioning, voice, competitive landscape), plus the analysis work that builds and maintains that understanding (call analysis, win/loss analysis, outdated checker).
-- **[`sales-tools/`](./sales-tools)** — what a rep or sales-facing process actually uses: competitor monitoring, battlecards, deck building, the ROI calculator.
+- **[`sales-tools/`](./sales-tools)** — what a rep or sales-facing process actually uses: competitor monitoring, battlecards, deck building.
 - **[`marketing-assets/`](./marketing-assets)** — content marketing produces and ships: nurture sequences, case studies, one-pagers, blog posts, LinkedIn captions, and the launch process with a go-to-market plan.
 
 ### `knowledge-base/`
@@ -45,7 +45,6 @@ Everything here is built around **[Seekridge](./knowledge-base/knowledge-base.md
 | [`competitor-monitoring/`](./sales-tools/competitor-monitoring) | A structured weekly brief, plus a sourced, region-by-region [competitor analyses site](https://tajnelakos.github.io/akos-tajnel-claude-assets/sales-tools/competitor-monitoring/competitor-analyses.html) (DACH, Benelux, Nordics) | Claude Skill, Custom GPT |
 | [`battlecard/`](./sales-tools/battlecard) | A designed, rep-facing HTML battlecard per tracked competitor | Claude Skill |
 | [`sales-deck-builder/`](./sales-tools/sales-deck-builder) | Turns deal context into a persona-tailored outline, then designed slides from a Seekridge slide kit (HTML and PDF), with a reference deck for retail banks | Claude Skill, Custom GPT, slide kit |
-| [`roi-calculator/`](./sales-tools/roi-calculator) | An [interactive business case](https://akostajnel.com/akos-tajnel-claude-assets/sales-tools/roi-calculator/cost-savings-calculator.html) for lending: the cost to win a loan from the bank's own customers today and with Seekridge, with three scenarios, payback, and every formula shown. The skill turns discovery notes into a bank-specific version | Claude Skill, HTML calculator |
 
 ### `marketing-assets/`
 

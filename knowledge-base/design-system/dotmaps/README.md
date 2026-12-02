@@ -15,7 +15,6 @@ The brand dot map in several shapes, one per document, so pages with the same na
 | `dotmap-case-nordkredit.svg` | Nordkredit case study | One tall peak, one small |
 | `dotmap-case-alpenkreis.svg` | Alpenkreis case study | Three peaks rising left to right |
 | `dotmap-launch-process.svg` | Launch process | Four peaks stepping up |
-| `dotmap-roi-calculator.svg` | ROI calculator | Four peaks stepping down (the launch-process map mirrored: cost per loan falling) |
 | `dotmap-carousel-gallery.svg` | LinkedIn carousel gallery | Three soft hills |
 | `dotmap-video.svg` | Video design system | One broad peak |
 | `dotmap-trifold.svg` | Trifold flyer cover | Two peaks |
