@@ -45,7 +45,7 @@ Everything here is built around **[Seekridge](./knowledge-base/knowledge-base.md
 | [`competitor-monitoring/`](./sales-tools/competitor-monitoring) | A structured weekly brief, plus a sourced, region-by-region [competitor analyses site](https://tajnelakos.github.io/akos-tajnel-claude-assets/sales-tools/competitor-monitoring/competitor-analyses.html) (DACH, Benelux, Nordics) | Claude Skill, Custom GPT |
 | [`battlecard/`](./sales-tools/battlecard) | A designed, rep-facing HTML battlecard per tracked competitor | Claude Skill |
 | [`sales-deck-builder/`](./sales-tools/sales-deck-builder) | Turns deal context into a persona-tailored outline, then designed slides from a Seekridge slide kit (HTML and PDF), with a reference deck for retail banks | Claude Skill, Custom GPT, slide kit |
-| [`roi-calculator/`](./sales-tools/roi-calculator) | An [interactive business case](https://akostajnel.com/akos-tajnel-claude-assets/sales-tools/roi-calculator/cost-savings-calculator.html) for lending: the cost to win a loan from the bank's own customers today and with Seekridge, with three scenarios, payback, and every formula shown. The skill turns discovery notes into a bank-specific version | Claude Skill, HTML calculator |
+| [`roi-calculator/`](./sales-tools/roi-calculator) | An [interactive business case](https://akostajnel.com/akos-tajnel-claude-assets/sales-tools/roi-calculator/cost-savings-calculator.html) sales can fill in with a bank: cost savings per loan, net savings after the licence, first-year ROI, and the extra revenue from more mortgage approvals. The skill fills it in from discovery notes | Claude Skill, HTML calculator |
 
 ### `marketing-assets/`
 

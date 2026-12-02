@@ -33,7 +33,7 @@ Every folder inside these three holds a flat set of files — `README.md`, `skil
 | "Make a flyer, leaflet or one-pager to print" | [`flyer-design-system`](./knowledge-base/flyer-design-system) (start with its README, then copy the closest file in `examples/`) |
 | "Make a product video" / "Write the script or beat sheet for a film" / "Check this cut" | [`video-design-system`](./knowledge-base/video-design-system) (start with its README, the film book; build with `skill.md`) |
 | "Build a deck (or just an outline) for [meeting/persona]" | [`sales-deck-builder`](./sales-tools/sales-deck-builder) |
-| "What would this save [bank]?" / "Build the ROI or business case" / "What's the payback?" | [`roi-calculator`](./sales-tools/roi-calculator) |
+| "What would this save [bank]?" / "Build the ROI or business case" | [`roi-calculator`](./sales-tools/roi-calculator) |
 | "Build a nurture sequence for [persona]" | [`persona-email-sequence`](./marketing-assets/persona-email-sequence) |
 | "Build the full, run-ready campaign for [persona], with tracking/A-B tests" | [`persona-email-sequence/skill.md`](./marketing-assets/persona-email-sequence/skill.md)'s deep-dive campaign mode |
 | "Build a case study for [closed-won account]" | [`case-study-builder`](./marketing-assets/case-study-builder) |
