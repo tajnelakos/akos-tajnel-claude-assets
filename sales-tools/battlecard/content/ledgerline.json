@@ -1,0 +1,130 @@
+{
+  "rival": "Ledgerline",
+  "lede": "The price-led challenger. Cheap, fast transaction categorisation, and now an enterprise tier and an “audit-ready” claim. The gap is still everything between a data feed and a moment.",
+  "facts": [
+    "Threat <b>High</b>",
+    "Updated <b>November 2026</b>",
+    "Head-to-head <b>we won 6 of 14</b>"
+  ],
+  "glance": [
+    {
+      "k": "Head-to-head",
+      "v": "6 of 14 won<small>All retail-bank deals, last 12 months</small>",
+      "key": true
+    },
+    {
+      "k": "Their price",
+      "v": "~6% below us<small>Average quote vs our deal size</small>",
+      "key": true
+    },
+    {
+      "k": "Founded",
+      "v": "2021, Berlin",
+      "key": false
+    },
+    {
+      "k": "Size and funding",
+      "v": "Venture-backed<small>USD 22m Series A extension, July 2026</small>",
+      "key": false
+    },
+    {
+      "k": "Targets",
+      "v": "Mid-market banks across Europe",
+      "key": false
+    },
+    {
+      "k": "Sells through",
+      "v": "Self-serve API, usage-based pricing",
+      "key": false
+    },
+    {
+      "k": "Buyer they reach",
+      "v": "The data team, often before risk is involved",
+      "key": false
+    },
+    {
+      "k": "Recent moves",
+      "v": "Enterprise tier with an API audit log, and a transfer-alert beta<small>Flow Alerts, with six banks</small>",
+      "key": false
+    }
+  ],
+  "changed": [
+    "Changed Sep–Oct 2026",
+    "Ledgerline Enterprise added single sign-on and an audit log of API calls, and its Flow Alerts beta flags salary changes and new transfers out. Never say they have no audit log or no alert features."
+  ],
+  "they_say": "“The fastest, cheapest transaction data in the market. Now audit-ready.”",
+  "quick_dismiss": "The data is fast and cheap, and the audit log is real. But <b>it logs API calls, not why a customer was chosen</b>. There is still no customer-data layer and no explained moment: the buyer’s team builds the targeting, and has to defend it.",
+  "differ": "They sell <span>data your team turns into decisions</span>. We deliver <span>the decision, with its evidence</span>.",
+  "strong": [
+    {
+      "pt": "Lowest price per call",
+      "say": "<b>Don’t price-match.</b> Price the build: the data team’s time to turn a feed into moments, and to explain them to risk."
+    },
+    {
+      "pt": "Self-serve, live in minutes",
+      "say": "<b>Agree, then redefine “live”.</b> “The feed is instant. When are moments in your bankers’ CRM, validated on your data?”"
+    },
+    {
+      "pt": "Growing enterprise story",
+      "say": "<b>Treat the audit log as real.</b> Then ask what it records: API calls, or the reason behind each customer."
+    }
+  ],
+  "weak": [
+    {
+      "pt": "No customer-data layer or moments",
+      "say": "Ask who will build and maintain the targeting logic. Usually it’s a data team that already has a backlog."
+    },
+    {
+      "pt": "Explainability is the buyer’s job",
+      "say": "Give the buyer the review pack early, so model risk sees the method before procurement compares prices. Ledgerline deals we lose stay with procurement and the data team."
+    },
+    {
+      "pt": "Flow Alerts is still a beta",
+      "say": "It flags a transfer, without a ranking or a reason. Ask who decides which alerts a banker should act on, and how that is explained."
+    }
+  ],
+  "we_weaker": [
+    {
+      "pt": "We cost more per customer",
+      "say": "Never discount to close the gap. Offer a side-by-side on one real customer segment instead."
+    },
+    {
+      "pt": "Slower to switch on",
+      "say": "Be honest: weeks, not minutes. Show the four-step plan from connection to bankers using it."
+    }
+  ],
+  "landmines": [
+    {
+      "q": "“If an auditor asks why one customer was contacted, what would your team show them?”",
+      "why": "Moves the deal from price to evidence, where we win."
+    },
+    {
+      "q": "“Who will build the moments on top of the data feed, and who maintains them?”",
+      "why": "Makes the hidden build cost visible."
+    },
+    {
+      "q": "“Has Ledgerline shown you how you’d explain one targeting decision, or only price and speed?”",
+      "why": "A line that worked in a live call; let the buyer find the gap."
+    }
+  ],
+  "quotes": [
+    {
+      "q": "The sticking point is Ledgerline — we got a competing quote for their transaction-enrichment feed and it’s meaningfully lower.",
+      "by": "Savings bank, late-stage evaluation<br/><a href=\"../../knowledge-base/sales-call-analysis/call-02-meridian-savings.md\">call-02-meridian-savings.md</a>"
+    },
+    {
+      "q": "Their pitch was that implementation is nearly instant, self-serve — just plug into their data feed. Is that a real difference, or oversimplified?",
+      "by": "Digital bank, early evaluation<br/><a href=\"../../knowledge-base/sales-call-analysis/call-07-delta-direct-bank.md\">call-07-delta-direct-bank.md</a>"
+    },
+    {
+      "q": "You’re currently ahead on explainability and implementation effort. Ledgerline’s ahead on price, unsurprisingly.",
+      "by": "Regional bank, scoring three vendors<br/><a href=\"../../knowledge-base/sales-call-analysis/call-13-meadowbrook-financial.md\">call-13-meadowbrook-financial.md</a>"
+    }
+  ],
+  "dont_say": [
+    "<b>“Their data is inaccurate.”</b> There’s no evidence for it, and it is easy to get caught overstating.",
+    "<b>“They have no audit log.”</b> Ledgerline Enterprise has one. Say what it doesn’t log.",
+    "<b>“We can match their price.”</b> Reframe to the cost of building and defending moments yourself."
+  ],
+  "sources": "Owner: Product Marketing, Competitive Intelligence. Sources: <a href=\"../../knowledge-base/competitive-landscape.md\">competitive-landscape.md</a>, <a href=\"../../knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html\">win/loss deep dive</a>, <a href=\"../competitor-monitoring/competitor-analyses.html\">competitor analyses</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-02-meridian-savings.md\">call-02-meridian-savings.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-07-delta-direct-bank.md\">call-07-delta-direct-bank.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-13-meadowbrook-financial.md\">call-13-meadowbrook-financial.md</a>. Built with the <a href=\"./skill.md\">battlecard skill</a>"
+}

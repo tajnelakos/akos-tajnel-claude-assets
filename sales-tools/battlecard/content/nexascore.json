@@ -1,0 +1,130 @@
+{
+  "rival": "NexaScore",
+  "lede": "The fastest-moving competitor, and winning most head-to-heads. Their explanation feature is live, so the fight is now about proof at scale.",
+  "facts": [
+    "Threat <b>Medium-high</b>",
+    "Updated <b>September 2026</b>",
+    "Head-to-head <b>we won 1 of 8</b>"
+  ],
+  "glance": [
+    {
+      "k": "Head-to-head",
+      "v": "1 of 8 won<small>Since their launch. They are beating us</small>",
+      "key": true
+    },
+    {
+      "k": "Their price",
+      "v": "~8% below us<small>Average quote vs our deal size</small>",
+      "key": true
+    },
+    {
+      "k": "Founded",
+      "v": "2022",
+      "key": false
+    },
+    {
+      "k": "Size and funding",
+      "v": "~120 people<small>Series B, ~$60M</small>",
+      "key": false
+    },
+    {
+      "k": "Targets",
+      "v": "Forward-leaning banks, EU-wide",
+      "key": false
+    },
+    {
+      "k": "Sells through",
+      "v": "Content, conferences, heavy LinkedIn",
+      "key": false
+    },
+    {
+      "k": "Buyer they reach",
+      "v": "Innovation and growth leads, often before risk",
+      "key": false
+    },
+    {
+      "k": "Reviews",
+      "v": "~4.1/5 on G2<small>~25 reviews. Praise: modern UI. Complaint: promised features late</small>",
+      "key": false
+    }
+  ],
+  "changed": [
+    "Changed Jul 2026",
+    "Action explanations went generally available. Any old line saying the feature is missing or in beta is now false."
+  ],
+  "they_say": "“AI-native customer moments, with regulatory explanations. Now generally available.”",
+  "quick_dismiss": "It shipped, but <b>the explanation is a chart of which feature categories matter across the model</b>, not the transaction, customer and market data points behind one customer. One named reference, no proof at scale, and buyers report it thins out on sole traders and small-business owners.",
+  "differ": "They show <span>what the model weighs</span>. We show <span>why this customer</span>, on the buyer’s own data, live.",
+  "strong": [
+    {
+      "pt": "A strong first demo and a modern UI",
+      "say": "<b>Don’t fight the demo.</b> Move the bar: “Ask them to run one moment live, on a customer your team picks.”"
+    },
+    {
+      "pt": "Live CRM integration, same as ours",
+      "say": "<b>Treat it as parity.</b> Don’t spend time on it; spend it on the evidence trail."
+    },
+    {
+      "pt": "Now cheaper than us, ~8% on average",
+      "say": "<b>Don’t discount.</b> Price the cost of an explanation that fails an audit, not the licence."
+    }
+  ],
+  "weak": [
+    {
+      "pt": "Explanation is model-level, not customer-level",
+      "say": "Ask for a customer-level breakdown in the second meeting. Buyers who pushed found the gap themselves."
+    },
+    {
+      "pt": "Thin on sole traders and small-business owners",
+      "say": "If the bank has many customers who run a business through a personal account, run the live test on those records specifically."
+    },
+    {
+      "pt": "Delivery has lagged the pitch",
+      "say": "One customer reports a longer implementation than promised. Ask for references on timelines, not just the product."
+    }
+  ],
+  "we_weaker": [
+    {
+      "pt": "We’re the smaller company",
+      "say": "Answer with specifics, not reassurance: data-portability terms, number of similar-sized customers live, runway if they ask."
+    },
+    {
+      "pt": "No on-prem deployment",
+      "say": "NexaScore is cloud-only too, so it’s rarely the decider here. Raise it early if the bank has an on-prem rule."
+    }
+  ],
+  "landmines": [
+    {
+      "q": "“How many customers run the explanation feature live today, not just have access to it?”",
+      "why": "Surfaces the one-reference problem without you saying it."
+    },
+    {
+      "q": "“Could your team pick five customers, and have each vendor show why each one was flagged?”",
+      "why": "Moves the evaluation from a demo to a live test, where we win."
+    },
+    {
+      "q": "“How many of your customers run a small business through a personal account?”",
+      "why": "Sets up the customer types where their moments are weakest."
+    }
+  ],
+  "quotes": [
+    {
+      "q": "The explanation turned out to be a chart of which feature categories mattered across the whole model, not the actual data points behind one customer.",
+      "by": "Head of Model Risk, Nordic bank, relaying a peer’s evaluation<br/><a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>"
+    },
+    {
+      "q": "Implementation’s taken longer than we were told, and the explanation feature… is technically live but our team’s found it thinner in practice than the sales demo suggested.",
+      "by": "Bank four months into a NexaScore rollout<br/><a href=\"../../knowledge-base/sales-call-analysis/call-09-ironbridge-bank.md\">call-09-ironbridge-bank.md</a>"
+    },
+    {
+      "q": "Their rep mentioned “an enterprise customer” but didn’t name one when I asked directly.",
+      "by": "Tier 2 bank, shortlisting three vendors<br/><a href=\"../../knowledge-base/sales-call-analysis/call-03-court-street-bank.md\">call-03-court-street-bank.md</a>"
+    }
+  ],
+  "dont_say": [
+    "<b>“It’s still in beta”</b> or “it doesn’t exist”. It shipped in July 2026, and buyers will check.",
+    "<b>“AI-native is just marketing.”</b> It’s a real approach; it just isn’t the differentiator any more.",
+    "<b>“Their product isn’t ready.”</b> They won 7 of our last 8 head-to-heads. Compete on proof, not on dismissal."
+  ],
+  "sources": "Owner: Product Marketing, Competitive Intelligence. Sources: <a href=\"../../knowledge-base/competitive-landscape.md\">competitive-landscape.md</a>, <a href=\"../../knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html\">win/loss deep dive</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-03-court-street-bank.md\">call-03-court-street-bank.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-09-ironbridge-bank.md\">call-09-ironbridge-bank.md</a>. Built with the <a href=\"./skill.md\">battlecard skill</a>"
+}

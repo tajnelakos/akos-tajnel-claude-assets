@@ -1,0 +1,130 @@
+{
+  "rival": "Conturo",
+  "lede": "The incumbent that still wins most deals it contests. Not on product, but on a decade of relationships and on-prem. And it is starting to close its CRM gap.",
+  "facts": [
+    "Threat <b>Medium-high</b>",
+    "Updated <b>November 2026</b>",
+    "Head-to-head <b>we won 3 of 11</b>"
+  ],
+  "glance": [
+    {
+      "k": "Head-to-head",
+      "v": "3 of 11 won<small>Largest sample of any competitor</small>",
+      "key": true
+    },
+    {
+      "k": "Their price",
+      "v": "~4% above us<small>Average quote vs our deal size</small>",
+      "key": true
+    },
+    {
+      "k": "Founded",
+      "v": "2005, Brussels",
+      "key": false
+    },
+    {
+      "k": "Ownership",
+      "v": "Privately held",
+      "key": false
+    },
+    {
+      "k": "Targets",
+      "v": "Banks in France and Benelux",
+      "key": false
+    },
+    {
+      "k": "Sells through",
+      "v": "Long-standing relationships, enterprise contracts",
+      "key": false
+    },
+    {
+      "k": "Buyer they reach",
+      "v": "Data and risk teams who bought it years ago",
+      "key": false
+    },
+    {
+      "k": "Reviews",
+      "v": "Public complaints about support<small>Two confirmed G2 reviews on slow tickets</small>",
+      "key": false
+    }
+  ],
+  "changed": [
+    "Changed Oct 2026",
+    "A connector to a banking CRM is in pilot with two Belgian banks, and a new Chief Product Officer joined. “No CRM integration” is true today, but won’t stay true."
+  ],
+  "they_say": "“Two decades of trusted banking analytics that banks across the region rely on.”",
+  "quick_dismiss": "The relationship and the data are real. The experience is not: <b>a dated interface, customer data loaded by batch file, slow support</b>, and an insights report that gives every customer the same methodology PDF.",
+  "differ": "They give you <span>a score and a PDF</span>. We show <span>why this customer</span>, inside your bankers’ CRM.",
+  "strong": [
+    {
+      "pt": "A decade of relationships",
+      "say": "<b>Respect it.</b> Don’t pitch a switch; ask what has changed since they signed, in their needs and in what Conturo shipped."
+    },
+    {
+      "pt": "Largest historical dataset in the region",
+      "say": "<b>Concede the depth.</b> Ask whether more history matters more than moments bankers act on today."
+    },
+    {
+      "pt": "On-prem deployment",
+      "say": "<b>Ask early.</b> If on-prem is a hard rule, we will lose. Find out in the first call, not the last."
+    }
+  ],
+  "weak": [
+    {
+      "pt": "No live CRM integration yet",
+      "say": "Ask how moments reach bankers today. Buyers describe exports and manual lists."
+    },
+    {
+      "pt": "Slow support and releases",
+      "say": "Let the buyer name it: ask how long their last support ticket took."
+    },
+    {
+      "pt": "The same explanation for every customer",
+      "say": "Show a customer-level evidence trail next to their methodology PDF."
+    }
+  ],
+  "we_weaker": [
+    {
+      "pt": "No on-prem option",
+      "say": "Raise it ourselves when residency comes up. It is a product gap, not a talk track."
+    },
+    {
+      "pt": "A younger vendor",
+      "say": "Answer with references and a pilot, not with reassurance."
+    }
+  ],
+  "landmines": [
+    {
+      "q": "“How long did your last support ticket with your current vendor take to resolve?”",
+      "why": "Surfaces the pain without criticising their choice."
+    },
+    {
+      "q": "“When an auditor asks why one customer was on a list, what does the report show?”",
+      "why": "Brings out the same-PDF-for-everyone problem."
+    },
+    {
+      "q": "“Is on-premises a firm requirement, or a preference?”",
+      "why": "Qualifies the one deal-breaker early."
+    }
+  ],
+  "quotes": [
+    {
+      "q": "Everything about it feels like it’s from 2014. Our relationship managers complain about the interface constantly, nothing flows into our CRM, and getting support to respond takes days, not hours.",
+      "by": "Savings bank, 12 years on Conturo<br/><a href=\"../../knowledge-base/sales-call-analysis/call-05-baltic-savings-bank.md\">call-05-baltic-savings-bank.md</a>"
+    },
+    {
+      "q": "It flags customers with a score and a short methodology PDF that’s the same for every customer.",
+      "by": "Head of Model Risk, Nordic bank<br/><a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>"
+    },
+    {
+      "q": "We’re still not thrilled with Conturo, on-prem or not.",
+      "by": "Bank group with an on-prem rule<br/><a href=\"../../knowledge-base/sales-call-analysis/call-10-solvane-bank-group.md\">call-10-solvane-bank-group.md</a>"
+    }
+  ],
+  "dont_say": [
+    "<b>“Conturo is outdated.”</b> It reads as an attack on the buyer’s own choice. Name a specific pain instead.",
+    "<b>“Their data is worse.”</b> The documented weakness is interface, support and releases, not data quality.",
+    "<b>“They have no CRM integration.”</b> A connector is in pilot; say “not yet available”."
+  ],
+  "sources": "Owner: Product Marketing, Competitive Intelligence. Sources: <a href=\"../../knowledge-base/competitive-landscape.md\">competitive-landscape.md</a>, <a href=\"../../knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html\">win/loss deep dive</a>, <a href=\"../competitor-monitoring/competitor-analyses.html\">competitor analyses</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-05-baltic-savings-bank.md\">call-05-baltic-savings-bank.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-10-solvane-bank-group.md\">call-10-solvane-bank-group.md</a>. Built with the <a href=\"./skill.md\">battlecard skill</a>"
+}

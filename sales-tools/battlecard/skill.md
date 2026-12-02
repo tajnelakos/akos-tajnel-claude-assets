@@ -1,6 +1,6 @@
 ---
 name: battlecard-generator
-description: Produces a rep-facing HTML battlecard for one named competitor (at a glance, their pitch and the quick dismiss, strengths and weaknesses with what to say, where we're weaker, landmines, buyer quotes, don't-say), sourced from competitive-landscape.md, the win/loss CRM export, the competitor analyses site and sales-call transcripts. Can also update just the changed sections of competitive-landscape.md's own deeper reference entry when new raw research comes in. Use for the field-ready, printable/openable card a rep skims before or during a call — not the analyst-maintained reference doc itself.
+description: Produces a rep-facing competitor battlecard (two A4 pages, HTML and PDF) for one named competitor (at a glance, their pitch and the quick dismiss, strengths and weaknesses with what to say, where we're weaker, landmines, buyer quotes, don't-say), sourced from competitive-landscape.md, the win/loss CRM export, the competitor analyses site and sales-call transcripts. Can also update just the changed sections of competitive-landscape.md's own deeper reference entry when new raw research comes in. Use for the field-ready, printable/openable card a rep skims before or during a call — not the analyst-maintained reference doc itself.
 ---
 
 # Battlecard Generator
@@ -11,7 +11,7 @@ Turn the deep, analyst-maintained competitor data in `competitive-landscape.md` 
 
 ## Two outputs, two audiences
 
-1. **The rep-facing battlecard** (primary output, HTML) — for someone about to get on a call. Dense, visual, skimmable, no analysis-speak.
+1. **The rep-facing competitor battlecard** (primary output: two A4 pages, as HTML and PDF) — for someone about to get on a call, or with it open next to one. Dense, visual, skimmable, no analysis-speak.
 2. **An update to `competitive-landscape.md`'s own entry** (Markdown, targeted) — for whoever maintains the deeper reference doc. Only when new raw research comes in; output only the changed sections, not a full regeneration (see [`example.md`](./example.md) for this mode).
 
 ## Instructions — rep-facing battlecard
@@ -37,16 +37,25 @@ Shorter beats complete. A rep should get the whole card in a minute; every line 
 
 ## Output format — rep-facing battlecard
 
+Always two A4 pages, in a fixed order so a rep who has used one card can find anything on another:
+
 ```
-[Header] lede · threat · updated · head-to-head
-[At a glance] 8 facts; head-to-head and price first
+PAGE 1 — the overview
+[Cover] "Competitor battlecard" · Internal use only | Seekridge vs <rival>, lede, threat · updated · head-to-head
+[At a glance] 8 facts in a two-column table; head-to-head and price first
 [What changed] one line, from the latest competitor analyses edition
-[Pitch and quick dismiss] they say (quoted) | reality (sourced) + one-line contrast
-[Strong / weak] up to 3 each, every point paired with what to say or do
-[Where we're weaker] honest gaps, each with how to handle it
+[Pitch and quick dismiss] they say (quoted) | quick dismiss (sourced) + one-line contrast
 [Landmines] 3 spoken questions, each with why it works
+
+PAGE 2 — the arguments, claim on the left → what to say on the right
+[Where they're strong → What to say]     up to 3 rows
+[Where they're weak → How to use it]     up to 3 rows
+[Where we're weaker → How to handle it]  the honest gaps
 [What buyers told us] up to 3 verbatim quotes, linked to transcripts
 [Don't say] 2–3 tempting lines, and why not
+[Sources] one line
 ```
 
-See [`ledgerline.html`](./ledgerline.html), [`conturo.html`](./conturo.html), [`nexascore.html`](./nexascore.html), and [`pocketlens.html`](./pocketlens.html) for this format applied to each tracked competitor.
+Write the content as `content/<rival>.json` (same keys as the existing files) and run `python sales-tools/battlecard/build.py <rival>` from the repo root. It renders `<rival>.html` from the shared template (`battlecard.css`) and prints `<rival>.pdf`, and warns if a page spills past A4. If it does, cut words, not type size: trim the lede, the quick dismiss or a quote first.
+
+See [`ledgerline.html`](./ledgerline.html), [`conturo.html`](./conturo.html), [`nexascore.html`](./nexascore.html), and [`pocketlens.html`](./pocketlens.html) for this format applied to each tracked competitor, each with its PDF next to it.
