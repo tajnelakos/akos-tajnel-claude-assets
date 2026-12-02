@@ -43,7 +43,7 @@ Everything here is built around **[Seekridge](./knowledge-base/knowledge-base.md
 | Folder | What it does | Formats |
 |---|---|---|
 | [`competitor-monitoring/`](./sales-tools/competitor-monitoring) | A structured weekly brief, plus a sourced, region-by-region [competitor analyses site](https://tajnelakos.github.io/akos-tajnel-claude-assets/sales-tools/competitor-monitoring/competitor-analyses.html) (DACH, Benelux, Nordics) | Claude Skill, Custom GPT |
-| [`battlecard/`](./sales-tools/battlecard) | A designed, rep-facing HTML battlecard per tracked competitor | Claude Skill |
+| [`battlecard/`](./sales-tools/battlecard) | A two-page competitor battlecard per tracked competitor (HTML and PDF), built from one shared template | Claude Skill |
 | [`sales-deck-builder/`](./sales-tools/sales-deck-builder) | Turns deal context into a persona-tailored outline, then designed slides from a Seekridge slide kit (HTML and PDF), with a reference deck for retail banks | Claude Skill, Custom GPT, slide kit |
 
 ### `marketing-assets/`
