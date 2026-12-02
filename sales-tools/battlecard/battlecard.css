@@ -54,7 +54,9 @@ a{ color:inherit; }
 .tab.plain{ background:none; clip-path:none; padding-left:0; color:var(--slate); }
 
 .glance{ display:grid; grid-template-columns:1fr 1fr; column-gap:8mm; margin-top:2.6mm; }
-.glance div{ display:grid; grid-template-columns:30mm 1fr; gap:3mm; padding:2.1mm 0; border-bottom:1px solid var(--line); font-size:8.9pt; line-height:1.4; }
+.glance dl{ margin:0; }
+.glance .colh{ padding-bottom:1.4mm; border-bottom:1.5px solid var(--navy); font:700 8.6pt/1.2 var(--display); color:var(--navy-deep); }
+.glance dl div{ display:grid; grid-template-columns:25mm 1fr; gap:3mm; padding:1.5mm 0; border-bottom:1px solid var(--line); font-size:8.6pt; line-height:1.38; }
 .glance dt{ font:500 6.6pt/1.5 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--slate); padding-top:.3mm; }
 .glance dd{ margin:0; color:var(--ink); font-weight:500; }
 .glance dd small{ display:block; font-weight:400; color:var(--ink-soft); font-size:7.9pt; }

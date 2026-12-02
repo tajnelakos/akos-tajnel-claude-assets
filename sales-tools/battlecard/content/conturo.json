@@ -1,6 +1,6 @@
 {
   "rival": "Conturo",
-  "lede": "The incumbent that still wins most deals it contests. Not on product, but on a decade of relationships and on-prem. And it is starting to close its CRM gap.",
+  "lede": "The old, established player. They still win most deals they’re in, not because of the product, but because of long relationships and installing on the bank’s own servers. They’re also starting to fix their missing CRM connection.",
   "facts": [
     "Threat <b>Medium-high</b>",
     "Updated <b>November 2026</b>",
@@ -9,102 +9,87 @@
   "glance": [
     {
       "k": "Head-to-head",
-      "v": "3 of 11 won<small>Largest sample of any competitor</small>",
+      "v": "3 of 11 won<small>Our biggest sample against any competitor</small>",
       "key": true
     },
     {
       "k": "Their price",
-      "v": "~4% above us<small>Average quote vs our deal size</small>",
+      "v": "About 4% more expensive<small>Compared with our average deal</small>",
       "key": true
     },
     {
-      "k": "Founded",
-      "v": "2005, Brussels",
+      "k": "How they sell",
+      "v": "Long relationships, big multi-year contracts",
       "key": false
     },
     {
-      "k": "Ownership",
-      "v": "Privately held",
-      "key": false
-    },
-    {
-      "k": "Targets",
-      "v": "Banks in France and Benelux",
-      "key": false
-    },
-    {
-      "k": "Sells through",
-      "v": "Long-standing relationships, enterprise contracts",
-      "key": false
-    },
-    {
-      "k": "Buyer they reach",
+      "k": "Who they talk to",
       "v": "Data and risk teams who bought it years ago",
       "key": false
     },
     {
       "k": "Reviews",
-      "v": "Public complaints about support<small>Two confirmed G2 reviews on slow tickets</small>",
+      "v": "Complaints about support<small>Two confirmed G2 reviews about slow support tickets</small>",
       "key": false
     }
   ],
   "changed": [
     "Changed Oct 2026",
-    "A connector to a banking CRM is in pilot with two Belgian banks, and a new Chief Product Officer joined. “No CRM integration” is true today, but won’t stay true."
+    "They’re testing a CRM connection with two Belgian banks, and hired a new Chief Product Officer. “No CRM connection” is true today, but it won’t stay true."
   ],
   "they_say": "“Two decades of trusted banking analytics that banks across the region rely on.”",
-  "quick_dismiss": "The relationship and the data are real. The experience is not: <b>a dated interface, customer data loaded by batch file, slow support</b>, and an insights report that gives every customer the same methodology PDF.",
-  "differ": "They give you <span>a score and a PDF</span>. We show <span>why this customer</span>, inside your bankers’ CRM.",
+  "quick_dismiss": "The relationships and the data are real. The experience isn’t: an old-looking product, customer data uploaded in files, slow support, and a report that gives <b>the same explanation PDF for every customer</b>.",
+  "differ": "They give you <span>a score and a PDF</span>. We show <span>why this customer</span>, right in your bankers’ CRM.",
   "strong": [
     {
-      "pt": "A decade of relationships",
-      "say": "<b>Respect it.</b> Don’t pitch a switch; ask what has changed since they signed, in their needs and in what Conturo shipped."
+      "pt": "Years of relationships with the bank",
+      "say": "<b>Respect it.</b> Don’t push them to switch. Ask what has changed since they signed: their needs, and what Conturo actually delivered."
     },
     {
-      "pt": "Largest historical dataset in the region",
-      "say": "<b>Concede the depth.</b> Ask whether more history matters more than moments bankers act on today."
+      "pt": "Biggest historical data set in the region",
+      "say": "<b>Agree, they have more history.</b> Then ask: is more old data worth more than knowing who to call this month?"
     },
     {
-      "pt": "On-prem deployment",
-      "say": "<b>Ask early.</b> If on-prem is a hard rule, we will lose. Find out in the first call, not the last."
+      "pt": "They can install on the bank’s own servers",
+      "say": "<b>Ask early.</b> If the bank must have this, we lose. Find out in the first call, not the last."
     }
   ],
   "weak": [
     {
-      "pt": "No live CRM integration yet",
-      "say": "Ask how moments reach bankers today. Buyers describe exports and manual lists."
+      "pt": "No live CRM connection yet",
+      "say": "Ask how bankers get the results today. Buyers tell us: exported files and lists built by hand."
     },
     {
-      "pt": "Slow support and releases",
-      "say": "Let the buyer name it: ask how long their last support ticket took."
+      "pt": "Slow support and slow updates",
+      "say": "Let the buyer say it: ask how long their last support ticket took."
     },
     {
       "pt": "The same explanation for every customer",
-      "say": "Show a customer-level evidence trail next to their methodology PDF."
+      "say": "Show our explanation for one real customer next to their standard PDF."
     }
   ],
   "we_weaker": [
     {
-      "pt": "No on-prem option",
-      "say": "Raise it ourselves when residency comes up. It is a product gap, not a talk track."
+      "pt": "We can’t install on the bank’s own servers",
+      "say": "Bring it up yourself when data location comes up. It’s a real gap, so don’t talk around it."
     },
     {
-      "pt": "A younger vendor",
-      "say": "Answer with references and a pilot, not with reassurance."
+      "pt": "We’re a younger company",
+      "say": "Answer with references and a pilot, not with “trust us”."
     }
   ],
   "landmines": [
     {
-      "q": "“How long did your last support ticket with your current vendor take to resolve?”",
-      "why": "Surfaces the pain without criticising their choice."
+      "q": "“How long did your last support ticket with your current vendor take?”",
+      "why": "Brings up the pain without criticising their choice."
     },
     {
-      "q": "“When an auditor asks why one customer was on a list, what does the report show?”",
-      "why": "Brings out the same-PDF-for-everyone problem."
+      "q": "“If an auditor asks why one customer was on a list, what does the report show?”",
+      "why": "Shows the same-PDF-for-everyone problem."
     },
     {
-      "q": "“Is on-premises a firm requirement, or a preference?”",
-      "why": "Qualifies the one deal-breaker early."
+      "q": "“Do you need it on your own servers, or is that a nice-to-have?”",
+      "why": "Tells you early whether this deal is winnable."
     }
   ],
   "quotes": [
@@ -122,9 +107,51 @@
     }
   ],
   "dont_say": [
-    "<b>“Conturo is outdated.”</b> It reads as an attack on the buyer’s own choice. Name a specific pain instead.",
-    "<b>“Their data is worse.”</b> The documented weakness is interface, support and releases, not data quality.",
-    "<b>“They have no CRM integration.”</b> A connector is in pilot; say “not yet available”."
+    "<b>“Conturo is outdated.”</b> It sounds like you’re attacking the buyer’s own choice. Name one specific problem instead.",
+    "<b>“Their data is worse.”</b> We have no proof. The real complaints are the product, support and slow updates.",
+    "<b>“They have no CRM connection.”</b> They’re testing one. Say “not available yet”."
   ],
-  "sources": "Owner: Product Marketing, Competitive Intelligence. Sources: <a href=\"../../knowledge-base/competitive-landscape.md\">competitive-landscape.md</a>, <a href=\"../../knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html\">win/loss deep dive</a>, <a href=\"../competitor-monitoring/competitor-analyses.html\">competitor analyses</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-05-baltic-savings-bank.md\">call-05-baltic-savings-bank.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-10-solvane-bank-group.md\">call-10-solvane-bank-group.md</a>. Built with the <a href=\"./skill.md\">battlecard skill</a>"
+  "sources": "Owner: Product Marketing, Competitive Intelligence. Sources: <a href=\"../../knowledge-base/competitive-landscape.md\">competitive-landscape.md</a>, <a href=\"../../knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html\">win/loss deep dive</a>, <a href=\"../competitor-monitoring/competitor-analyses.html\">competitor analyses</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-05-baltic-savings-bank.md\">call-05-baltic-savings-bank.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-10-solvane-bank-group.md\">call-10-solvane-bank-group.md</a>. Built with the <a href=\"./skill.md\">battlecard skill</a>",
+  "company": [
+    {
+      "k": "HQ",
+      "v": "Brussels",
+      "key": false
+    },
+    {
+      "k": "Founded",
+      "v": "2005",
+      "key": false
+    },
+    {
+      "k": "Employees",
+      "v": "~450",
+      "key": false
+    },
+    {
+      "k": "Ownership",
+      "v": "Privately owned, no VC",
+      "key": false
+    },
+    {
+      "k": "Regions",
+      "v": "France and Benelux",
+      "key": false
+    },
+    {
+      "k": "Ideal client",
+      "v": "Large and regional banks",
+      "key": false
+    },
+    {
+      "k": "Customers",
+      "v": "~60 banks<small>Many have used it for 10+ years</small>",
+      "key": false
+    },
+    {
+      "k": "Revenue",
+      "v": "Not public<small>Est. EUR 50–60m</small>",
+      "key": false
+    }
+  ]
 }
