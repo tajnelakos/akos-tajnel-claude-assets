@@ -24,7 +24,7 @@
     },
     {
       "k": "Who they talk to",
-      "v": "Data and risk teams who bought it years ago",
+      "v": "Data teams who bought it years ago",
       "key": false
     },
     {
@@ -84,7 +84,7 @@
       "why": "Brings up the pain without criticising their choice."
     },
     {
-      "q": "“If an auditor asks why one customer was on a list, what does the report show?”",
+      "q": "“When a banker sees a customer on the list, what does the report tell them about why?”",
       "why": "Shows the same-PDF-for-everyone problem."
     },
     {
@@ -99,7 +99,7 @@
     },
     {
       "q": "It flags customers with a score and a short methodology PDF that’s the same for every customer.",
-      "by": "Head of Model Risk, Nordic bank<br/><a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>"
+      "by": "Nordic bank<br/><a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>"
     },
     {
       "q": "We’re still not thrilled with Conturo, on-prem or not.",

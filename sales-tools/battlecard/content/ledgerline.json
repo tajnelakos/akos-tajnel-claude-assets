@@ -24,21 +24,21 @@
     },
     {
       "k": "Who they talk to",
-      "v": "The bank’s data team. Risk usually joins late",
+      "v": "The bank’s data team",
       "key": false
     },
     {
       "k": "Recent moves",
-      "v": "An enterprise version with an audit log<small>Plus Flow Alerts (beta) with six banks: it flags salary changes and money leaving</small>",
+      "v": "An enterprise version with single sign-on<small>Plus Flow Alerts (beta) with six banks: it flags salary changes and money leaving</small>",
       "key": false
     }
   ],
   "changed": [
     "Changed Sep–Oct 2026",
-    "Their Enterprise version now has single sign-on and a log of every data request. Their Flow Alerts beta spots salary changes and money moving out. Don’t say they have no audit log or no alerts."
+    "Their Enterprise version now has single sign-on for bigger banks. Their Flow Alerts beta spots salary changes and money moving out. Don’t say they have no alerts."
   ],
-  "they_say": "“The fastest, cheapest transaction data in the market. Now audit-ready.”",
-  "quick_dismiss": "The data really is fast and cheap, and the audit log is real. But it records <b>who pulled the data, not why a customer was picked</b>. Ledgerline hands over data. Someone at the bank still has to build the logic for who to call, and defend it to risk.",
+  "they_say": "“The fastest, cheapest transaction data in the market. Now enterprise-ready.”",
+  "quick_dismiss": "The data really is fast and cheap. But it’s just data: <b>it doesn’t tell a banker who to call, or why</b>. Someone at the bank still has to build that logic, keep it up to date, and explain it to the bankers.",
   "differ": "They sell <span>the data</span>. We deliver <span>who to call and why</span>, ready for the banker.",
   "strong": [
     {
@@ -51,7 +51,7 @@
     },
     {
       "pt": "New enterprise version",
-      "say": "<b>The audit log is real, so don’t deny it.</b> Ask what it records: who pulled the data, or why a customer was picked?"
+      "say": "<b>Take it seriously.</b> Then ask what the bankers actually get out of it: a data feed, or a list of who to call?"
     }
   ],
   "weak": [
@@ -60,8 +60,8 @@
       "say": "Ask who at the bank will build that logic and keep it up to date. Usually it’s a data team that’s already overloaded."
     },
     {
-      "pt": "Explaining decisions is left to the bank",
-      "say": "Get our review pack to the risk team early, before procurement starts comparing prices. The Ledgerline deals we lose are the ones decided by procurement and the data team alone."
+      "pt": "Bankers don’t see why a customer was picked",
+      "say": "Ask how a banker would know why to call someone. Bring in the head of retail early: the Ledgerline deals we lose are the ones decided by procurement and the data team alone."
     },
     {
       "pt": "Flow Alerts is still a beta",
@@ -80,8 +80,8 @@
   ],
   "landmines": [
     {
-      "q": "“If an auditor asks why one customer got an offer, what would your team show them?”",
-      "why": "Moves the talk from price to proof. That’s where we win."
+      "q": "“When a banker gets a customer’s name, how will they know why to call them?”",
+      "why": "Moves the talk from price to results. That’s where we win."
     },
     {
       "q": "“Who will turn the data into a list of who to call, and who keeps it up to date?”",
@@ -108,7 +108,7 @@
   ],
   "dont_say": [
     "<b>“Their data is wrong.”</b> We have no proof of that, and it’s easy to get caught out.",
-    "<b>“They have no audit log.”</b> Their Enterprise version has one. Say what it doesn’t record instead.",
+    "<b>“They have no alerts.”</b> Flow Alerts is live in beta with six banks. Say it’s a beta, and that it doesn’t show which alerts matter.",
     "<b>“We can match their price.”</b> Talk about what it costs the bank to build this itself."
   ],
   "sources": "Owner: Product Marketing, Competitive Intelligence. Sources: <a href=\"../../knowledge-base/competitive-landscape.md\">competitive-landscape.md</a>, <a href=\"../../knowledge-base/win-loss-analysis/win-loss-detailed-analysis.html\">win/loss deep dive</a>, <a href=\"../competitor-monitoring/competitor-analyses.html\">competitor analyses</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-02-meridian-savings.md\">call-02-meridian-savings.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-07-delta-direct-bank.md\">call-07-delta-direct-bank.md</a>, <a href=\"../../knowledge-base/sales-call-analysis/call-13-meadowbrook-financial.md\">call-13-meadowbrook-financial.md</a>. Built with the <a href=\"./skill.md\">battlecard skill</a>",

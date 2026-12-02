@@ -24,7 +24,7 @@
     },
     {
       "k": "Who they talk to",
-      "v": "Innovation and growth teams. Risk often joins late",
+      "v": "Innovation and growth teams",
       "key": false
     },
     {
@@ -37,7 +37,7 @@
     "Changed Jul 2026",
     "Their explanations feature is now live for everyone. If an old deck says it’s missing or in beta, that’s wrong now."
   ],
-  "they_say": "“AI-native customer moments, with regulatory explanations. Now generally available.”",
+  "they_say": "“AI-native customer moments, with explanations. Now generally available.”",
   "quick_dismiss": "It’s live, but it explains <b>how their model works in general, not why one specific customer was picked</b>. A banker can’t use “income counts for 30%” on a call. They also have only one customer they’ll name, and buyers say it works badly for people who run a small business through a personal account.",
   "differ": "They show <span>how their model works</span>. We show <span>why this customer, right now</span>, on the bank’s own data.",
   "strong": [
@@ -51,7 +51,7 @@
     },
     {
       "pt": "About 8% cheaper than us",
-      "say": "<b>Don’t drop your price.</b> Ask what happens when a regulator asks why a customer got an offer, and all the bank can show is a general chart."
+      "say": "<b>Don’t drop your price.</b> Show what the extra 8% buys: bankers who know why they’re calling each customer, so more calls turn into sales."
     }
   ],
   "weak": [
@@ -95,7 +95,7 @@
   "quotes": [
     {
       "q": "The explanation turned out to be a chart of which feature categories mattered across the whole model, not the actual data points behind one customer.",
-      "by": "Head of Model Risk, Nordic bank, relaying a peer’s evaluation<br/><a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>"
+      "by": "Nordic bank, relaying a peer’s evaluation<br/><a href=\"../../knowledge-base/sales-call-analysis/call-01-nordkredit.md\">call-01-nordkredit.md</a>"
     },
     {
       "q": "Implementation’s taken longer than we were told, and the explanation feature… is technically live but our team’s found it thinner in practice than the sales demo suggested.",
