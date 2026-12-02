@@ -68,7 +68,7 @@ Win/loss is an interview program, not a report on CRM fields. The most common mi
 Interviews tell you why. The numbers tell you what, and check the interviews. Supplemental data supports the interviews; it never replaces them.
 
 - **From the CRM:** where the deal stalled and for how long, number of stakeholders, ACV, lead source, who led the evaluation, and the rep's loss reason (a starting point, not the answer).
-- **From marketing:** the named pieces the buyer used before deciding (which case study, which webinar, which email sequence, the comparison guide, blog posts, carousels), and for inbound and event leads the piece that brought the lead in (a webinar registration, a guide download, an event). Join it to the CRM by deal, so specific content can be tied to outcomes. Sales assets (backtest, review pack) are recorded too, but kept apart in the marketing feedback.
+- **From marketing:** the named content pieces the buyer used before deciding (which case study, which webinar, the comparison guide, blog posts). Email sequences are campaigns, not content pieces, so they belong in the campaign analysis, not here, and for inbound and event leads the piece that brought the lead in (a webinar registration, a guide download, an event). Join it to the CRM by deal, so specific content can be tied to outcomes. Sales assets (backtest, review pack) are recorded too, but kept apart in the marketing feedback.
 
 ## Analyse patterns, not deals
 
