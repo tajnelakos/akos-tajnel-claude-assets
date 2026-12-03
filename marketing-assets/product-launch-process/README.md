@@ -14,7 +14,7 @@ It starts with a one-page **launch brief**, then one process runs from shaping t
 - **Demos are rated READY, PARTIAL or NOT READY per market and segment**, so sales only shows and claims what actually works on local data.
 - **Launch KPIs are set before launch**, so feedback is measured against a target, not collected after the fact.
 
-[View the illustrated launch flow ↗](https://tajnelakos.github.io/akos-tajnel-claude-assets/marketing-assets/product-launch-process/launch-process.html)
+[View the illustrated launch flow ↗](https://akostajnel.com/akos-tajnel-claude-assets/marketing-assets/product-launch-process/launch-process.html)
 
 ## The process
 
@@ -66,7 +66,7 @@ What comes back feeds the next round of shaping the product.
 
 ## Files
 
-- [`launch-process.html`](./launch-process.html) — the process as an illustrated page: the five stages, the demo readiness grid and the feedback loop ([view live ↗](https://tajnelakos.github.io/akos-tajnel-claude-assets/marketing-assets/product-launch-process/launch-process.html))
+- [`launch-process.html`](./launch-process.html) — the process as an illustrated page: the five stages, the demo readiness grid and the feedback loop ([view live ↗](https://akostajnel.com/akos-tajnel-claude-assets/marketing-assets/product-launch-process/launch-process.html))
 - [`launch-brief-template.md`](./launch-brief-template.md) — the one-page launch brief every announced change starts from, with the size-to-kit table
 - [`skill.md`](./skill.md) — the Claude Skill that fills in the brief, then turns it into a launch plan following this process
 - [`go-to-market-outflow-watch.md`](./go-to-market-outflow-watch.md) — the go-to-market plan for Seekridge Outflow Watch, the newest product: its filled-in launch brief, then all five stages

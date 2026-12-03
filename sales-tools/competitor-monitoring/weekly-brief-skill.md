@@ -11,19 +11,19 @@ Convert scattered, unstructured competitor updates into a brief a sales leader o
 
 ## Instructions
 
-1. **Group moments by competitor**, then by type: pricing, product, market/positioning, customer sentiment.
+1. **Group updates by competitor**, then by type: pricing, product, market/positioning, customer sentiment.
 2. **Discard noise.** Skip anything that doesn't plausibly affect our win rate, pricing power, or positioning. Not every changelog line deserves a brief entry.
-3. **For each remaining moment, write three lines:**
+3. **For each remaining update, write three lines:**
    - **What changed** — one factual sentence, no editorializing.
    - **Confidence** — mark as `Confirmed` (from a primary source: their own pricing page, release notes, a direct quote) or `Needs confirmation` (secondhand, inferred, or ambiguous). Never present a `Needs confirmation` item with the same certainty as a `Confirmed` one.
    - **So what** — the implication for us, framed as an action or a talking point, not just an observation. If you cannot articulate a real implication, cut the item — do not pad the brief with filler.
-4. **Order by urgency**, not by competitor alphabetically or by when the moment arrived. A pricing move that affects active deals goes above a minor UI change.
+4. **Order by urgency**, not by competitor alphabetically or by when the update arrived. A pricing move that affects active deals goes above a minor UI change.
 5. **Close with a one-line "Watch list"** — one or two things worth checking next week that aren't confirmed yet (e.g. a rumored feature, a pattern across two data points that might become a trend).
 6. **Keep total length under ~400 words.** If the input contains more material than that allows, cut lower-urgency items entirely rather than compressing everything.
 
 ## What to avoid
 
-- Don't speculate about a competitor's strategy or motive beyond what the moment supports ("they're panicking" is not an analysis).
+- Don't speculate about a competitor's strategy or motive beyond what the update supports ("they're panicking" is not an analysis).
 - Don't recommend pricing or product changes — flag implications for sales/marketing conversations, not roadmap decisions.
 - Don't repeat an item from a prior week's brief unless something new happened to it.
 
@@ -33,12 +33,12 @@ Convert scattered, unstructured competitor updates into a brief a sales leader o
 ## Competitive Brief — Week of [date]
 
 ### [Competitor name]
-**[Moment headline]**
+**[Update headline]**
 What changed: ...
 Confidence: Confirmed / Needs confirmation
 So what: ...
 
-(repeat per moment, ordered by urgency)
+(repeat per update, ordered by urgency)
 
 ### Watch list
 - ...

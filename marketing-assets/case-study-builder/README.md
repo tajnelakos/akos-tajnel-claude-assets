@@ -11,11 +11,11 @@ Two stages. First, a source-checked draft built from a closed-won account's real
 ## Files
 
 - [`skill.md`](./skill.md): the Claude Skill definition, both stages
-- [`case-study-alpenkreis-bank.pdf`](./case-study-alpenkreis-bank.pdf) ([HTML](https://tajnelakos.github.io/akos-tajnel-claude-assets/marketing-assets/case-study-builder/case-study-alpenkreis-bank.html)): the finished case study. Alpenkreis Bank, the demo bank in the product screens, six months after go-live. Every figure, name and quote is illustrative and labelled as such, and the photos are stock images from Pexels
+- [`case-study-alpenkreis-bank.pdf`](./case-study-alpenkreis-bank.pdf) ([HTML](https://akostajnel.com/akos-tajnel-claude-assets/marketing-assets/case-study-builder/case-study-alpenkreis-bank.html)): the finished case study. Alpenkreis Bank, the demo bank in the product screens, six months after go-live. Every figure, name and quote is illustrative and labelled as such, and the photos are stock images from Pexels
 - [`photos/`](./photos): the cropped photos the case study uses
 - [`make-pdf.py`](./make-pdf.py): prints a case study page to an A4 PDF and warns if a page overflows
 - [`example.md`](./example.md): the stage 1 draft for Nordkredit, built from the real win-loss CRM record and sales-call transcript in this repo
-- [`case-study-nordkredit.html`](https://tajnelakos.github.io/akos-tajnel-claude-assets/marketing-assets/case-study-builder/case-study-nordkredit.html): the same Nordkredit draft as a page, with what is and isn't confirmed
+- [`case-study-nordkredit.html`](https://akostajnel.com/akos-tajnel-claude-assets/marketing-assets/case-study-builder/case-study-nordkredit.html): the same Nordkredit draft as a page, with what is and isn't confirmed
 
 ## Why this account specifically
 

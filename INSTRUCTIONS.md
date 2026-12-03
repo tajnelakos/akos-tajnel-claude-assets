@@ -64,11 +64,12 @@ This is here so an AI assistant (or a reader unfamiliar with the role) can see w
 - Build or refresh a nurture sequence tied to a new piece of content → [`persona-email-sequence`](./marketing-assets/persona-email-sequence)
 - Build or refresh a one-pager for a persona/segment → [`one-pager-builder`](./marketing-assets/one-pager-builder)
 - A deal just closed won and is worth turning into collateral → [`case-study-builder`](./marketing-assets/case-study-builder)
+- A question about what each package includes or what a bank would pay → [`packaging`](./marketing-assets/packaging)
 - Spot-check whether the knowledge-base files themselves have drifted → [`outdated-checker`](./knowledge-base/outdated-checker) — this one runs on an actual monthly schedule rather than waiting to be remembered; see [`sweep-2026-09.md`](./knowledge-base/outdated-checker/sweep-2026-09.md) for the first real pass
 
 **Quarterly**
 - A product or feature launch is coming up → [`product-launch-process`](./marketing-assets/product-launch-process) to build the launch plan, before any asset is made — see the [Outflow Watch go-to-market plan](./marketing-assets/product-launch-process/go-to-market-outflow-watch.md) for one run through it
-- Full win/loss analysis and infographic for the exec team → [`win-loss-analysis`](./knowledge-base/win-loss-analysis)
+- Quarterly win/loss report for the exec team → [`win-loss-analysis`](./knowledge-base/win-loss-analysis)
 - Revisit `positioning.md` and `personas.md` against what win/loss and call analysis surfaced that quarter (manual review — no dedicated tool for this on purpose, since positioning shifts deserve human judgment, not automated rewriting)
 
 ## A note on the examples

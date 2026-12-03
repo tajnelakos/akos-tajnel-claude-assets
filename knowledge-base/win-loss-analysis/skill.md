@@ -1,15 +1,15 @@
 ---
-name: win-loss-infographic
-description: Analyzes a batch of closed-deal notes (close reasons, rep summaries, call excerpts) and produces a quantified win/loss breakdown rendered as a single-page infographic with concrete next actions. Use when the user has a batch of closed deals from one quarter/segment and wants patterns, not a deal-by-deal summary. Also supports a deep-dive mode against a structured CRM export — see below.
+name: win-loss-analysis
+description: Runs a quarterly win/loss program: buyer interviews within weeks of the close, the CRM export, call analysis and marketing data, turned into a quarterly report with its own findings and three recommendations, routed to battlecards, the roadmap, sales training and positioning. Use when the user wants to set up win/loss, run a quarter's analysis, or classify why a batch of closed deals were won or lost.
 ---
 
-# Win/Loss Infographic
+# Win/Loss Analysis
 
 ## Purpose
 
-Turn a pile of closed-deal notes into one page an exec will read: what we actually win and lose on, quantified, with a mandatory "what to do about it" section.
+Find out what we actually win and lose on, from buyers as well as the CRM, every quarter, and make sure every finding lands somewhere: a battlecard, the roadmap, sales training or positioning. The sections below go in order: classifying reasons, the quarterly report, the interview pipeline, supplemental data, patterns, the quadrant, reporting by audience, and closing the loop.
 
-## Instructions
+## Classify the reasons
 
 1. **Read every deal note before classifying anything.** Don't classify off the CRM close-reason field alone — it's frequently a rep's shorthand, not the real reason. If the notes suggest a different or additional reason than the logged one, use what the notes actually support.
 2. **Build two ranked lists**: top reasons deals were won, top reasons deals were lost. Each reason should be specific enough to act on ("no on-prem deployment option") not generic ("product gap").
@@ -19,9 +19,8 @@ Turn a pile of closed-deal notes into one page an exec will read: what we actual
    - **Win/loss ratio** = wins ÷ losses. 25 won and 75 lost is 0.33.
    - Say how "no decision" deals are counted. If they sit in the losses, also show the win rate without them, because a stalled deal isn't a deal a competitor won.
 5. **Note competitor concentration**: if losses cluster against one competitor, call that out explicitly — a 38% loss-to-price rate means something different if it's all against one aggressively-priced competitor vs. spread evenly.
-6. **Compare to the prior period if data is available.** A reason that jumped in rank (e.g. "missing on-prem" moving from #4 to #2) is often more actionable than the current #1, because it moments a new or growing blocker.
+6. **Compare to the prior period if data is available.** A reason that jumped in rank (e.g. "missing on-prem" moving from #4 to #2) is often more actionable than the current #1, because it signals a new or growing blocker.
 7. **End with 2-3 concrete next actions**, each tied to a specific finding, addressed to a specific function (sales enablement, product, content). Never end on the chart alone — an unquantified "so what" is a required section, not optional color commentary.
-8. **Render as a single infographic**: header stat row (win rate, deals analyzed, top competitor), two horizontal bar sections (won / lost reasons), and a takeaway panel. Use one hue for the "won" bars and a different single hue for "lost" bars — this is categorical-by-section, not a multi-series legend.
 
 ## What to avoid
 
@@ -29,9 +28,9 @@ Turn a pile of closed-deal notes into one page an exec will read: what we actual
 - Don't present a reason as quantified if fewer than ~5 deals support it — note it as anecdotal instead, or omit it.
 - Don't recommend pricing changes directly — flag pricing pressure as a finding for the pricing/product team to act on, not a decision this skill makes.
 
-## Deep-dive mode — structured CRM export
+## The quarterly report
 
-The infographic above is built for a quarterly, exec-facing cadence. This mode is for a deeper, less frequent pass against an actual CRM export (deal size, sales cycle, lead source, assigned rep, and outcome per opportunity) — a richer input deserves a richer output, not the same one-page infographic with more rows squeezed in.
+The classification above works on pasted notes. The quarterly report goes further: it runs against the CRM export (deal size, sales cycle, lead source, assigned rep and outcome per opportunity), buyer interviews and call analysis, and it is published every quarter.
 
 1. **Compute every statistic from the export, never estimate it.** If a number appears in the output (a win rate, an average deal size, a percentage), it must trace to a real aggregation over real rows — this mode's entire value is that its numbers are computed, not asserted.
 2. **Cover five CRM components**, each a real section in the appendix, not a paragraph: **Buyer Demographics** (company size, industry/segment, current tech stack), **Decision Drivers** (why the buyer chose us or a competitor), **Competitor Data** (who we faced, their quoted price if known, their perceived strength), **Product Feedback** (missing features or bugs behind losses, standout features behind wins), and **Sales Process Insights** (rep performance, response time, demo quality).

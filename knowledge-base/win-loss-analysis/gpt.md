@@ -1,6 +1,6 @@
 # Custom GPT: "Win/Loss Analyst"
 
-System instructions as configured in ChatGPT's GPT builder. Produces the written analysis; since GPT builder output isn't well suited to precise infographic rendering, this version focuses on the structured breakdown and hands off layout to whatever tool the user renders it in.
+System instructions as configured in ChatGPT's GPT builder. Produces the written analysis; since GPT builder output isn't well suited to building a dashboard, this version focuses on the structured breakdown and hands off layout to whatever tool the user renders it in.
 
 ## Instructions field
 
