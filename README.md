@@ -20,7 +20,7 @@ Everything here is built around **[Seekridge](./knowledge-base/knowledge-base.md
 
 - **[`knowledge-base/`](./knowledge-base)** — accumulated understanding: the core reference docs (company, ICP, personas, positioning, voice, competitive landscape), plus the analysis work that builds and maintains that understanding (call analysis, win/loss analysis, outdated checker).
 - **[`sales-tools/`](./sales-tools)** — what a rep or sales-facing process actually uses: competitor monitoring, battlecards, deck building.
-- **[`marketing-assets/`](./marketing-assets)** — content marketing produces and ships: nurture sequences, case studies, one-pagers, blog posts, LinkedIn captions, packaging and pricing, and the launch process with a go-to-market plan.
+- **[`marketing-assets/`](./marketing-assets)** — content marketing produces and ships: nurture sequences, case studies, one-pagers, blog posts, packaging and pricing, and the launch process with a go-to-market plan.
 
 ### `knowledge-base/`
 
@@ -56,7 +56,6 @@ Everything here is built around **[Seekridge](./knowledge-base/knowledge-base.md
 | [`case-study-builder/`](./marketing-assets/case-study-builder) | Builds a case study in two stages: a source-checked draft from a closed-won deal's CRM record and call transcripts, then a three-page PDF that reads as a story, with quotes and photos. See the finished [Alpenkreis Bank case study](./marketing-assets/case-study-builder/case-study-alpenkreis-bank.pdf) and the [designed Nordkredit case study](https://akostajnel.com/akos-tajnel-claude-assets/marketing-assets/case-study-builder/case-study-nordkredit.html) | Claude Skill |
 | [`one-pager-builder/`](./marketing-assets/one-pager-builder) | Builds a single-page, persona-specific leave-behind — one angle, sourced proof points, an actual designed HTML page | Claude Skill |
 | [`blog-post-builder/`](./marketing-assets/blog-post-builder) | Drafts a blog post built around one real, sourced point of view or finding, not a generic SEO topic | Claude Skill |
-| [`linkedin-caption-builder/`](./marketing-assets/linkedin-caption-builder) | Drafts a LinkedIn caption built around one real, cited proof point, using the carousel system's caption rules | Claude Skill |
 | [`packaging/`](./marketing-assets/packaging) | How Seekridge packages its product for banks of different sizes: a [packages deck](https://akostajnel.com/akos-tajnel-claude-assets/marketing-assets/packaging/seekridge-packages.html) with three tiers and their prices, and the full internal packaging matrix with a price guide as an Excel workbook | Slides, Excel |
 | [`product-launch-process/`](./marketing-assets/product-launch-process) | The five-stage launch process (define, prove, enable, launch, learn) with demo readiness per market and KPIs set before launch, as an [illustrated page](https://akostajnel.com/akos-tajnel-claude-assets/marketing-assets/product-launch-process/launch-process.html), a skill that turns a launch brief into a launch plan, and the [go-to-market plan for Seekridge Outflow Watch](./marketing-assets/product-launch-process/go-to-market-outflow-watch.md) run through it | Claude Skill |
 

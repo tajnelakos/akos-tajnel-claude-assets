@@ -14,7 +14,7 @@ The front page at [akostajnel.com](https://akostajnel.com/) lives in its own rep
 
 - **[`knowledge-base/`](./knowledge-base)** — accumulated understanding, not a task tool. Holds the core reference docs (`knowledge-base.md`, `icp.md`, `personas.md`, `positioning.md`, `competitive-landscape.md`, `branding-guideline/` for voice and identity, `design-system/` for anything visual, `linkedin-carousels/` for LinkedIn carousels and image posts, `flyer-design-system/` for print, and `video-design-system/` for anything that moves — read the relevant one first when a task needs customer, competitor, or voice context) plus the analysis work that builds and maintains that understanding (`sales-call-analysis/`, `win-loss-analysis/`, `outdated-checker/`).
 - **[`sales-tools/`](./sales-tools)** — what a rep or sales-facing process actually uses: `competitor-monitoring/`, `battlecard/`, `sales-deck-builder/`.
-- **[`marketing-assets/`](./marketing-assets)** — content marketing produces and ships: `persona-email-sequence/`, `case-study-builder/`, `one-pager-builder/`, `blog-post-builder/`, `linkedin-caption-builder/`, `product-launch-process/`.
+- **[`marketing-assets/`](./marketing-assets)** — content marketing produces and ships: `persona-email-sequence/`, `case-study-builder/`, `one-pager-builder/`, `blog-post-builder/`, `packaging/`, `product-launch-process/`.
 
 Every folder inside these three holds a flat set of files — `README.md`, `skill.md` (and `gpt.md` where relevant), plus a worked example — no nested subfolders. The exceptions are the three design systems packaged in the Claude design system format — [`linkedin-carousels/`](./knowledge-base/linkedin-carousels), [`flyer-design-system/`](./knowledge-base/flyer-design-system) and [`video-design-system/`](./knowledge-base/video-design-system) — which keep that format's folders (`components/`, `assets/` and `fonts/`, plus `examples/` for flyers and `films/` for video).
 
@@ -38,11 +38,11 @@ Every folder inside these three holds a flat set of files — `README.md`, `skil
 | "Build a case study for [closed-won account]" | [`case-study-builder`](./marketing-assets/case-study-builder) |
 | "Build a one-pager for [persona/segment]" | [`one-pager-builder`](./marketing-assets/one-pager-builder) |
 | "Write a blog post about [topic/argument]" | [`blog-post-builder`](./marketing-assets/blog-post-builder) |
-| "Write a LinkedIn caption about [finding]" | [`linkedin-caption-builder`](./marketing-assets/linkedin-caption-builder) |
+| "Write a LinkedIn post or caption about [finding]" | [`linkedin-carousels`](./knowledge-base/linkedin-carousels): the carousel skill writes the caption, and [`captions.md`](./knowledge-base/linkedin-carousels/captions.md) covers a post without slides |
 | "Plan the launch of [product/feature]" / "What do we need before we launch?" / "Show me a go-to-market plan" | [`product-launch-process`](./marketing-assets/product-launch-process) |
 | "Is [strategy doc] still accurate?" | [`outdated-checker`](./knowledge-base/outdated-checker) |
 
-If a request doesn't map cleanly to one row, say so rather than forcing it into the nearest folder. Note that `blog-post-builder` and `linkedin-caption-builder` still require a real, specific angle (a `positioning.md` point of view, a sourced finding) — "write me a blog post" with no argument behind it is a prompt to ask a clarifying question, not to route to a generic template.
+If a request doesn't map cleanly to one row, say so rather than forcing it into the nearest folder. Note that `blog-post-builder` and the LinkedIn carousel skill still require a real, specific angle (a `positioning.md` point of view, a sourced finding) — "write me a blog post" with no argument behind it is a prompt to ask a clarifying question, not to route to a generic template.
 
 ## Typical day/week/month for a growth or product marketer, mapped to this repo
 
@@ -56,7 +56,7 @@ This is here so an AI assistant (or a reader unfamiliar with the role) can see w
 **Weekly**
 - Competitive brief for the sales team → [`competitor-monitoring`](./sales-tools/competitor-monitoring)
 - Build a deck for an upcoming key meeting → [`sales-deck-builder`](./sales-tools/sales-deck-builder)
-- A blog post or LinkedIn post tied to a real finding (a new call pattern, a win-loss stat, a POV from `positioning.md`) → [`blog-post-builder`](./marketing-assets/blog-post-builder) or [`linkedin-caption-builder`](./marketing-assets/linkedin-caption-builder)
+- A blog post or LinkedIn post tied to a real finding (a new call pattern, a win-loss stat, a POV from `positioning.md`) → [`blog-post-builder`](./marketing-assets/blog-post-builder) or a LinkedIn carousel and caption from [`linkedin-carousels`](./knowledge-base/linkedin-carousels)
 
 **Monthly**
 - Refresh a battlecard with the past month's accumulated competitive intel → [`battlecard`](./sales-tools/battlecard)
