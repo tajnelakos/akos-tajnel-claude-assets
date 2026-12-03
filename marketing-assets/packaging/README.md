@@ -14,7 +14,7 @@ How Seekridge packages its product for banks of different sizes. Seekridge is a 
 |---|---|---|---|
 | For | Credit unions and smaller banks | Regional and savings banks | Large banks |
 | Customers covered | Up to 150,000 | Up to 1 million | Over 1 million |
-| Moments | Core three | All, plus Outflow Watch | All, plus the bank's own |
+| Moments | 3 ready-made | All, plus Outflow Watch | All, plus the bank's own |
 | Where bankers see them | Seekridge web app | The bank's CRM | CRM, advisors, campaigns |
 | From, per year | €20k | €60k | €150k |
 
