@@ -1,6 +1,6 @@
 # Sample output
 
-The rendered one-pager: [`one-pager-retail-banking.html`](./one-pager-retail-banking.html) ([view live ↗](https://tajnelakos.github.io/akos-tajnel-claude-assets/marketing-assets/one-pager-builder/one-pager-retail-banking.html)).
+The rendered one-pager: [`one-pager-retail-banking.html`](./one-pager-retail-banking.html) ([view live ↗](https://akostajnel.com/akos-tajnel-claude-assets/marketing-assets/one-pager-builder/one-pager-retail-banking.html)).
 
 ---
 

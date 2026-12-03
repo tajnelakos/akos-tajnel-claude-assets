@@ -23,7 +23,7 @@ Two constraints are built in on purpose:
 A slower, deeper cadence: a sourced, neutral record of what named competitors did in each core market (DACH, Benelux, Nordics), one edition per region every two months. Earlier editions stay one click away, and a year summary builds up as editions are added. What a move means for us is left to the [battlecards](../battlecard) and the weekly brief.
 
 - [`competitor-analyses-skill.md`](./competitor-analyses-skill.md) — the skill that prepares one region's edition
-- [`competitor-analyses.html`](./competitor-analyses.html) — the site: overview, a page per region, editions and a year summary ([view live ↗](https://tajnelakos.github.io/akos-tajnel-claude-assets/sales-tools/competitor-monitoring/competitor-analyses.html))
+- [`competitor-analyses.html`](./competitor-analyses.html) — the site: overview, a page per region, editions and a year summary ([view live ↗](https://akostajnel.com/akos-tajnel-claude-assets/sales-tools/competitor-monitoring/competitor-analyses.html))
 
 ## Current limitations
 

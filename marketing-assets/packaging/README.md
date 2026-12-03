@@ -4,7 +4,7 @@ How Seekridge packages its product for banks of different sizes. Seekridge is a 
 
 ## Files
 
-- [`seekridge-packages.html`](./seekridge-packages.html) ([view live ↗](https://akostajnel.com/marketing-assets/packaging/seekridge-packages.html)) and [`seekridge-packages.pdf`](./seekridge-packages.pdf): the packages deck, seven slides built from the [sales deck slide kit](../../sales-tools/sales-deck-builder/slide-kit/layouts.md), with speaker notes
+- [`seekridge-packages.html`](./seekridge-packages.html) ([view live ↗](https://akostajnel.com/akos-tajnel-claude-assets/marketing-assets/packaging/seekridge-packages.html)) and [`seekridge-packages.pdf`](./seekridge-packages.pdf): the packages deck, seven slides built from the [sales deck slide kit](../../sales-tools/sales-deck-builder/slide-kit/layouts.md), with speaker notes
 - [`seekridge-packaging-matrix.xlsx`](./seekridge-packaging-matrix.xlsx): the full internal matrix behind the deck: every feature by package, the deposits product (Outflow Watch), review-pack levels, add-ons, and a price guide that works out a list price from the package, customer count and add-ons
 - [`matrix-preview.py`](./matrix-preview.py): draws the spreadsheet preview used on the portfolio
 

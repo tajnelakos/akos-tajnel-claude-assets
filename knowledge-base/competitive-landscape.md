@@ -38,7 +38,7 @@ Illustrative — not a substitute for a live demo comparison.
 | Combines the bank's own CRM and product data | ✅ Yes | ❌ No — transaction enrichment only | ⚠️ Batch file upload, no live CRM integration | ✅ Yes |
 | Main-bank vs. secondary-bank view per customer | ✅ Yes | ❌ No | ⚠️ Rule-based flag | ⚠️ Score only |
 | Moment-quality method disclosed (backtest on client data) | ✅ Yes | ❌ Not applicable / not published | ✅ Yes, established track record | ❌ Claimed, not disclosed |
-| On-prem deployment | ❌ No — current gap, see [win-loss data](./win-loss-analysis/win-loss-infographic.svg) | ❌ Cloud only | ✅ Yes (legacy architecture) | ❌ Cloud only |
+| On-prem deployment | ❌ No — current gap, see [win-loss data](./win-loss-analysis/win-loss-detailed-analysis.html) | ❌ Cloud only | ✅ Yes (legacy architecture) | ❌ Cloud only |
 | Implementation timeline | Weeks | Fastest — self-serve API (but the bank builds the moments) | Slowest — legacy integration | Medium |
 | Pricing model | Subscription by number of retail customers analysed | Usage-based per API call, ~15% below Seekridge on comparable volume | Enterprise/negotiated, typically higher | Not publicly disclosed; averaged ~9% below our deal size in Q3 head-to-heads (n=8, see [win-loss deep dive](./win-loss-analysis/win-loss-detailed-analysis.html)) |
 
@@ -78,7 +78,7 @@ The on-prem gap is real, not a competitor's weakness — flag it early with a pr
 
 ## Ledgerline
 
-**Quick facts:** Threat level 🔴 High · Retail banks · 13 of 35 Q1 losses · Last verified: March 2026 (per [win-loss-analysis](./win-loss-analysis/win-loss-infographic.svg))
+**Quick facts:** Threat level 🔴 High · Retail banks · 8 of 58 losses in the last 12 months (Oct 2025–Sep 2026) · Last verified: September 2026 (per the [Q3 2026 win/loss report](./win-loss-analysis/win-loss-detailed-analysis.html))
 
 **Positioning:** Speed and price. Their pitch is "every transaction categorised and enriched in milliseconds, at the lowest per-call cost in the market."
 
@@ -163,4 +163,4 @@ The on-prem gap is real, not a competitor's weakness — flag it early with a pr
 
 ## Known gap working against us
 
-**On-prem deployment** is not currently offered and was the #2 reason for lost deals in Q1 (24% of losses, up from #4 the prior quarter — see [win-loss-analysis](./win-loss-analysis/win-loss-infographic.svg)). Because Seekridge works with the bank's own transaction data, data-residency questions come up in nearly every deal. Conturo can meet this requirement; Ledgerline and NexaScore likely can't either, but that hasn't been confirmed. Surface this limitation proactively with any prospect with a known on-prem requirement rather than letting it surface late — it's a case for product, not something a battlecard talk track can talk around.
+**On-prem deployment** is not currently offered and was the #2 reason for lost deals over the last 12 months (13 of 58 losses, after price) and the #1 reason in Q1 2026 (5 of 15). It has eased since, to 1 of 8 losses in Q3 — see the [quarterly win/loss reports](./win-loss-analysis/win-loss-detailed-analysis.html). Because Seekridge works with the bank's own transaction data, data-residency questions come up in nearly every deal. Conturo can meet this requirement; Ledgerline and NexaScore likely can't either, but that hasn't been confirmed. Surface this limitation proactively with any prospect with a known on-prem requirement rather than letting it surface late — it's a case for product, not something a battlecard talk track can talk around.

@@ -21,10 +21,10 @@ Card depth matches actual threat level — the High-threat Ledgerline card is no
 - [`skill.md`](./skill.md) — the Claude Skill definition
 - [`build.py`](./build.py), [`battlecard.css`](./battlecard.css) and [`content/`](./content) — the shared two-page template and one content file per competitor
 - [`example.md`](./example.md) — the targeted-update mode: a battlecard section updated from new raw notes, output as a diff against the existing entry rather than a full regeneration
-- [`ledgerline.html`](./ledgerline.html) · [PDF](./ledgerline.pdf) — 🔴 High threat; we won 6 of 14 ([view live ↗](https://tajnelakos.github.io/akos-tajnel-claude-assets/sales-tools/battlecard/ledgerline.html))
-- [`conturo.html`](./conturo.html) · [PDF](./conturo.pdf) — 🟠 Medium-high threat; we won 3 of 11 ([view live ↗](https://tajnelakos.github.io/akos-tajnel-claude-assets/sales-tools/battlecard/conturo.html))
-- [`nexascore.html`](./nexascore.html) · [PDF](./nexascore.pdf) — 🟠 Medium-high threat ([view live ↗](https://tajnelakos.github.io/akos-tajnel-claude-assets/sales-tools/battlecard/nexascore.html)) — we won 1 of 8; refreshed for NexaScore’s July 2026 “action explanations” launch (see the Jul–Aug 2026 edition of [`competitor-analyses.html`](../competitor-monitoring/competitor-analyses.html))
-- [`pocketlens.html`](./pocketlens.html) · [PDF](./pocketlens.pdf) — ⚪ Low threat ([view live ↗](https://tajnelakos.github.io/akos-tajnel-claude-assets/sales-tools/battlecard/pocketlens.html)) — credit unions only, deliberately short
+- [`ledgerline.html`](./ledgerline.html) · [PDF](./ledgerline.pdf) — 🔴 High threat; we won 6 of 14 ([view live ↗](https://akostajnel.com/akos-tajnel-claude-assets/sales-tools/battlecard/ledgerline.html))
+- [`conturo.html`](./conturo.html) · [PDF](./conturo.pdf) — 🟠 Medium-high threat; we won 3 of 11 ([view live ↗](https://akostajnel.com/akos-tajnel-claude-assets/sales-tools/battlecard/conturo.html))
+- [`nexascore.html`](./nexascore.html) · [PDF](./nexascore.pdf) — 🟠 Medium-high threat ([view live ↗](https://akostajnel.com/akos-tajnel-claude-assets/sales-tools/battlecard/nexascore.html)) — we won 1 of 8; refreshed for NexaScore’s July 2026 “action explanations” launch (see the Jul–Aug 2026 edition of [`competitor-analyses.html`](../competitor-monitoring/competitor-analyses.html))
+- [`pocketlens.html`](./pocketlens.html) · [PDF](./pocketlens.pdf) — ⚪ Low threat ([view live ↗](https://akostajnel.com/akos-tajnel-claude-assets/sales-tools/battlecard/pocketlens.html)) — credit unions only, deliberately short
 
 ## Current limitations
 

@@ -1,6 +1,6 @@
 # Sample output: a built deck
 
-The rendered deck: [`deck-retail-banks.html`](./deck-retail-banks.html) ([view live ↗](https://tajnelakos.github.io/akos-tajnel-claude-assets/sales-tools/sales-deck-builder/deck-retail-banks.html)) · PDF: [`deck-retail-banks.pdf`](./deck-retail-banks.pdf)
+The rendered deck: [`deck-retail-banks.html`](./deck-retail-banks.html) ([view live ↗](https://akostajnel.com/akos-tajnel-claude-assets/sales-tools/sales-deck-builder/deck-retail-banks.html)) · PDF: [`deck-retail-banks.pdf`](./deck-retail-banks.pdf)
 
 ![The 14 main slides](./slide-kit/assets/deck-overview.jpg)
 
