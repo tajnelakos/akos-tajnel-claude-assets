@@ -85,7 +85,7 @@ def page(slug, c):
 <script>/* fit the A4 sheets to narrow screens */
 function fit(){{var w=Math.min(1,(window.innerWidth-16)/(document.querySelector('.page').offsetWidth||794));document.querySelector('.sheets').style.zoom=w<1?w:'';}}
 window.addEventListener('resize',fit);fit();</script>
-<p class="web-foot">Seekridge is a fictional company; every figure is illustrative. A portfolio by Akos Tajnel · <a href="https://github.com/tajnelakos/akos-tajnel-claude-assets">See the whole repo</a></p>
+<p class="web-foot">Seekridge is a fictional company; every figure is illustrative. A portfolio by Akos Tajnel · <a href="https://github.com/tajnelakos/pmm-ai-workflows">See the whole repo</a></p>
 </body></html>
 """
 

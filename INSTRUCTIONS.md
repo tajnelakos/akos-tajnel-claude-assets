@@ -8,7 +8,7 @@ A working set of prompts, Claude Skills, and custom GPTs for recurring growth/pr
 
 ## The portfolio page is not in this repo
 
-The front page at [akostajnel.com](https://akostajnel.com/) lives in its own repo, [`tajnelakos/tajnelakos.github.io`](https://github.com/tajnelakos/tajnelakos.github.io). This repo's pages are served at `akostajnel.com/akos-tajnel-claude-assets/`. To add or change a portfolio card or its screenshots, edit `src/work.py` and `src/shots/` in that repo and run `python src/build.py` there. Don't recreate a portfolio page here.
+The front page at [akostajnel.com](https://akostajnel.com/) lives in its own repo, [`tajnelakos/tajnelakos.github.io`](https://github.com/tajnelakos/tajnelakos.github.io). This repo's pages are served at `akostajnel.com/pmm-ai-workflows/`. To add or change a portfolio card or its screenshots, edit `src/work.py` and `src/shots/` in that repo and run `python src/build.py` there. Don't recreate a portfolio page here.
 
 ## Three top-level folders
 
