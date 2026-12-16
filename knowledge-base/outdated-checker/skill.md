@@ -1,6 +1,6 @@
 ---
 name: outdated-checker
-description: Sweeps the knowledge base (and, where relevant, sales-tools artifacts built from it) against this repo's own most recent evidence — the latest competitor-monitoring brief, win-loss deep dive, and sales-call-analysis rollup — and flags or, where safe, directly updates specific claims that evidence now contradicts. Use monthly, or whenever a major new artifact (a bi-monthly report, a fresh CRM export) lands. Also supports the original single-doc, single-input mode for an ad hoc check.
+description: Sweeps the knowledge base (and, where relevant, sales-tools artifacts built from it) against this repo's own most recent evidence — the latest competitor-monitoring brief, win-loss deep dive, and sales-call-analysis rollup — and flags or, where safe, directly updates specific claims that evidence now contradicts. Use monthly, or whenever a major new artifact (a monthly report, a fresh CRM export) lands. Also supports the original single-doc, single-input mode for an ad hoc check.
 ---
 
 # Outdated Checker
@@ -12,7 +12,7 @@ Flag specific, potentially-outdated claims with their contradicting evidence —
 ## Repo-wide sweep mode (the primary mode — run this monthly)
 
 1. **Gather the evidence sources first, all of them, before touching any target doc:**
-   - The latest [`competitor-monitoring`](../../sales-tools/competitor-monitoring) bi-monthly report
+   - The latest [`competitor-monitoring`](../../sales-tools/competitor-monitoring) monthly report
    - The latest [`win-loss-analysis`](../win-loss-analysis) deep dive (CSV + HTML)
    - The [`sales-call-analysis`](../sales-call-analysis) rollup
    - Any other artifact newer than the target doc's own "Last verified" or "Last updated" date

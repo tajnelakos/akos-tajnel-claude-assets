@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Competitor analyses · Seekridge</title>
-<meta name="description" content="Bi-monthly, sourced competitor analysis for DACH, Benelux and the Nordics. Seekridge is a fictional company; all data on this page is invented.">
+<meta name="description" content="Monthly, sourced competitor analysis for DACH, Benelux and the Nordics. Seekridge is a fictional company; all data on this page is invented.">
 <link rel="icon" href="../../knowledge-base/flyer-design-system/assets/Logos/pw-mark-navy.svg">
 <style id="pw-tokens">
 /* Synced from knowledge-base/design-system/tokens.css by update_region.py sync-styles. Edit the source, not this copy. */
@@ -448,7 +448,7 @@ footer.site{border-top:0}
    "label": "Sep–Oct 2026",
    "range": "1 Sep – 31 Oct 2026",
    "published": "24 Nov 2026",
-   "nextUpdate": "Nov–Dec 2026",
+   "nextUpdate": "December 2026",
    "summary": [
     {
      "name": "Ledgerline",
@@ -807,7 +807,7 @@ footer.site{border-top:0}
    "label": "Sep–Oct 2026",
    "range": "1 Sep – 31 Oct 2026",
    "published": "24 Nov 2026",
-   "nextUpdate": "Nov–Dec 2026",
+   "nextUpdate": "December 2026",
    "summary": [
     {
      "name": "Conturo",
@@ -1117,7 +1117,7 @@ footer.site{border-top:0}
    "label": "Sep–Oct 2026",
    "range": "1 Sep – 31 Oct 2026",
    "published": "24 Nov 2026",
-   "nextUpdate": "Nov–Dec 2026",
+   "nextUpdate": "December 2026",
    "summary": [
     {
      "name": "NexaScore",
@@ -1444,11 +1444,11 @@ footer.site{border-top:0}
     var newest = live.map(function(id){ return latest(R[id]); }).sort(function(a,b){ return a.id < b.id ? 1 : -1; })[0];
     var h = mast('', '<div class="sr-mast__hero"><p class="sr-mast__eyebrow">Competitive intelligence</p>' +
       '<h1 class="sr-mast__title">Competitor analyses</h1>' +
-      '<p class="sr-mast__lede">A bi-monthly, sourced record of what named competitors are doing in our three core markets: product moves, partnerships and positioning. No commentary on impact or strategy.</p>' +
+      '<p class="sr-mast__lede">A monthly, sourced record of what named competitors are doing in our three core markets: product moves, partnerships and positioning. No commentary on impact or strategy.</p>' +
       facts(['<b>' + ORDER.length + '</b> regions', '<b>' + analysed + '</b> companies analysed', 'Latest edition <b>' + (newest ? newest.label : '–') + '</b>']) + '</div>');
     h += '<main><div class="wrap lift pw-enter"><div class="regions">' + ORDER.map(card).join('') + '</div>' +
       '<div class="how">' +
-        '<div><span class="pw-eyebrow">Every two months</span><h4>One edition per period</h4><p>Each region is researched for a fixed two-month window. Earlier editions stay one click away.</p></div>' +
+        '<div><span class="pw-eyebrow">Every month</span><h4>One edition per period</h4><p>Each region is researched for a fixed one-month window (editions up to October 2026 covered two months). Earlier editions stay one click away.</p></div>' +
         '<div><span class="pw-eyebrow">Company-level only</span><h4>News, not market data</h4><p>Funding, launches, leadership, partnerships and positioning. Price indices and thought leadership are left out.</p></div>' +
         '<div><span class="pw-eyebrow">Sourced and neutral</span><h4>A record, not a verdict</h4><p>Every item is dated and carries its source. What it means for us is discussed in the battlecards, not here.</p></div>' +
       '</div></div></main>';
@@ -1486,7 +1486,7 @@ footer.site{border-top:0}
     var lp = latest(r);
     var hero = '<div class="sr-mast__hero"><p class="sr-mast__eyebrow">Competitor analyses: ' + r.countries + '</p>' +
       '<h1 class="sr-mast__title"><span class="flags">' + r.flags + '</span>' + r.name + ' competitor analysis</h1>' +
-      '<p class="sr-mast__lede">A running, bi-monthly record of what named competitors in ' + r.name + ' are doing: product, partnerships and positioning, each item sourced. No commentary on impact or strategy.</p>' +
+      '<p class="sr-mast__lede">A running, monthly record of what named competitors in ' + r.name + ' are doing: product, partnerships and positioning, each item sourced. No commentary on impact or strategy.</p>' +
       facts(['Latest edition <b>' + lp.label + '</b>', 'Published <b>' + lp.published + '</b>', 'Next update <b>' + lp.nextUpdate + '</b>']) + '</div>';
     var h = mast(id, hero);
     var tb = '<div class="pw-editions" role="toolbar" aria-label="Editions">' + r.periods.map(function(x){
@@ -1552,7 +1552,7 @@ footer.site{border-top:0}
     app.innerHTML = s.region ? regionView(s.region, s.edition) : overview();
     document.title = (reg ? reg.name + ' competitor analysis' : 'Competitor analyses') + ' · Seekridge';
     var last = reg ? latest(reg) : null;
-    document.getElementById('next').textContent = last ? 'Next update: ' + last.nextUpdate : 'Updated every two months';
+    document.getElementById('next').textContent = last ? 'Next update: ' + last.nextUpdate : 'Updated every month';
     if (target) setTimeout(function(){ scrollTo(target); }, 30); else { try { window.scrollTo(0, 0); } catch (e) {} }
   }
   app.addEventListener('click', function(e){
