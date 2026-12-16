@@ -18,7 +18,7 @@ Two constraints are built in on purpose:
 - [`weekly-brief-gpt.md`](./weekly-brief-gpt.md) — the same logic adapted as a ChatGPT custom GPT
 - [`weekly-brief-example.md`](./weekly-brief-example.md) — a weekly brief run against [Seekridge](../../knowledge-base/knowledge-base.md)'s competitors
 
-## Files — competitor analyses (bi-monthly, by region)
+## Files — competitor analyses (monthly, by region)
 
 A slower, deeper cadence: a sourced, neutral record of what named competitors did in each core market (DACH, Benelux, Nordics), one edition per region every month (until October 2026, every two months). Earlier editions stay one click away, and a year summary builds up as editions are added. What a move means for us is left to the [battlecards](../battlecard) and the weekly brief.
 
