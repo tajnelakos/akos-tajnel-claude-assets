@@ -1,6 +1,6 @@
 ---
 name: competitor-analyses-region
-description: Prepares one region's bi-monthly edition of the Seekridge competitor analyses site (DACH, Benelux, Nordics): confirms scope, researches the named competitors for a fixed two-month window, verifies every item against a source, and writes the edition into that region's data block. Use for the deeper, sourced record of what competitors did — distinct from the weekly brief, which is faster and carries a "so what".
+description: Prepares one region's monthly edition of the Seekridge competitor analyses site (DACH, Benelux, Nordics): confirms scope, researches the named competitors for a fixed one-month window, verifies every item against a source, and writes the edition into that region's data block. Use for the deeper, sourced record of what competitors did — distinct from the weekly brief, which is faster and carries a "so what".
 ---
 
 # Competitor Analyses — one region, one edition
@@ -15,7 +15,7 @@ The site is a record, not a verdict. It never says what a move means for Seekrid
 
 ## Steps
 
-1. **Confirm scope.** Region (DACH, Benelux or Nordics), the two-month window (e.g. 1 Sep – 31 Oct 2026), and the competitor list for that region. Each region tracks the competitors that matter there: the battlecard competitors that sell in it, plus local players (e.g. Kantora in Switzerland, Norrvakt in Norway).
+1. **Confirm scope.** Region (DACH, Benelux or Nordics), the one-month window (e.g. 1–30 Nov 2026), and the competitor list for that region. Each region tracks the competitors that matter there: the battlecard competitors that sell in it, plus local players (e.g. Kantora in Switzerland, Norrvakt in Norway).
 2. **Research the window only.** Company press releases, pricing pages, official blogs, commercial registers, LinkedIn announcements, industry news. Do not reach back before the window to fill a quiet company.
 3. **Verify every item.** An item without a source is not an item. If two sources support one claim, cite both. State a competitor's own figures as their claims.
 4. **Write each company in the same order:**

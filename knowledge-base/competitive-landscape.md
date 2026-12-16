@@ -2,7 +2,7 @@
 
 Full battlecard reference. The summary table in [`knowledge-base.md`](./knowledge-base.md) is the quick version; this is what [`competitor-monitoring`](../sales-tools/competitor-monitoring), [`battlecard`](../sales-tools/battlecard), and [`win-loss-analysis`](./win-loss-analysis) draw on for deeper context.
 
-**Last full refresh:** September 2026, following a [`outdated-checker`](./outdated-checker) sweep against the July–August bi-monthly competitor report and the trailing-12-month win-loss deep dive — see [`sweep-2026-09.md`](./outdated-checker/sweep-2026-09.md) for exactly what changed and why. Per-competitor "Last verified" dates below track individual sections.
+**Last full refresh:** September 2026, following a [`outdated-checker`](./outdated-checker) sweep against the July–August competitor report and the trailing-12-month win-loss deep dive — see [`sweep-2026-09.md`](./outdated-checker/sweep-2026-09.md) for exactly what changed and why. Per-competitor "Last verified" dates below track individual sections.
 
 ## Executive summary
 
@@ -126,7 +126,7 @@ The on-prem gap is real, not a competitor's weakness — flag it early with a pr
 
 **Quick facts:** Threat level 🟠 Medium-High · Retail and digital banks · Last verified: **September 2026**, via [`outdated-checker`](./outdated-checker) sweep (see [`sweep-2026-09.md`](./outdated-checker/sweep-2026-09.md)) — next recheck due October 2026, since this is still the fastest-moving section in this document.
 
-**Positioning:** "AI-native" next-best-action challenger, well-funded, leads with technology-forward messaging — as of this period, also reaching for "regulatory-ready" language (see [`competitor-monitoring`](../sales-tools/competitor-monitoring)'s bi-monthly report).
+**Positioning:** "AI-native" next-best-action challenger, well-funded, leads with technology-forward messaging — as of this period, also reaching for "regulatory-ready" language (see [`competitor-monitoring`](../sales-tools/competitor-monitoring)'s monthly report).
 
 **Strengths:** Strong initial sales narrative, modern-feeling product demo, live CRM integration, aggressive marketing presence, and — as of July 2026 — a shipped, generally available action-explanation feature. *(Source: market observation; [competitor analyses, Jul–Aug 2026 edition](../sales-tools/competitor-monitoring/competitor-analyses.html))*
 
